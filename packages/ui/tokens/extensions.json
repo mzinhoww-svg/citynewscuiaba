@@ -1,0 +1,41 @@
+{
+  "_nota": "Tokens DERIVADOS pela frente 05 (UI/UX) a partir das cores do CityNews. design.tokens.json NÃO define espaçamento, raio, escala tipográfica, breakpoints nem cores semânticas; estes valores são proposta de implementação, sujeitos a aprovação de marca.",
+  "colors": {
+    "secondary-strong": { "value": "#1A5C47", "why": "Verde cerrado mais escuro para texto; >= 4,5:1 sobre branco e sobre mint." },
+    "border": { "value": "#D5DBE3", "why": "Divisor decorativo sobre branco (não é a única indicação de estado)." },
+    "border-strong": { "value": "#7D8591", "why": "Borda de campos de formulário; >= 3:1 sobre branco (WCAG 1.4.11)." },
+    "text-muted": { "value": "#4A4F57", "why": "Texto secundário; >= 4,5:1 sobre branco e sobre mint." },
+    "warning-bg": { "value": "#FFF4CC", "why": "Fundo do MockBadge (alerta visível de dado simulado)." },
+    "warning-fg": { "value": "#5C4400", "why": "Texto do MockBadge sobre warning-bg." },
+    "danger": { "value": "#A12A2A", "why": "Erros de formulário; >= 4,5:1 sobre branco." },
+    "focus": { "value": "#0B5FD3", "why": "Anel de foco; >= 3:1 sobre branco, mint e primary-claro." },
+    "surface-subtle": { "value": "#F3F5F8", "why": "Fundo de áreas do Studio (cards, cabeçalho de tabela); texto black/primary/text-muted >= 4,5:1." },
+    "success-bg": { "value": "#E1F3E7", "why": "StatusPill sucesso (publicado/ok)." },
+    "success-fg": { "value": "#14532D", "why": "Texto de StatusPill sucesso; >= 4,5:1 sobre success-bg." },
+    "info-bg": { "value": "#E0ECFB", "why": "StatusPill informativo (em revisão/agendado)." },
+    "info-fg": { "value": "#12407F", "why": "Texto de StatusPill info; >= 4,5:1 sobre info-bg." },
+    "danger-bg": { "value": "#FBE3E3", "why": "StatusPill de erro/bloqueio." },
+    "danger-fg": { "value": "#7A1D1D", "why": "Texto de StatusPill danger; >= 4,5:1 sobre danger-bg." },
+    "neutral-bg": { "value": "#EEF1F5", "why": "StatusPill neutro (rascunho/novo)." },
+    "neutral-fg": { "value": "#27324A", "why": "Texto de StatusPill neutro; >= 4,5:1 sobre neutral-bg." }
+  },
+  "spacing": { "0": "0", "1": "4px", "2": "8px", "3": "12px", "4": "16px", "5": "24px", "6": "32px", "7": "48px", "8": "64px", "9": "96px" },
+  "radius": { "none": "0", "sm": "4px", "md": "8px", "lg": "12px", "xl": "16px", "pill": "999px" },
+  "fontSize": {
+    "xs": ["0.75rem", "1rem"],
+    "sm": ["0.875rem", "1.25rem"],
+    "md": ["1rem", "1.5rem"],
+    "lg": ["1.125rem", "1.75rem"],
+    "xl": ["1.375rem", "1.75rem"],
+    "2xl": ["1.75rem", "2.125rem"],
+    "3xl": ["2.25rem", "2.625rem"],
+    "4xl": ["3rem", "3.25rem"]
+  },
+  "fontWeight": { "regular": "400", "medium": "500", "bold": "700" },
+  "breakpoints": { "sm": "640px", "md": "768px", "lg": "1024px", "xl": "1280px" },
+  "layout": { "container": "1200px", "gutter": "16px", "gutter-lg": "24px", "reading": "68ch" },
+  "shadow": { "sm": "0 1px 2px rgba(11, 19, 32,.08)", "md": "0 4px 12px rgba(11, 19, 32,.12)" },
+  "focus": { "width": "3px", "offset": "2px" },
+  "motion": { "fast": "120ms" },
+  "touchTarget": "44px"
+}

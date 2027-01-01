@@ -1,0 +1,45 @@
+{
+  "name": "@ln/web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portal, LN Studio e API (Next.js App Router).",
+  "scripts": {
+    "dev": "next dev --port 3000",
+    "build": "next build",
+    "start": "next start --port 3000",
+    "typecheck": "tsc --noEmit",
+    "e2e": "node scripts/e2e.mjs",
+    "verify:no-mock": "node scripts/verify-no-mock.mjs",
+    "preflight:indexacao": "node scripts/preflight-indexacao.mjs",
+    "smoke:studio-login": "playwright test -c e2e/staging/studio-login.config.ts"
+  },
+  "dependencies": {
+    "@ln/analytics": "0.1.0",
+    "@ln/auth": "0.0.0",
+    "@ln/commercial": "0.0.0",
+    "@ln/contracts": "0.0.0",
+    "@ln/db": "0.0.0",
+    "@ln/editorial": "0.0.0",
+    "@ln/growth": "0.1.0",
+    "@ln/modelops": "0.0.0",
+    "@ln/ui": "0.0.0",
+    "@ln/workers": "0.0.0",
+    "htmlparser2": "12.0.0",
+    "ioredis": "5.11.1",
+    "next": "16.4.6",
+    "pg": "8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sanitize-html": "2.19.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@electric-sql/pglite": "0.5.17",
+    "@playwright/test": "1.65.1",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@types/sanitize-html": "2.16.2"
+  }
+}

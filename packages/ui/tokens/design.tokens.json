@@ -1,0 +1,44 @@
+{
+  "brand_version": "citynews-1.0",
+  "colors": {
+    "primary": "#0F1B2D",
+    "secondary": "#1E6B52",
+    "mint": "#E9EDF2",
+    "black": "#0B1320",
+    "white": "#FFFFFF",
+    "signal": "#FF8A63"
+  },
+  "typography": {
+    "ui": "Inter Variable, Inter, Arial, sans-serif",
+    "editorial": "Georgia, \"Noto Serif\", serif",
+    "logo": "outlined Noto Serif Bold"
+  },
+  "social": {
+    "vertical": [
+      1080,
+      1350
+    ],
+    "square": [
+      1080,
+      1080
+    ],
+    "story": [
+      1080,
+      1920
+    ],
+    "open_graph": [
+      1200,
+      627
+    ],
+    "safe_area": 72,
+    "headline_max_lines": 4
+  },
+  "motion": {
+    "intro_s": 3.2,
+    "lower_third_in_s": 0.4,
+    "lower_third_out_s": 0.4,
+    "outro_s": 3.5,
+    "easing": "cubic-bezier(.22,.7,.2,1)"
+  },
+  "status": "approved"
+}

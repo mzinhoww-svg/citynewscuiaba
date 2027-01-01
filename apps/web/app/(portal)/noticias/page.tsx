@@ -1,0 +1,37 @@
+import type { Metadata } from 'next';
+import { Listing, parsePage } from '../_components/Listing';
+import { ogImagensDaPagina } from '../_lib/seo-source';
+import { tituloSeo } from '../_lib/seo-textos';
+import { canonicalPaginado, descricaoPaginada, paginaDe, tituloPaginado } from '../_lib/seo';
+
+// Dinâmica: a fonte api lê com cache 'no-store'; com revalidate o Next congelaria no build a cópia sem API ("Page changed from static to dynamic at runtime").
+export const dynamic = 'force-dynamic';
+const TITULO = 'Últimas notícias de Cuiabá e Mato Grosso';
+const DESCRICAO = 'Todas as notícias do CityNews, da mais recente para a mais antiga.';
+
+export async function generateMetadata({ searchParams }: { searchParams: Promise<{ page?: string }> }): Promise<Metadata> {
+  const page = paginaDe((await searchParams).page);
+  const canonical = canonicalPaginado('/noticias', page);
+  const titulo = tituloPaginado(TITULO, page);
+  const descricao = descricaoPaginada(DESCRICAO, page);
+  const images = await ogImagensDaPagina();
+  return {
+    title: tituloSeo(titulo),
+    description: descricao,
+    alternates: { canonical },
+    openGraph: { title: `${titulo} | CityNews`, description: descricao, url: canonical, images },
+  };
+}
+
+export default async function NoticiasPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
+  const sp = await searchParams;
+  return (
+    <Listing
+      title="Últimas notícias"
+      lead="Tudo o que foi publicado, da mais recente para a mais antiga."
+      basePath="/noticias"
+      page={parsePage(sp.page)}
+      showEditoriaChips
+    />
+  );
+}

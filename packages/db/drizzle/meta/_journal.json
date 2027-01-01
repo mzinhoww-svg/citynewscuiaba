@@ -1,0 +1,461 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795383502664,
+      "tag": "0000_init",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795383888367,
+      "tag": "0001_backend_core",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795383896530,
+      "tag": "0002_backend_append_only",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795384188797,
+      "tag": "0003_commercial",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795384672230,
+      "tag": "0004_agentic_org",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795385212193,
+      "tag": "0005_agents_reschedule",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795385409785,
+      "tag": "0006_intelligence",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1795385700945,
+      "tag": "0007_article_resumo_tipo",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1795385878438,
+      "tag": "0008_backend_source_editorias",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1795386668932,
+      "tag": "0009_editorial_store",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1795386671157,
+      "tag": "0010_editorial_audit_append_only",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1795391846937,
+      "tag": "0011_ad_integridade",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1795393788112,
+      "tag": "0012_backend_social_ad_flush",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1795394618134,
+      "tag": "0013_midia_arquivo_licenca",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1795395028190,
+      "tag": "0014_agenda_moderacao",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1795395357916,
+      "tag": "0015_site_documentos_redirects",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1795396124782,
+      "tag": "0016_fontes_origem",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1795396427623,
+      "tag": "0017_article_revisions",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1795399208189,
+      "tag": "0018_outbox_meta",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1795431067224,
+      "tag": "0019_budget_pendente_killswitch",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1795431913608,
+      "tag": "0020_budget_l5_l4b_constraints",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1795434316394,
+      "tag": "0021_budget_pool_qualificacao",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1795441681286,
+      "tag": "0022_openbot_fila_custos",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1795443792109,
+      "tag": "0023_ad_creatives_arquivo",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1795448461583,
+      "tag": "0024_growth_media_uploads",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1795450141332,
+      "tag": "0025_titular_pedidos",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1795450863887,
+      "tag": "0026_creative_cards",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1795450868135,
+      "tag": "0027_crm_contatos_posicoes",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1795463954203,
+      "tag": "0028_openbot_pilot_resolutions",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1795464275839,
+      "tag": "0029_fonte_rapida_evidencias",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1795562530520,
+      "tag": "0030_auth_attempt_hmac",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1795610909241,
+      "tag": "0031_crm_leads_retencao",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1795617550443,
+      "tag": "0032_auth_session_ip_limpo",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1795617553402,
+      "tag": "0033_audit_log_ip_anulavel",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1795619465555,
+      "tag": "0034_audit_log_ip_so_apos_12_meses",
+      "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1795635224072,
+      "tag": "0035_commercial_lead_deletions",
+      "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1795635500000,
+      "tag": "0036_openbot_pilot_resolutions_append_only",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1795635600000,
+      "tag": "0037_append_only_no_truncate",
+      "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1796668407261,
+      "tag": "0038_campaign_radar",
+      "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1796669851977,
+      "tag": "0039_image_bank",
+      "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1796700410211,
+      "tag": "0040_engine_runs",
+      "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1796701105822,
+      "tag": "0041_loyalty_campaigns",
+      "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1796701678462,
+      "tag": "0042_mile_price_quotes",
+      "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1796701870742,
+      "tag": "0043_intel_snapshots",
+      "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1796702325177,
+      "tag": "0044_radar_backfill",
+      "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1796702647435,
+      "tag": "0045_transfer_parities",
+      "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1796702993267,
+      "tag": "0046_rule_watch",
+      "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1796703879123,
+      "tag": "0047_offer_alerts",
+      "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "7",
+      "when": 1796704319702,
+      "tag": "0048_intel_clients",
+      "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "7",
+      "when": 1796704639124,
+      "tag": "0049_regulatory_items",
+      "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "7",
+      "when": 1796705197130,
+      "tag": "0050_card_benchmarks",
+      "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "7",
+      "when": 1796728557556,
+      "tag": "0051_newsletter_subscribers",
+      "breakpoints": true
+    },
+    {
+      "idx": 52,
+      "version": "7",
+      "when": 1796749724148,
+      "tag": "0052_market_alerts",
+      "breakpoints": true
+    },
+    {
+      "idx": 53,
+      "version": "7",
+      "when": 1796750400411,
+      "tag": "0053_client_access_links",
+      "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
+      "when": 1796754600000,
+      "tag": "0054_carga_cartoes_milheiro",
+      "breakpoints": true
+    },
+    {
+      "idx": 55,
+      "version": "7",
+      "when": 1797349166840,
+      "tag": "0055_analytics_page_views",
+      "breakpoints": true
+    },
+    {
+      "idx": 56,
+      "version": "7",
+      "when": 1797460000000,
+      "tag": "0056_executivos_cards",
+      "breakpoints": true
+    },
+    {
+      "idx": 57,
+      "version": "7",
+      "when": 1797461888168,
+      "tag": "0057_ln_programas",
+      "breakpoints": true
+    },
+    {
+      "idx": 58,
+      "version": "7",
+      "when": 1797462821882,
+      "tag": "0058_ln_campanhas",
+      "breakpoints": true
+    },
+    {
+      "idx": 59,
+      "version": "7",
+      "when": 1797469389226,
+      "tag": "0059_ln_conta",
+      "breakpoints": true
+    },
+    {
+      "idx": 60,
+      "version": "7",
+      "when": 1797473624878,
+      "tag": "0060_ln_conta_telefone",
+      "breakpoints": true
+    },
+    {
+      "idx": 61,
+      "version": "7",
+      "when": 1797476980340,
+      "tag": "0061_ln_monetizacao",
+      "breakpoints": true
+    },
+    {
+      "idx": 62,
+      "version": "7",
+      "when": 1797508659794,
+      "tag": "0062_ln_reavaliacao_editorial",
+      "breakpoints": true
+    },
+    {
+      "idx": 63,
+      "version": "7",
+      "when": 1798213344897,
+      "tag": "0063_blog",
+      "breakpoints": true
+    },
+    {
+      "idx": 64,
+      "version": "7",
+      "when": 1798840830713,
+      "tag": "0064_citynews_base",
+      "breakpoints": true
+    }
+  ]
+}

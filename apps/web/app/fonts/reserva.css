@@ -1,0 +1,40 @@
+/* Fontes reserva do portal e do Studio (R2, CLS até 0,10).
+ * O next/font só gera reserva com as medidas da fonte sobre local(Arial). Android e Linux não têm Arial: ali o texto nascia na fonte do
+ * sistema, mais estreita, e quebrava em mais linhas quando a fonte do site chegava (o autor e a data da manchete passavam de uma para
+ * duas linhas e empurravam a página). Estas ficam depois da reserva do next/font na pilha (`fallback` em app/layout.tsx).
+ * "Reserva": fontes com a largura da Arial, mesmos números do next/font. "Android": os números corrigidos pela largura média da Roboto (911 contra 913).
+ * local() compara o nome completo ou o PostScript, que muda com a versão da Roboto: por isso os três nomes. */
+@font-face {
+  font-family: 'LN Grotesk Reserva';
+  src: local('Liberation Sans'), local('Arimo');
+  size-adjust: 105.53%; ascent-override: 92.54%; descent-override: 24.43%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'LN Grotesk Reserva Android';
+  src: local('Roboto'), local('Roboto Regular'), local('Roboto-Regular');
+  size-adjust: 105.76%; ascent-override: 92.34%; descent-override: 24.38%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'LN Inter Reserva';
+  src: local('Liberation Sans'), local('Arimo');
+  size-adjust: 107.89%; ascent-override: 89.79%; descent-override: 22.36%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'LN Inter Reserva Android';
+  src: local('Roboto'), local('Roboto Regular'), local('Roboto-Regular');
+  size-adjust: 108.12%; ascent-override: 89.6%; descent-override: 22.31%; line-gap-override: 0%;
+}
+/* Títulos (Source Serif 4, pesos 600 a 700): medidas sobre a versão em negrito das serifadas do sistema. Largura média 490/1000 contra 886/2048
+ * (Times New Roman Bold e equivalentes) e 512/1000 (Noto Serif Bold, no Android). */
+@font-face {
+  font-family: 'LN Serifa Reserva';
+  src: local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'), local('Liberation Serif Bold'), local('LiberationSerif-Bold'), local('Tinos Bold');
+  font-weight: 600 900; /* o arquivo já é negrito: sem isto o navegador engrossa de novo */
+  size-adjust: 113.27%; ascent-override: 91.46%; descent-override: 29.58%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'LN Serifa Reserva Android';
+  src: local('Noto Serif Bold'), local('NotoSerif-Bold');
+  font-weight: 600 900; /* o arquivo já é negrito: sem isto o navegador engrossa de novo */
+  size-adjust: 95.7%; ascent-override: 108.25%; descent-override: 35.01%; line-gap-override: 0%;
+}
