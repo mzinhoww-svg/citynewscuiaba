@@ -1,0 +1,132 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
+import { entrar } from './helpers';
+
+// Refino do lançamento, pacote C, item 1 (casca). Menu lateral com grupos recolhíveis, item ativo claro e selo "desligado nesta fase" como StatusPill.
+const menu = (page: Page) => page.getByRole('navigation', { name: 'Módulos do Studio' });
+const grupo = (page: Page, titulo: string) => menu(page).locator(`[data-grupo-menu="${titulo}"]`);
+
+test('os grupos do menu são recolhíveis: só o grupo da tela atual abre sozinho, e cada grupo abre e fecha por botão', async ({ page, context }) => {
+  await entrar(context, 'casca1', 'admin');
+  await page.goto('/studio/cms');
+  const redacao = grupo(page, 'Redação');
+  const comercial = grupo(page, 'Comercial');
+  await expect(redacao.getByRole('button', { name: /Redação/ })).toHaveAttribute('aria-expanded', 'true');
+  await expect(redacao.getByRole('link', { name: 'Matérias' })).toBeVisible();
+  await expect(comercial.getByRole('button', { name: /Comercial/ })).toHaveAttribute('aria-expanded', 'false');
+  await expect(comercial.getByRole('link', { name: 'Anúncios' })).toBeHidden();
+
+  const botao = comercial.getByRole('button', { name: /Comercial/ });
+  await botao.click();
+  await expect(botao).toHaveAttribute('aria-expanded', 'true');
+  await expect(comercial.getByRole('link', { name: 'Anúncios' })).toBeVisible();
+  // pelo teclado (Enter/Espaço no botão)
+  await botao.focus();
+  await page.keyboard.press('Enter');
+  await expect(botao).toHaveAttribute('aria-expanded', 'false');
+  await page.keyboard.press('Space');
+  await expect(botao).toHaveAttribute('aria-expanded', 'true');
+  // o número de itens aparece no grupo (e é só decoração: fora do nome acessível)
+  await expect(botao).toContainText(/\d+/);
+});
+
+test('o que a pessoa abriu continua aberto ao navegar, e chegar a uma tela abre o grupo dela', async ({ page, context }) => {
+  await entrar(context, 'casca1', 'admin');
+  await page.goto('/studio/cms');
+  await page.evaluate(() => ((window as unknown as { __semRecarga?: number }).__semRecarga = 1));
+  await grupo(page, 'Comercial').getByRole('button', { name: /Comercial/ }).click();
+  await menu(page).getByRole('link', { name: 'Fontes' }).click(); // navegação do Next: o menu não remonta
+  await expect(page).toHaveURL(/\/studio\/fontes$/);
+  await expect(grupo(page, 'Comercial').getByRole('button', { name: /Comercial/ })).toHaveAttribute('aria-expanded', 'true');
+  expect(await page.evaluate(() => (window as unknown as { __semRecarga?: number }).__semRecarga)).toBe(1);
+  // uma tela de outro grupo, aberta pela barra de endereço, abre o grupo dela
+  await page.goto('/studio/crm');
+  await expect(grupo(page, 'Comercial').getByRole('button', { name: /Comercial/ })).toHaveAttribute('aria-expanded', 'true');
+  await expect(grupo(page, 'Comercial').getByRole('link', { name: 'Clientes e propostas' })).toHaveAttribute('aria-current', 'page');
+});
+
+test('o item ativo é um bloco escuro inteiro (estilo Mongarde: fundo da ação, texto claro) e se distingue dos outros', async ({ page, context }) => {
+  await entrar(context, 'casca1', 'admin');
+  await page.goto('/studio/cms');
+  const ativo = menu(page).getByRole('link', { name: 'Matérias' });
+  await expect(ativo).toHaveAttribute('aria-current', 'page');
+  const outro = menu(page).getByRole('link', { name: 'Fontes' });
+  const cores = async (l: typeof ativo) => l.evaluate((el) => ({ fundo: getComputedStyle(el).backgroundColor, texto: getComputedStyle(el).color }));
+  const a = await cores(ativo);
+  const o = await cores(outro);
+  // fundo da ação: azul da marca (#0f1b2d, --mg-acao em app/studio/mongarde.css desde os ajustes do dono na Fase 0)
+  expect(a.fundo).toBe('rgb(15, 27, 45)');
+  expect(a.texto, 'texto do item ativo claro sobre o bloco escuro').toBe('rgb(255, 255, 255)');
+  expect(a).not.toEqual(o);
+});
+
+test('o foco do menu é visível sobre o fundo claro (anel azul de foco) e a ordem de foco segue a do menu', async ({ page, context }) => {
+  await entrar(context, 'casca1', 'admin');
+  await page.goto('/studio/cms');
+  const botao = grupo(page, 'Comercial').getByRole('button', { name: /Comercial/ });
+  await botao.focus();
+  expect(await botao.evaluate((el) => getComputedStyle(el).outlineColor)).toBe('rgb(37, 99, 235)');
+  expect(await botao.evaluate((el) => parseFloat(getComputedStyle(el).outlineWidth))).toBeGreaterThan(1);
+  // ordem: Visão geral → botões e links na ordem do menu
+  const ordem = await menu(page).locator('a, button').evaluateAll((els) => els.filter((e) => (e as HTMLElement).offsetParent !== null).map((e) => e.textContent!.trim().replace(/\s+/g, ' ')));
+  expect(ordem[0]).toContain('Visão geral');
+  expect(ordem.findIndex((t) => t.startsWith('Redação'))).toBeLessThan(ordem.findIndex((t) => t.startsWith('Redes sociais')));
+});
+
+test('o selo "desligado nesta fase" é um StatusPill neutro (glifo + texto), não só cor nem parênteses', async ({ page, context }) => {
+  await entrar(context, 'casca1', 'admin');
+  await page.goto('/studio');
+  const social = grupo(page, 'Redes sociais');
+  await social.getByRole('button', { name: /Redes sociais/ }).click();
+  const pill = social.locator('.ln-pill--neutral').filter({ hasText: 'Desligado' }).first();
+  await expect(pill).toBeVisible();
+  await expect(pill.locator('.ln-pill__glyph')).toHaveAttribute('aria-hidden', 'true');
+  await expect(menu(page)).not.toContainText('(desligado nesta fase)');
+  // as cores vêm dos tokens neutros do design system
+  const par = await pill.evaluate((el) => {
+    const raiz = getComputedStyle(document.documentElement);
+    const cs = getComputedStyle(el);
+    const probe = (v: string) => {
+      const t = document.createElement('span');
+      t.style.color = `var(${v})`;
+      // a sonda fica ao lado do selo: o Studio redefine os tokens dentro de .studio (mongarde.css), não na raiz
+      el.parentElement!.appendChild(t);
+      const c = getComputedStyle(t).color;
+      t.remove();
+      return c;
+    };
+    return { fundo: cs.backgroundColor, texto: cs.color, tokenFundo: probe('--ln-color-neutral-bg'), tokenTexto: probe('--ln-color-neutral-fg'), definido: raiz.getPropertyValue('--ln-color-neutral-bg').trim() !== '' };
+  });
+  expect(par.fundo).toBe(par.tokenFundo);
+  expect(par.texto).toBe(par.tokenTexto);
+});
+
+test('celular (390 px): o menu abre e fecha, os grupos recolhem, os alvos têm 44 px, axe limpo e sem rolagem horizontal', async ({ page, context }) => {
+  await entrar(context, 'casca1', 'admin');
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('/studio/cms');
+  await expect(menu(page)).toBeHidden();
+  await page.getByRole('button', { name: 'Navegação' }).click();
+  await expect(menu(page)).toBeVisible();
+  const botao = grupo(page, 'Comercial').getByRole('button', { name: /Comercial/ });
+  await botao.click();
+  await expect(grupo(page, 'Comercial').getByRole('link', { name: 'Anúncios' })).toBeVisible();
+  const pequenos = await menu(page).locator('a, button').evaluateAll((els) => els.filter((e) => (e as HTMLElement).offsetParent !== null).map((e) => e.getBoundingClientRect().height).filter((h) => h < 43.5));
+  expect(pequenos, 'alvos do menu abaixo de 44 px').toEqual([]);
+  const ax = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(ax.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).slice(0, 2).join(' | ')}`)).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await page.keyboard.press('Escape');
+  await expect(menu(page)).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Navegação' })).toBeFocused();
+});
+
+test('desktop (1280 px): axe limpo com o menu aberto e sem rolagem horizontal', async ({ page, context }) => {
+  await entrar(context, 'casca1', 'admin');
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/studio');
+  await page.getByRole('navigation', { name: 'Módulos do Studio' }).locator('button[aria-expanded="false"]').first().click();
+  const ax = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(ax.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).slice(0, 2).join(' | ')}`)).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});

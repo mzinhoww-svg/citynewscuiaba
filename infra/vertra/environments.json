@@ -1,0 +1,281 @@
+{
+  "$comment": "ESPECIFICAÇÃO DECLARATIVA PREPARADA (frente 01, fast-track). NADA aqui foi aplicado na Vertra (regra 6 do fast-track: sem escrita na Vertra). Quem aplica é o DevOps depois do gate e da capacidade aprovada, seguindo infra/docs/checklist-primeiro-deploy-staging.md. Sem segredos: só NOMES de variáveis (infra/vertra/env-contract.json).",
+  "schema": 1,
+  "preparado_em": "2027-01-01",
+  "fontes": [
+    "ADR-001",
+    "ADR-012",
+    "R0-07 v2 (inventário Vertra, confirmado pelo QA)",
+    "get_docs da Vertra de 22/11/2026 (seções 5, 12, 22)"
+  ],
+  "conta": {
+    "plano": "pro-8",
+    "memoria_limite_mb": 8192,
+    "memoria_alocada_mb": 6912,
+    "memoria_livre_mb": 1280,
+    "fonte": "get_profile em 01/01/2027",
+    "ressalva": "Reconfirmar imediatamente antes de aplicar.",
+    "regra": "Os recursos de outros projetos da conta, inclusive os do Loyalty News, não podem ser tocados; conferir mesmo ID, RAM e estado antes e depois de cada deploy."
+  },
+  "organizacao": {
+    "recomendado": "workspace 'citynews' (papéis e chaves próprias; Pro permite até 5 membros). Recursos de workspace usam o plano do dono: não somam memória extra (a confirmar: FinOps v2 também marca como não verificado).",
+    "alternativa": "pasta pessoal 'CityNews' (sem papéis separados).",
+    "criar_exige_escrita": true
+  },
+  "github": {
+    "repositorio": "mzinhoww-svg/citynewscuiaba",
+    "branch_staging": "staging",
+    "branch_producao": "main",
+    "observacao": "A Vertra baixa o código do GitHub como arquivo (sem .git) e roda install + build_command + start_command na RAIZ do repositório; não há 'diretório raiz' por app. Por isso os comandos usam workspaces do npm. O commit chega via APP_COMMIT (definido a cada release)."
+  },
+  "runtime": {
+    "linguagem": "typescript",
+    "node": "26.13.1",
+    "nota": "Vertra oferece 24.22.3 e 26.13.1; 26.13.1 = recomendado e igual ao Node local. Instalação inclui devDependencies quando há build_command."
+  },
+  "limites_da_plataforma": {
+    "porta": "apps Website escutam na 80 (0.0.0.0, não 127.0.0.1)",
+    "ram_minima_para_publicar_mb": 512,
+    "ram_minima_mb": {
+      "app": 100,
+      "redis": 512,
+      "postgresql": 1024
+    },
+    "build": {
+      "ram_do_ambiente_de_build": "2x a RAM da app (mín. 1024, máx. 4096)",
+      "timeout_install_min": 15,
+      "timeout_build_min": 10
+    },
+    "deploys_por_hora_conta_pro": 60,
+    "variaveis": {
+      "max_por_app": 256,
+      "valor_max_caracteres": 3072
+    }
+  },
+  "ambientes": {
+    "staging-min": {
+      "descricao": "Primeiro passo do rollout (deploy rápido do apps/web, sem banco), feito ANTES do staging completo. Sem fixtures: o portal usa a fonte vazia (PORTAL_SOURCE/PORTAL_MODE não definidos) e mostra estados vazios honestos; PORTAL_*=mock e a sessão simulada do Studio existem SÓ em teste. Com pro-8 cabe com folga.",
+      "ram_total_mb": 512,
+      "cabe_hoje": true,
+      "recursos": {
+        "web": {
+          "nome": "citynews-staging-web",
+          "tipo": "website",
+          "ram_mb": 512,
+          "branch": "staging",
+          "build_command": "node infra/scripts/guard-env.mjs && npm run build -w apps/web",
+          "start_command": "node infra/scripts/guard-env.mjs && npx next start apps/web -p 80 -H 0.0.0.0",
+          "health_check_path": "/api/health",
+          "deploy": {
+            "zero_downtime": "auto",
+            "auto_rollback": true
+          },
+          "env": {
+            "APP_ENV": "staging",
+            "NODE_ENV": "production",
+            "APP_MODE": "nodb"
+          },
+          "subdominio": "citynews-staging"
+        }
+      },
+      "requisitos_de_codigo": [
+        "/api/health responde 200 sem depender de banco nem Redis (já existe no scaffold; falta version/env)",
+        "/api/ready devolve 'degraded' com db='not_configured' quando APP_MODE=nodb (Backend)",
+        "/studio nega acesso sem login (redireciona ao login): provado pela sonda --denied /studio",
+        "nenhuma página mostra 'MOCK' em staging/produção: provado pela sonda --no-mock"
+      ]
+    },
+    "staging": {
+      "descricao": "Staging completo, espelho reduzido da produção.",
+      "ram_total_mb": 2304,
+      "cabe_hoje": true,
+      "recursos": {
+        "web": {
+          "nome": "citynews-staging-web",
+          "tipo": "website",
+          "ram_mb": 512,
+          "branch": "staging",
+          "build_command": "node infra/scripts/guard-env.mjs && npm run build -w apps/web",
+          "start_command": "node infra/scripts/guard-env.mjs && npx next start apps/web -p 80 -H 0.0.0.0",
+          "health_check_path": "/api/health",
+          "deploy": {
+            "zero_downtime": "auto",
+            "auto_rollback": true
+          },
+          "env": {
+            "APP_ENV": "staging",
+            "NODE_ENV": "production"
+          },
+          "subdominio": "citynews-staging"
+        },
+        "workers": {
+          "nome": "citynews-staging-workers",
+          "tipo": "bot",
+          "ram_mb": 256,
+          "branch": "staging",
+          "build_command": "node infra/scripts/guard-env.mjs && npm run build -w apps/workers",
+          "start_command": "node infra/scripts/guard-env.mjs && node apps/workers/dist/index.js",
+          "health_check_path": null,
+          "deploy": {
+            "zero_downtime": "off",
+            "auto_rollback": true
+          },
+          "env": {
+            "APP_ENV": "staging",
+            "NODE_ENV": "production"
+          }
+        },
+        "postgres": {
+          "nome": "citynews-staging-db",
+          "motor": "PostgreSQL",
+          "versao": "18",
+          "ram_mb": 1024,
+          "backup": {
+            "vertra_diario": true,
+            "externo": "pg_dump cifrado a cada 6 h (ADR-012)"
+          }
+        },
+        "redis": {
+          "nome": "citynews-staging-redis",
+          "motor": "Redis",
+          "versao": "8.2",
+          "ram_mb": 512,
+          "backup": "não entra (reconstruído pelo reconciliador, ADR-002)"
+        },
+        "blob": {
+          "nome": "citynews-staging-blob",
+          "tipo": "pasta Blob",
+          "visibilidade_padrao": "privada",
+          "quota": "compartilhada com a conta (50 GB no pro-4)",
+          "chave": "chave de API com escopo blob:* restrito à pasta (blob_prefix)"
+        }
+      }
+    },
+    "production": {
+      "descricao": "Produção do CityNews. Web e worker em 1024 MB: no Loyalty News, com 512 MB, os dois caíram por falta de memória em dezembro de 2026.",
+      "ram_total_mb": 3584,
+      "cabe_hoje": false,
+      "recursos": {
+        "web": {
+          "nome": "citynews-prod-web",
+          "tipo": "website",
+          "ram_mb": 1024,
+          "branch": "main",
+          "build_command": "node infra/scripts/guard-env.mjs && npm run build -w apps/web",
+          "start_command": "node infra/scripts/guard-env.mjs && npx next start apps/web -p 80 -H 0.0.0.0",
+          "health_check_path": "/api/health",
+          "deploy": {
+            "zero_downtime": "off",
+            "auto_rollback": true,
+            "nota": "começa 'off' (a doc da Vertra manda usar 'off' para Next.js compilado: durante o deploy a versão antiga pode servir arquivos misturados). Só passa a 'auto' se o ensaio em staging, com sonda contínua, não mostrar erros."
+          },
+          "env": {
+            "APP_ENV": "production",
+            "NODE_ENV": "production"
+          },
+          "subdominio": "citynews",
+          "regiao": "sp1",
+          "indexavel": false
+        },
+        "workers": {
+          "nome": "citynews-prod-workers",
+          "tipo": "bot",
+          "ram_mb": 1024,
+          "branch": "main",
+          "build_command": "node infra/scripts/guard-env.mjs && npm run build -w apps/workers",
+          "start_command": "node infra/scripts/guard-env.mjs && node apps/workers/dist/index.js",
+          "health_check_path": null,
+          "deploy": {
+            "zero_downtime": "off",
+            "auto_rollback": true,
+            "nota": "'on' rodaria duas cópias juntas e processaria jobs em duplicidade; SIGTERM gracioso + BullMQ"
+          },
+          "env": {
+            "APP_ENV": "production",
+            "NODE_ENV": "production"
+          }
+        },
+        "postgres": {
+          "nome": "citynews-prod-db",
+          "motor": "PostgreSQL",
+          "versao": "18",
+          "ram_mb": 1024,
+          "backup": {
+            "vertra_diario": true,
+            "externo": "pg_dump cifrado a cada 6 h (ADR-012)",
+            "rpo_alvo_h": 6,
+            "rto_alvo_h": 4
+          }
+        },
+        "redis": {
+          "nome": "citynews-prod-redis",
+          "motor": "Redis",
+          "versao": "8.2",
+          "ram_mb": 512,
+          "backup": "não entra (ADR-012)"
+        },
+        "blob": {
+          "nome": "citynews-prod-blob",
+          "tipo": "pasta Blob",
+          "visibilidade_padrao": "privada",
+          "chave": "chave restrita à pasta (blob_prefix)",
+          "backup": "SEM backup na Vertra: exclusão é permanente (doc, seção 22). Fora do escopo da ADR-012: decisão do proprietário (replicar ativos críticos para fora)."
+        }
+      }
+    }
+  },
+  "cenarios_de_capacidade": [
+    {
+      "nome": "pro-8 (atual): só produção",
+      "livre_mb": 1280,
+      "novo_producao_mb": 3584,
+      "cabe": false,
+      "ressalva": "Não cabe: faltam 2304 MB."
+    },
+    {
+      "nome": "business-12 (se o proprietário aprovar)",
+      "livre_mb": 5376,
+      "novo_producao_mb": 3584,
+      "sobra_mb": 1792,
+      "cabe": true,
+      "ressalva": "Pagamento é do proprietário. O web e o worker sobem pré-construídos, sem build na Vertra."
+    }
+  ],
+  "capacidade_nota": "O CityNews começa só com produção; não há staging na Vertra.",
+  "dominio": {
+    "agora": "subdomínio *.vertraweb.app",
+    "producao_web": "citynews.sp1.vertraweb.app (se disponível)",
+    "nota": "A disponibilidade do subdomínio só se confirma ao definir. Domínio próprio depois: declarar \"dominio\" e \"indexavel\": true no web de produção, por PR.",
+    "variavel": "APP_URL"
+  },
+  "variaveis_somente_staging": {
+    "lista": [
+      {
+        "nome": "PORTAL_VITRINE",
+        "regra": "so o valor 1 e so com APP_ENV=staging; production definida = reprovado (guard-env no build e no start; ci-checks reprova atribuicao em configuracao de producao); temporaria (R9)"
+      }
+    ],
+    "referencia": "r0-preparacao/seguranca/10_decisao-vitrine-staging.md"
+  },
+  "variaveis_proibidas_em_staging_e_producao": {
+    "lista": [
+      {
+        "nome": "LN_STUDIO_TEST_SESSION",
+        "regra": "qualquer valor, no ambiente OU no build (sessão simulada do Studio, só de teste; definida em apps/web/playwright.config.ts)"
+      },
+      {
+        "nome": "PORTAL_SOURCE",
+        "regra": "valor 'mock' (só em teste)"
+      },
+      {
+        "nome": "PORTAL_MODE",
+        "regra": "valor 'mock' (só em teste)"
+      }
+    ],
+    "como_e_garantido": [
+      "build_command e start_command começam com 'node infra/scripts/guard-env.mjs &&' (o app não compila nem sobe se a variável existir; falha fechada)",
+      "ci-checks reprova ambiente, package.json (fora de scripts de teste), next.config, workflows e infra/vertra com essas atribuições",
+      "sondas de runtime no deploy: healthcheck.mjs --denied /studio --no-mock /"
+    ]
+  }
+}

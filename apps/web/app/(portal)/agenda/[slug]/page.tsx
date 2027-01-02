@@ -1,0 +1,99 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound, permanentRedirect } from 'next/navigation';
+import { cache } from 'react';
+import { EventRow } from '../../_components/EventRow';
+import { ListaMaterias } from '../../_components/ListaMaterias';
+import { WithSidebar } from '../../_components/Sidebar';
+import { ErrorState } from '../../_components/states';
+import { MockTag, PageHead, Section } from '../../_components/ui';
+import { materiasDoEvento } from '../../_lib/acervo';
+import { descricaoEvento, eventWhen, eventWhere, resumoEvento, tituloEvento } from '../../_lib/events';
+import { eventoLd } from '../../_lib/evento-ld';
+import { jsonLdString } from '../../_lib/jsonld';
+import { ogDoEvento, ogImagemDaPagina } from '../../_lib/og-dados';
+import { lerOutrosEventos } from '../../_lib/outros-eventos';
+import { trilhaLd } from '../../_lib/seo';
+import { metadadosPagina } from '../../_seo/paginas';
+import { getSource } from '../../_lib/source';
+
+type Props = { params: Promise<{ slug: string }> };
+// Dinâmica: a fonte api lê com cache 'no-store'; com revalidate o Next congelaria no build a cópia sem API ("Page changed from static to dynamic at runtime").
+export const dynamic = 'force-dynamic';
+
+/** Uma leitura por requisição (metadados e página compartilham o resultado). */
+const loadEvent = cache((slug: string) => getSource().getEvent(slug));
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const { event: ev, unavailable } = await loadEvent(slug);
+  if (!ev) return { title: unavailable ? 'Agenda' : 'Evento não encontrado', robots: { index: false } };
+  return metadadosPagina({
+    title: tituloEvento(ev),
+    description: descricaoEvento(ev),
+    path: `/agenda/${encodeURIComponent(ev.slug)}`,
+    noindex: ev.mock,
+    imagem: ogImagemDaPagina('evento', ev.slug, ogDoEvento(ev)),
+  });
+}
+
+export default async function EventPage({ params }: Props) {
+  const { slug } = await params;
+  const { event: ev, unavailable } = await loadEvent(slug);
+  if (!ev && unavailable) {
+    return (
+      <>
+        <PageHead title="Agenda" crumbs={[{ label: 'Agenda', href: '/agenda' }]} />
+        <ErrorState title="Não conseguimos carregar este evento agora" retryHref={`/agenda/${encodeURIComponent(slug)}`}>
+          A agenda não respondeu. O evento pode existir: tente novamente em instantes ou <Link href="/agenda">volte à agenda</Link>.
+        </ErrorState>
+      </>
+    );
+  }
+  if (!ev) notFound();
+  // endereço antigo (código do evento) ou título que mudou: leva ao endereço legível
+  if (slug !== ev.slug && decodeURIComponent(slug) !== ev.slug) permanentRedirect(`/agenda/${encodeURIComponent(ev.slug)}`);
+
+  const [outros, materias] = await Promise.all([lerOutrosEventos(ev), materiasDoEvento(ev)]);
+
+  return (
+    <div className="lt lt-evento">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(eventoLd(ev)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(trilhaLd([{ label: 'Agenda', href: '/agenda' }, { label: ev.title }])) }} />
+      <PageHead title={ev.title} lead={resumoEvento(ev)} crumbs={[{ label: 'Agenda', href: '/agenda' }, { label: ev.title }]} />
+      {ev.mock && <p className="lt-evento__nota"><MockTag /> Evento sintético de teste.</p>}
+      {ev.status === 'cancelado' && <p className="lt-evento__nota"><strong className="pt-state">Evento cancelado</strong></p>}
+      {ev.sponsored && <p className="lt-evento__nota"><span className="pt-sponsored" data-testid="event-sponsored">Patrocinado</span> Evento patrocinado: o patrocínio não influencia a seleção editorial.</p>}
+      <div className="lt-evento__faixa">
+        <dl>
+          <div><dt>Quando</dt><dd><time dateTime={ev.startsAt}>{eventWhen(ev)}</time></dd></div>
+          <div><dt>Onde</dt><dd>{eventWhere(ev)}</dd></div>
+          {ev.organizer && <div><dt>Organizador</dt><dd>{ev.organizer}</dd></div>}
+          {ev.priceNote && <div><dt>Preço</dt><dd>{ev.priceNote}</dd></div>}
+          {ev.sourceUrl && <div><dt>Fonte</dt><dd><a href={ev.sourceUrl} rel="noopener noreferrer" target="_blank">Fonte da informação</a></dd></div>}
+        </dl>
+        <p className="lt-evento__acoes">
+          {ev.officialUrl && <a className="lnk-btn lnk-btn--acao" href={ev.officialUrl} rel="noopener noreferrer" target="_blank">Página oficial do evento</a>}
+          <a className="lnk-btn lnk-btn--quieto" href={`/agenda/${encodeURIComponent(ev.slug)}/ics`}>Adicionar ao calendário (.ics)</a>
+        </p>
+      </div>
+      <WithSidebar>
+        <div>
+          {materias.length > 0 && (
+            <Section title="Leia também" id="materias-do-evento">
+              <ListaMaterias itens={materias} />
+            </Section>
+          )}
+          {outros.length > 0 && (
+            <Section title="Outros eventos" id="outros-eventos">
+              <ul className="lnk-lista-camp">
+                {outros.map((e) => <EventRow key={e.slug} ev={e} ln />)}
+              </ul>
+            </Section>
+          )}
+          <p className="lt-volta"><Link href="/agenda" className="pt-more">Voltar à agenda</Link></p>
+        </div>
+      </WithSidebar>
+    </div>
+  );
+}

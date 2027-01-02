@@ -1,0 +1,191 @@
+/* LN Studio — estilos próprios do painel (escopo .studio), SOBRE os tokens do Brandkit (@ln/ui/tokens: --ln-*).
+ * Sem cor literal aqui (F-26): toda cor vem de um token; o layout segue o mesmo. */
+.studio {
+  --st-bg: var(--ln-color-surface-subtle);
+  --st-panel: var(--ln-color-white);
+  --st-ink: var(--ln-color-black);
+  --st-muted: var(--ln-color-text-muted);
+  --st-line: var(--ln-color-border);
+  --st-line-strong: var(--ln-color-border-strong);
+  --st-accent: var(--ln-color-primary);
+  --st-accent-ink: var(--ln-color-white);
+  --st-warn-bg: var(--ln-color-warning-bg);
+  --st-warn-ink: var(--ln-color-warning-fg);
+  --st-danger: var(--ln-color-danger);
+  --st-ok: var(--ln-color-success-fg);
+  min-height: 100vh;
+  background: var(--st-bg);
+  color: var(--st-ink);
+  font-family: var(--ln-font-ui);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.studio *, .studio *::before, .studio *::after { box-sizing: border-box; }
+.studio a { color: var(--ln-role-link); }
+.studio a.st-btn { color: var(--st-accent-ink); }
+.studio a.st-btn.sec { color: var(--st-accent); }
+.studio :focus-visible { outline: var(--ln-focus-width) solid var(--ln-color-focus); outline-offset: var(--ln-focus-offset); }
+.studio .skip { position: absolute; left: -999px; top: 0; background: var(--ln-color-white); padding: 8px 12px; z-index: 10; }
+.studio .skip:focus { left: 8px; top: 8px; }
+
+
+.st-card { background: var(--st-panel); border: 1px solid var(--st-line); border-radius: var(--ln-radius-lg); padding: 16px 18px; }
+/* Seta dos textos do Studio (SVG no lugar de U+2192/2190). */
+.st-seta { display: inline-block; vertical-align: middle; margin: 0 2px; }
+.st-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.st-stat { font-size: 28px; font-weight: 700; margin: 0; }
+.st-empty { border: 2px dashed var(--st-line); border-radius: var(--ln-radius-lg); padding: 24px; background: var(--st-panel); }
+.st-empty h2 { margin-top: 0; }
+.st-badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: var(--ln-radius-pill); background: var(--ln-color-neutral-bg); color: var(--ln-color-neutral-fg); font-weight: 600; }
+.st-badge.rascunho { background: var(--ln-color-neutral-bg); color: var(--ln-color-neutral-fg); }
+.st-badge.em_checagem { background: var(--ln-color-warning-bg); color: var(--ln-color-warning-fg); }
+.st-badge.bloqueado { background: var(--ln-color-danger-bg); color: var(--ln-color-danger-fg); }
+.st-badge.aprovado { background: var(--ln-color-success-bg); color: var(--ln-color-success-fg); }
+.st-badge.publicado { background: var(--ln-color-info-bg); color: var(--ln-color-info-fg); }
+
+/* overflow: clip (e não hidden) mantém o canto arredondado sem criar um quadro de rolagem: o cabeçalho fixo (sticky) segue a página */
+.st-table { width: 100%; border-collapse: collapse; background: var(--st-panel); border: 1px solid var(--st-line); border-radius: var(--ln-radius-lg); overflow: clip; }
+.st-table th, .st-table td { text-align: left; padding: var(--ln-space-2) var(--ln-space-3); border-bottom: 1px solid var(--st-line); vertical-align: top; }
+.st-table th { background: var(--ln-color-neutral-bg); font-size: var(--ln-text-sm); line-height: var(--ln-leading-sm); }
+/* revisão visual P3-2: o cabeçalho da linha (célula do título) não tem fundo diferente das outras células */
+.st-table tbody th { background: transparent; font-size: inherit; }
+/* revisão visual int/019 (A-1): a célula do título tem largura mínima; no celular o quadro rola, e o título não quebra em uma palavra por linha */
+.st-table th.st-col-titulo { min-width: 14rem; overflow-wrap: break-word; }
+.st-filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; margin-bottom: 14px; }
+.st-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; min-width: 0; }
+.st-field label, .st-field legend { font-weight: 600; font-size: 14px; }
+.st-field input[type='text'], .st-field input[type='url'], .st-field input[type='search'], .st-field select, .st-field textarea { font: inherit; padding: 8px 10px; border: 1px solid var(--st-line-strong); border-radius: var(--ln-radius-sm); background: var(--ln-color-white); color: var(--st-ink); width: 100%; min-width: 0; }
+.st-field textarea { min-height: 220px; }
+.st-field .err { color: var(--st-danger); font-size: 13px; }
+.st-hint { color: var(--st-muted); font-size: 13px; }
+.st-row { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; }
+.st-row > * { min-width: 0; }
+.st-btn { font: inherit; border: 1px solid var(--st-accent); background: var(--st-accent); color: var(--st-accent-ink); padding: 8px 14px; border-radius: var(--ln-radius-sm); cursor: pointer; text-decoration: none; display: inline-block; }
+.st-btn.sec { background: var(--ln-color-white); color: var(--st-accent); }
+.st-btn.danger { background: var(--st-danger); border-color: var(--st-danger); }
+.st-btn[disabled], .st-btn[aria-disabled='true'] { opacity: 0.55; cursor: not-allowed; }
+.st-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.st-two { display: grid; grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); gap: 18px; align-items: start; }
+.st-issues { list-style: none; padding: 0; margin: 0; }
+.st-issues li { padding: 6px 0; border-bottom: 1px solid var(--st-line); overflow-wrap: anywhere; }
+.st-issues .bloqueio::before { content: 'Bloqueio: '; font-weight: 700; color: var(--st-danger); }
+.st-issues .aviso::before { content: 'Aviso: '; font-weight: 700; color: var(--st-warn-ink); }
+.st-alert { padding: 10px 12px; border-radius: var(--ln-radius-sm); border: 1px solid var(--st-line); background: var(--ln-color-white); margin-bottom: 12px; overflow-wrap: anywhere; }
+.st-alert.err { border-color: var(--st-danger); background: var(--ln-color-danger-bg); color: var(--ln-color-danger-fg); }
+.st-alert.ok { border-color: var(--st-ok); background: var(--ln-color-success-bg); color: var(--ln-color-success-fg); }
+
+/* P2-11: título da tela não encosta nos botões logo abaixo */
+.studio h1 { line-height: 1.25; margin: 0 0 var(--ln-space-3); }
+/* migalhas (Studio › Seção › Página): respiro antes do título; no celular o link da trilha tem alvo de toque do DS */
+.studio .st-migalhas { margin: 0 0 var(--ln-space-3); }
+/* revisão visual P2-3: subtítulo respira acima e abaixo; no topo de cartão e de quadro vazio não sobra espaço */
+.studio h2 { margin: var(--ln-space-4) 0 var(--ln-space-2); }
+.studio .st-card > h2:first-child, .studio .st-empty > h2:first-child, .studio aside > h2:first-child { margin-top: 0; }
+/* P2-01: campo travado parece travado (fundo neutro, cursor de bloqueio) */
+.studio fieldset:disabled input, .studio fieldset:disabled textarea, .studio fieldset:disabled select, .studio input[readonly], .studio textarea[readonly] { background: var(--ln-color-neutral-bg); color: var(--st-muted); cursor: not-allowed; }
+/* P2-08: o formulário de bloco mostra só os campos do tipo escolhido (sem JS) */
+.bloco-form:has(#blocoTipo option[value='destaque']:checked) [data-nao~='destaque'],
+.bloco-form:has(#blocoTipo option[value='lista_editoria']:checked) [data-nao~='lista_editoria'],
+.bloco-form:has(#blocoTipo option[value='ultimas']:checked) [data-nao~='ultimas'],
+.bloco-form:has(#blocoTipo option[value='agenda']:checked) [data-nao~='agenda'],
+.bloco-form:has(#blocoTipo option[value='publicidade']:checked) [data-nao~='publicidade'] { display: none; }
+
+@media (max-width: 860px) {
+  /* P2-10: alvos de toque de pelo menos 44 px no celular */
+  /* revisão visual P2-4: todo botão e campo (qualquer tipo de input) tem 44 px, não só os de classe st-btn */
+  .studio .st-btn, .studio button, .studio select, .studio textarea, .studio input:not([type='checkbox']):not([type='radio']):not([type='hidden']):not([type='file']) { min-height: var(--ln-touch-target); }
+  .studio .st-table a, .studio .st-issues a, .studio .st-actions a { display: inline-block; min-height: 44px; line-height: 44px; }
+  /* abrir e fechar seção (details/summary) também é alvo de toque */
+  .studio summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; }
+  /* link sozinho no seu bloco (voltar, cartões de módulo, itens de lista); link no meio de uma frase é exceção de tamanho */
+  .studio main a:only-child { display: inline-block; min-height: 44px; line-height: 44px; }
+  .studio label:has(input[type='checkbox']), .studio label:has(input[type='radio']) { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+  .studio input[type='checkbox'], .studio input[type='radio'] { width: 44px; height: 44px; }
+  .st-two, .st-row { grid-template-columns: minmax(0, 1fr); }
+  /* F-27: toda tabela larga (inclusive as dos pacotes @ln/*) rola dentro do próprio quadro, não a página inteira */
+  .studio table { display: block; max-width: 100%; overflow-x: auto; }
+  /* revisão visual P2-1: o quadro (região focável) é quem rola; a tabela dentro dele mantém o layout de tabela */
+  .studio .st-quadro { max-width: 100%; overflow-x: auto; }
+  .studio .st-quadro > table { display: table; overflow: visible; min-width: 100%; }
+}
+
+/* revisão visual P2-6 (decisão PM-2026-11-23-H): títulos do Studio em Inter (fonte de interface), mesmos tamanhos e pesos; o portal não muda */
+.studio :is(h1, h2, h3, h4, h5, h6) { font-family: var(--ln-font-ui); }
+
+/* ---- refino do lançamento, pacote C, item 2: tabelas ---- */
+/* cabeçalho fixo na rolagem: o fundo é opaco (token) e a linha de baixo vira sombra interna, porque a borda colapsada não acompanha o sticky */
+.st-table thead th { position: sticky; top: 0; z-index: 1; box-shadow: inset 0 -1px 0 var(--st-line-strong); border-bottom: 0; }
+/* leitura da linha: foco/hover com o tom neutro do design system; números e datas alinham pelos dígitos */
+.st-table tbody tr:hover > * { background: var(--ln-color-surface-subtle); }
+.st-table td, .st-table th { font-variant-numeric: tabular-nums; }
+.st-table caption { padding: var(--ln-space-1) 0; }
+/* selos de estado: o mesmo ritmo do StatusPill (texto pequeno, pílula), tons só dos pares -bg/-fg dos tokens */
+.st-badge { font-size: var(--ln-text-xs); line-height: var(--ln-leading-xs); padding: 0 var(--ln-space-2); }
+/* quadro rolável: no celular rola nos dois eixos com altura limitada, para o cabeçalho fixar DENTRO dele (a página não rola na horizontal) */
+@media (max-width: 860px) {
+  .studio .st-quadro { max-height: 75vh; overflow: auto; }
+}
+
+/* ---- refino do lançamento, pacote C, item 1: casca (menu lateral) ---- */
+/* grupos recolhíveis: o título do grupo é um botão (aria-expanded) com o mesmo visual do título do design system */
+.studio .st-nav-grupo__botao { display: flex; width: 100%; align-items: center; gap: var(--ln-space-2); min-height: var(--ln-touch-target); padding: 0 var(--ln-space-3); background: transparent; color: var(--ln-color-signal); border: 0; border-radius: var(--ln-radius-md); font: inherit; font-size: var(--ln-text-xs); letter-spacing: 0.08em; text-transform: uppercase; font-weight: var(--ln-weight-bold); text-align: left; cursor: pointer; }
+.studio .st-nav-grupo__botao:hover { background: color-mix(in srgb, var(--ln-color-white) 12%, transparent); }
+.studio .st-nav-grupo__botao::after { content: ''; flex: none; width: 8px; height: 8px; margin-left: auto; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); }
+.studio .st-nav-grupo__botao[aria-expanded='true']::after { transform: rotate(45deg); }
+.studio .st-nav-grupo__qtd { font-weight: var(--ln-weight-regular, 400); opacity: 0.85; }
+.studio .ln-sidebar__group.st-nav-grupo + .ln-sidebar__group.st-nav-grupo { margin-top: var(--ln-space-1); }
+.studio .ln-sidebar__list[hidden] { display: none; }
+/* item ativo claro: fundo branco e texto da cor primária (par do brandkit, contraste 12,04:1) */
+.studio .ln-sidebar .ln-sidebar__link[aria-current='page'] { background: var(--ln-color-white); color: var(--ln-color-primary); border-left-color: var(--ln-color-signal); }
+.studio .ln-sidebar .ln-sidebar__link { flex-wrap: wrap; }
+.studio .st-nav-pill { font-size: var(--ln-text-xs); line-height: var(--ln-leading-xs); padding: 0 var(--ln-space-2); white-space: normal; }
+/* foco visível sobre o fundo escuro do menu: o anel azul do corpo não contrasta aqui */
+.studio .ln-sidebar :focus-visible { outline-color: var(--ln-color-white); }
+
+/* ---- refino do lançamento, pacote C, item 3: formulários ---- */
+.studio .st-label-linha { display: flex; align-items: baseline; gap: var(--ln-space-1); }
+.studio .st-obrig { color: var(--st-danger); font-weight: var(--ln-weight-bold); }
+/* controle com erro: borda e halo no tom de perigo do design system (não só a cor: a mensagem fica ligada por aria-describedby) */
+.studio .st-field input[aria-invalid='true'], .studio .st-field select[aria-invalid='true'], .studio .st-field textarea[aria-invalid='true'] { border-color: var(--st-danger); box-shadow: 0 0 0 1px var(--st-danger); }
+.studio .st-field .err::before { content: 'Erro: '; font-weight: var(--ln-weight-bold); }
+/* resumo de erros no topo do formulário: lista de links para os campos */
+.studio .st-alert ul { margin: var(--ln-space-2) 0 0; padding-left: var(--ln-space-4); }
+.studio .st-alert[tabindex='-1']:focus { outline: var(--ln-focus-width) solid var(--ln-color-focus); outline-offset: var(--ln-focus-offset); }
+/* no celular a ação de salvar fica presa no rodapé da tela, sempre ao alcance do polegar; a rolagem reserva o espaço dela */
+@media (max-width: 860px) {
+  .studio .st-barra-salvar { position: sticky; bottom: 0; z-index: 2; padding: var(--ln-space-3); background: var(--ln-color-white); border-top: 1px solid var(--st-line-strong); }
+  .studio .st-barra-salvar .st-btn { flex: 1 1 auto; }
+  html:has(.st-barra-salvar) { scroll-padding-bottom: 88px; }
+}
+
+/* Radar de campanhas (Intelligence): agenda do mês em barras, faixas por programa só com tokens do Brandkit */
+.ln-radar__filtros { display: flex; flex-wrap: wrap; gap: var(--ln-space-3); align-items: end; margin-bottom: var(--ln-space-4); }
+.ln-radar__nota { color: var(--st-muted); font-size: 13px; }
+.ln-radar__kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--ln-space-3); }
+.ln-radar__kpis strong { display: block; font-size: 26px; line-height: 1.1; color: var(--st-accent); }
+.ln-radar__kpis span { display: block; font-size: 12px; color: var(--st-muted); margin-top: var(--ln-space-1); }
+.ln-radar__agenda { border-collapse: collapse; table-layout: fixed; font-size: 11px; min-width: 900px; width: 100%; }
+.ln-radar__agenda th, .ln-radar__agenda td { border-right: 1px solid var(--st-line); border-bottom: 1px solid var(--st-line); padding: 4px 2px; text-align: center; white-space: nowrap; overflow: clip; text-overflow: ellipsis; }
+.ln-radar__agenda .ln-radar__faixa { width: 120px; text-align: left; padding-left: var(--ln-space-2); font-weight: 700; }
+.ln-radar__agenda .fds { background: var(--ln-color-surface-subtle); }
+.ln-radar__agenda .hoje { background: var(--ln-color-danger-bg); border-left: 2px solid var(--ln-color-danger); border-right: 2px solid var(--ln-color-danger); }
+.ln-radar__barra { text-align: left; font-weight: 700; border-radius: 0 var(--ln-radius-lg) 0 0; }
+.ln-radar__barra--latam { background: var(--ln-color-primary); color: var(--ln-color-white); }
+.ln-radar__barra--smiles { background: var(--ln-color-warning-bg); color: var(--ln-color-warning-fg); }
+.ln-radar__barra--azul { background: var(--ln-color-info-bg); color: var(--ln-color-info-fg); }
+.ln-radar__barra--livelo { background: var(--ln-color-danger-bg); color: var(--ln-color-danger-fg); }
+.ln-radar__barra--esfera { background: var(--ln-color-neutral-bg); color: var(--ln-color-neutral-fg); }
+.ln-radar__barra--outros { background: var(--ln-color-success-bg); color: var(--ln-color-success-fg); }
+.ln-radar__num { display: inline-block; min-width: 14px; padding: 0 3px; border-radius: var(--ln-radius-pill); background: var(--ln-color-white); color: var(--ln-color-black); font-size: 10px; text-align: center; }
+.ln-radar__legenda { font-size: 13px; columns: 2 320px; margin-top: var(--ln-space-3); }
+.ln-radar__pares { list-style: none; padding: 0; display: grid; gap: var(--ln-space-3); }
+.ln-radar__hora { display: inline-block; min-width: 92px; font-weight: 700; color: var(--st-accent); }
+.ln-radar__rotulo { display: flex; gap: var(--ln-space-2); }
+.st-badge.ln-radar__ameaca--propria { background: var(--ln-color-info-bg); color: var(--ln-color-info-fg); }
+.st-badge.ln-radar__ameaca--baixa { background: var(--ln-color-neutral-bg); color: var(--ln-color-neutral-fg); }
+.st-badge.ln-radar__ameaca--media { background: var(--ln-color-warning-bg); color: var(--ln-color-warning-fg); }
+.st-badge.ln-radar__ameaca--alta { background: var(--ln-color-danger-bg); color: var(--ln-color-danger-fg); }
+.st-badge.ln-radar__ameaca--critica { background: var(--ln-color-danger); color: var(--ln-color-white); }
+.st-badge.ln-radar__cob--ativa { background: var(--ln-color-success-bg); color: var(--ln-color-success-fg); }
+.st-badge.ln-radar__cob--nc { background: var(--ln-color-warning-bg); color: var(--ln-color-warning-fg); }
+.st-badge.ln-radar__cob--nao_vista { background: var(--ln-color-neutral-bg); color: var(--ln-color-neutral-fg); }

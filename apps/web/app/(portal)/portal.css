@@ -1,0 +1,492 @@
+/*
+ * Layout específico do portal (prefixo pt-). Tokens, base, Header, Footer, ArticleCard, EmptyState,
+ * Pagination, Breadcrumb, Button e AdSlot vêm de @ln/ui (classes ln-* e variáveis --ln-*).
+ * Regra: nada de hex solto aqui; tudo por token. Densidade de portal de notícias: seções de 24px,
+ * títulos de 20px com barra curta, grades de 16px, cartões sem caixa de imagem quando não há foto.
+ */
+.pt { display: flex; flex-direction: column; min-height: 100vh; font-family: var(--ln-font-ui); font-size: var(--ln-text-md); line-height: 1.5; }
+.pt-wrap { width: 100%; max-width: var(--ln-layout-container); margin: 0 auto; padding: 0 var(--ln-layout-gutter); }
+.pt-main { flex: 1; padding-bottom: var(--ln-space-4); }
+.pt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pt-meta { color: var(--ln-color-text-muted); font-size: 0.8125rem; line-height: 1.25rem; }
+.pt-lead { font-size: var(--ln-text-lg); line-height: var(--ln-leading-lg); color: var(--ln-color-text-muted); max-width: 760px; margin: var(--ln-space-2) 0 0; }
+.pt h1 { color: var(--ln-color-primary); font-size: clamp(1.625rem, 3.2vw, 2.25rem); letter-spacing: -0.01em; line-height: 1.18; }
+.pt-more { font-weight: var(--ln-weight-bold); color: var(--ln-color-secondary-strong); font-size: var(--ln-text-sm); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+/* Seta dos rótulos "Ver todas/editoria" (SVG no lugar do carácter U+2192, fora do subset latin). */
+/* Botões lado a lado que, no celular, quebram de linha com respiro. */
+.pt-botoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.pt-arrow { display: inline-block; vertical-align: -0.15em; margin-left: 0.35em; }
+.pt-arrow:first-child { margin: 0 0.35em 0 0; }
+.pt-kicker { font-size: var(--ln-text-xs); font-weight: var(--ln-weight-bold); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ln-color-secondary-strong); }
+.pt-sponsored { display: inline-block; border: 1px solid var(--ln-color-primary); color: var(--ln-color-primary); font-size: 0.6875rem; font-weight: var(--ln-weight-bold); padding: 1px 6px; border-radius: var(--ln-radius-sm); text-transform: uppercase; }
+
+/* seções: título 20px com barra curta de 3px (como o SectionHeading do DS) */
+.pt-section { margin: var(--ln-space-5) 0; }
+.pt-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--ln-space-3); border-bottom: 1px solid var(--ln-color-border); margin-bottom: var(--ln-space-3); padding-bottom: var(--ln-space-2); position: relative; }
+.pt-section-head::after { content: ''; position: absolute; left: 0; bottom: -1px; width: 40px; height: 3px; background: var(--ln-color-primary); }
+.pt-section-head h2 { margin: 0; font-size: var(--ln-text-xl); line-height: var(--ln-leading-xl); color: var(--ln-color-primary); }
+
+/* grades e colunas */
+.pt-grid { display: grid; gap: var(--ln-space-4); grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; }
+.pt-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pt-hero { display: grid; gap: var(--ln-space-5); grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; }
+/* destaque sem foto: manchete em largura total e os demais em linha (sem vazio ao lado) */
+.pt-hero--text { grid-template-columns: minmax(0, 1fr); gap: var(--ln-space-4); }
+.pt-hero--text .ln-card--lg .ln-card__title { max-width: 28ch; }
+.pt-layout { display: grid; gap: var(--ln-space-6); grid-template-columns: minmax(0, 1fr) 320px; align-items: start; }
+.pt-col { min-width: 0; }
+/* sem conteúdo ainda: só a Agenda, numa coluna estreita (sem lateral vazia) */
+.pt-layout--solo { grid-template-columns: minmax(0, 420px); }
+.pt-side { display: grid; gap: var(--ln-space-4); }
+.pt-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--ln-space-1); }
+.pt-panel { border: 1px solid var(--ln-color-border); background: var(--ln-color-surface-subtle); border-radius: var(--ln-radius-lg); padding: var(--ln-space-4); }
+.pt-panel-title { margin: 0 0 var(--ln-space-2); font-size: var(--ln-text-lg); line-height: var(--ln-leading-lg); color: var(--ln-color-primary); }
+.pt-panel .pt-more { display: inline-block; margin-top: var(--ln-space-2); }
+.pt-panel .ln-card--compact:last-child { border-bottom: 0; }
+/* V-09: "Em alta" nas páginas internas = posição + título (sem data nem autoria), mais baixo que o conteúdo */
+.pt-side--compact .ln-card--ranked .ln-card__byline, .pt-side--compact .ln-card--ranked .ln-card__meta { display: none; }
+.pt-side--compact .ln-card--ranked { padding-block: var(--ln-space-1); }
+.pt-side--compact .ln-card--ranked .ln-card__title { font-size: var(--ln-text-sm); line-height: 1.35; }
+
+.pt-pagehead { padding: var(--ln-space-4) 0 var(--ln-space-2); border-bottom: 1px solid var(--ln-color-border); margin-bottom: var(--ln-space-4); }
+.pt-chips { display: flex; gap: var(--ln-space-2); flex-wrap: wrap; margin: 0 0 var(--ln-space-4); padding: 0; list-style: none; }
+.pt-chip { display: inline-flex; align-items: center; min-height: 36px; border: 1px solid var(--ln-color-border-strong); border-radius: var(--ln-radius-pill); padding: 0 var(--ln-space-3); font-size: var(--ln-text-sm); font-weight: var(--ln-weight-medium); background: var(--ln-color-white); color: var(--ln-color-primary); text-decoration: none; }
+.pt-chip[aria-current='true'], .pt-chip[aria-current='page'] { background: var(--ln-color-primary); color: var(--ln-color-white); border-color: var(--ln-color-primary); }
+
+/* matéria */
+.pt-article { max-width: 760px; padding-top: var(--ln-space-5); } /* N-01: o respiro sob o cabeçalho é da matéria, não do .pt-layout (que não existe sem lateral) */
+.pt-article h1 { margin-bottom: var(--ln-space-2); }
+.pt-article-sub { font-size: var(--ln-text-xl); line-height: var(--ln-leading-xl); color: var(--ln-color-text-muted); font-family: var(--ln-font-editorial, Georgia, serif); margin-bottom: var(--ln-space-3); }
+.pt-byline { font-size: var(--ln-text-sm); color: var(--ln-color-text-muted); display: flex; flex-wrap: wrap; gap: 6px 14px; margin-bottom: var(--ln-space-4); }
+.pt-figure { margin: 0 0 var(--ln-space-4); }
+.pt-figure figcaption { font-size: var(--ln-text-xs); color: var(--ln-color-text-muted); margin-top: 6px; }
+.pt-body { font-family: var(--ln-font-editorial, Georgia, serif); font-size: 1.1875rem; line-height: 1.7; }
+.pt-body h2 { font-family: var(--ln-font-ui); font-size: var(--ln-text-xl); margin: var(--ln-space-5) 0 var(--ln-space-2); }
+.pt-body p { margin: 0 0 14px; }
+.pt-body blockquote { margin: var(--ln-space-4) 0; padding: 6px 0 6px var(--ln-space-4); border-left: 4px solid var(--ln-color-secondary); color: var(--ln-color-primary); font-style: italic; }
+.pt-sources { border-top: 1px solid var(--ln-color-border); margin-top: var(--ln-space-5); padding-top: var(--ln-space-4); font-size: 0.9375rem; }
+.pt-sources h2 { font-size: var(--ln-text-lg); }
+.pt-sources ul { padding-left: var(--ln-space-4); }
+.pt-sources a { text-decoration: underline; }
+
+/* agenda */
+.pt-event { display: grid; grid-template-columns: 52px 1fr; gap: var(--ln-space-3); padding: var(--ln-space-2) 0; }
+.pt-list > .pt-event { border-bottom: 1px solid var(--ln-color-border); }
+.pt-list > .pt-event:last-child { border-bottom: 0; }
+.pt-event-title { font-weight: var(--ln-weight-bold); font-size: var(--ln-text-sm); }
+.pt-date { background: var(--ln-color-primary); color: var(--ln-color-white); border-radius: var(--ln-radius-md); text-align: center; padding: 6px 0; line-height: 1.1; align-self: start; }
+.pt-date b { display: block; font-size: var(--ln-text-xl); }
+.pt-date span { font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* tabelas e métricas */
+.pt-table { width: 100%; border-collapse: collapse; font-size: var(--ln-text-sm); }
+.pt-table th, .pt-table td { text-align: left; padding: var(--ln-space-2) var(--ln-space-3); border-bottom: 1px solid var(--ln-color-border); vertical-align: top; }
+.pt-table th { background: var(--ln-color-mint); color: var(--ln-color-primary); font-size: var(--ln-text-xs); text-transform: uppercase; letter-spacing: 0.05em; }
+/* position: relative: toda região de rolagem é o bloco de contenção dos filhos absolutos (texto só para leitor de tela, .pt-sr). Sem isso eles saíam da região e alargavam a página (P1-1 da revisão do staging 56e4cdc: perfil de pessoa a 390 px). */
+.pt-scroll { overflow-x: auto; position: relative; }
+.pt-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ln-space-3); margin: var(--ln-space-3) 0; }
+.pt-metric { border: 1px solid var(--ln-color-border); border-radius: var(--ln-radius-md); padding: var(--ln-space-3); background: var(--ln-color-surface-subtle); }
+.pt-metric small { display: block; color: var(--ln-color-text-muted); font-size: var(--ln-text-xs); }
+.pt-metric strong { font-size: var(--ln-text-xl); color: var(--ln-color-primary); }
+.pt-state { font-size: 0.6875rem; font-weight: var(--ln-weight-bold); color: var(--ln-color-warning-fg); background: var(--ln-color-warning-bg); border-radius: var(--ln-radius-sm); padding: 1px 6px; }
+/* Faixa sempre escura: os tokens claros ficam fixos (como no rodapé), senão no tema escuro o branco vira superfície escura e o texto some. */
+.pt-hero-band { --ln-color-white: #ffffff; --ln-color-mint: #e9edf2; background: var(--ln-color-primary); color: var(--ln-color-white); border-radius: var(--ln-radius-xl); padding: clamp(24px, 4vw, 40px); margin: var(--ln-space-5) 0; }
+.pt-hero-band h1, .pt-hero-band h2 { color: var(--ln-color-white); }
+.pt-hero-band p { color: var(--ln-color-mint); max-width: 680px; }
+/* Botões sobre o fundo escuro do bloco de abertura (auditoria V-04). Primário claro e secundário com contorno; foco visível em branco. */
+.pt-hero-band a.ln-btn--primary, .ln-root .pt-hero-band a.ln-btn--primary { background: var(--ln-color-white); color: var(--ln-color-primary); border-color: var(--ln-color-white); }
+.pt-hero-band a.ln-btn--primary:hover, .ln-root .pt-hero-band a.ln-btn--primary:hover { background: var(--ln-color-mint); border-color: var(--ln-color-mint); color: var(--ln-color-primary); }
+.pt-hero-band .ln-btn--ghost, .ln-root .pt-hero-band .ln-btn--ghost { background: transparent; color: var(--ln-color-white); border-color: var(--ln-color-white); }
+.pt-hero-band .ln-btn--ghost:hover, .ln-root .pt-hero-band .ln-btn--ghost:hover { background: rgba(255, 255, 255, 0.16); color: var(--ln-color-white); }
+.pt-hero-band a.ln-btn:focus-visible, .ln-root .pt-hero-band a.ln-btn:focus-visible { outline: 3px solid var(--ln-color-white); outline-offset: 3px; }
+
+@media (min-width: 1024px) {
+  .pt-wrap { padding: 0 var(--ln-layout-gutter-lg); }
+}
+@media (max-width: 1023px) {
+  .pt-layout { grid-template-columns: minmax(0, 1fr); }
+  .pt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pt-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .pt-hero { grid-template-columns: minmax(0, 1fr); }
+  .pt-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pt-body { font-size: 1.0625rem; }
+}
+@media (max-width: 639px) {
+  /* mobile: lista densa em uma coluna; cartões só de texto ficam compactos */
+  .pt-grid, .pt-grid-3 { grid-template-columns: minmax(0, 1fr); gap: var(--ln-space-3); }
+  .pt-grid .ln-card, .pt-grid-3 .ln-card { padding-bottom: var(--ln-space-3); border-bottom: 1px solid var(--ln-color-border); }
+  .pt-event { grid-template-columns: 48px 1fr; }
+}
+
+/* matéria: imagem na largura da coluna, rótulo visível e aviso de correção/errata */
+.pt-figure img { display: block; width: 100%; max-width: 100%; height: auto; border-radius: 8px; }
+.pt-img-label { color: var(--ln-color-primary); }
+.pt-correction { border: 1px solid #7a4b00; background: #fff8e6; color: #3d2600; border-radius: 8px; padding: 12px 14px; margin: 0 0 16px; }
+.pt-correction h2 { font-family: var(--ln-font-ui); font-size: 15px; margin: 0 0 4px; color: #5a3700; }
+.pt-correction p { margin: 0 0 4px; white-space: pre-line; }
+
+/* Alvos de toque de 44 px no mobile (UI/UX): links de tabela do mídia kit e chips de filtro/atalho. No desktop nada muda. */
+@media (max-width: 1023px) {
+  .pt-chip { min-height: var(--ln-touch-target); }
+  .pt-table a.pt-tap { display: inline-flex; align-items: center; min-height: var(--ln-touch-target); min-width: var(--ln-touch-target); }
+}
+
+/* matéria: breadcrumb, selo e kicker com respiro (o selo MOCK encostava no breadcrumb) */
+.pt-article .ln-breadcrumb { margin-bottom: var(--ln-space-3); }
+.pt-article .pt-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ln-space-2); margin-bottom: var(--ln-space-2); }
+
+/* V-01: destaque da home. O card lg já divide imagem|texto em telas largas; dentro da coluna 7/12 do hero isso espremia o texto
+ * (manchete em 5 linhas, autor cortado). Aqui o card empilha: imagem 16:9 em cima, manchete e linha de autoria embaixo. */
+.pt-hero-main .ln-card--lg:not(.ln-card--noimg) { grid-template-columns: minmax(0, 1fr); gap: var(--ln-space-3); }
+.pt-hero-main .ln-card--lg .ln-card__byline { flex-wrap: wrap; white-space: normal; row-gap: 2px; }
+.pt-hero-main .ln-card--lg .ln-card__excerpt { -webkit-line-clamp: 2; }
+.pt-hero--text .pt-hero-main .ln-card--lg { max-width: 920px; }
+/* 12/12/2026 (print do proprietário, 390 px): a manchete do destaque quebrava em linhas curtas e iguais (text-wrap: balance) e deixava
+ * uma faixa vazia à direita; aqui ela enche a linha e só evita a última palavra sozinha. O sublinhado do toque ficava preso no celular
+ * (o :hover do iOS não sai depois do toque): sublinha só onde há ponteiro de verdade. */
+.pt-hero-main .ln-card__title { text-wrap: pretty; }
+@media (hover: none) {
+  .ln-root .pt-hero-main .ln-card__link:hover, .ln-root .pt-hs__link:hover { text-decoration: none; }
+}
+
+/* V-02: topo da matéria com ritmo único (breadcrumb → selos → título → subtítulo → autoria → imagem) */
+.pt-layout:has(> .pt-col > .pt-article) { padding-top: 0; } /* matéria: coluna e lateral começam na mesma linha, com respiro sob o cabeçalho */
+.pt-article h1 { margin-top: var(--ln-space-1); line-height: var(--ln-leading-3xl); }
+.pt-article .pt-byline { margin-bottom: var(--ln-space-3); padding-bottom: var(--ln-space-3); border-bottom: 1px solid var(--ln-color-border); }
+.pt-article .pt-figure { margin-top: 0; }
+
+/* V-06: grade que se ajusta ao número de itens (sem 2/3 da largura vazios) */
+.pt-grid--n1 { grid-template-columns: minmax(0, 1fr); }
+.pt-grid--n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pt-grid--n1 .ln-card--noimg { max-width: 640px; }
+@media (max-width: 639px) { .pt-grid--n2 { grid-template-columns: minmax(0, 1fr); } }
+
+/* V-10: escala de espaço do DS entre blocos (breadcrumb longe do cabeçalho; busca separada do resultado) */
+.pt-pagehead { padding-top: var(--ln-space-5); }
+.pt-layout:has(> .pt-col > .pt-article) { padding-top: 0; }
+.pt-main .ln-search { margin-bottom: var(--ln-space-5); }
+
+/* V-11: alvos de toque >= 44px e mais manchetes na primeira dobra do mobile */
+@media (max-width: 1023px) {
+  .pt-more { display: inline-flex; align-items: center; min-height: var(--ln-touch-target); }
+  .pt-event-title, .pt-event h3 a { display: inline-flex; align-items: center; min-height: var(--ln-touch-target); }
+  .pt-chip { min-height: var(--ln-touch-target); }
+  .pt-article li > a { display: inline-flex; align-items: center; min-height: var(--ln-touch-target); }
+}
+@media (max-width: 639px) {
+  /* destaque da home no mobile: sem resumo (a manchete e a autoria bastam), para caber ao menos 4 manchetes na 1ª dobra */
+  .pt-hero-main .ln-card--lg .ln-card__excerpt { display: none; }
+  .pt-section { margin: var(--ln-space-4) 0; }
+  /* V-11 (375x812): manchete do destaque em 22/28 e menos respiro interno no mobile; a 4ª manchete inteira cabe na 1ª dobra */
+  .pt-hero-main .ln-card--lg:not(.ln-card--noimg) { gap: var(--ln-space-2); }
+  .pt-hero-main .ln-card--lg .ln-card__title { font-size: 1.375rem; line-height: 1.75rem; }
+  .pt-hero { gap: var(--ln-space-3); }
+  .pt-section-head { margin-bottom: var(--ln-space-2); }
+}
+
+/* Mapa visual das posições de anúncio do mídia kit (auditoria V-13): esquema em proporção das dimensões do inventário. */
+.pt-map { margin: var(--ln-space-4) 0; }
+.pt-map svg { display: block; width: 100%; max-width: 760px; height: auto; }
+.pt-map .pt-map-page { fill: var(--ln-color-white); stroke: var(--ln-color-border); stroke-width: 1.5; }
+.pt-map .pt-map-slot { fill: var(--ln-color-mint); stroke: var(--ln-color-primary); stroke-width: 2; }
+.pt-map .pt-map-editorial { fill: var(--ln-color-white); stroke: var(--ln-color-border); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.pt-map .pt-map-text { fill: var(--ln-color-primary); font-size: 20px; font-weight: 700; font-family: inherit; }
+.pt-map .pt-map-small { fill: var(--ln-color-primary); font-size: 17px; font-family: inherit; }
+.pt-map .pt-map-cap { fill: var(--ln-color-primary); font-size: 15px; font-family: inherit; }
+.pt-map figcaption { margin-top: var(--ln-space-2); font-size: var(--ln-text-sm); }
+.pt-map-list { margin: var(--ln-space-2) 0 0; padding-left: 1.2em; font-size: var(--ln-text-sm); }
+
+/* P3-5 (UI/UX): no desktop o mapa fica à esquerda e a lista de posições à direita (a página perde ~370 px); no mobile segue empilhado */
+@media (min-width: 1024px) {
+  .pt-map { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: var(--ln-space-5); align-items: start; }
+  .pt-map svg { grid-column: 1; grid-row: 1; max-width: 520px; }
+  .pt-map figcaption { grid-column: 1; grid-row: 2; }
+  .pt-map-list { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+}
+
+/* P2-a (UI/UX): o viewBox (672 unidades) vai a ~380 px no celular, escala ~0,56; sobe as fontes (unidades do viewBox) para o texto render >= 11 px */
+@media (max-width: 639px) {
+  .pt-map .pt-map-text { font-size: 26px; }
+  .pt-map .pt-map-small { font-size: 26px; }
+  .pt-map .pt-map-cap { font-size: 26px; }
+}
+
+/* P3-a (UI/UX): kicker do bloco de abertura em verde de destaque do design system (antes: var(--pt-signal), que não existe) */
+.pt-hero-band .pt-kicker--signal { color: var(--ln-color-signal); }
+
+/* P3-b (UI/UX): título de abertura do mídia kit com escala de exibição (só esta página): 28 px no celular, 44 px no desktop largo */
+.pt .pt-hero-band--mk h1 { font-size: clamp(1.75rem, 1rem + 3vw, 2.75rem); line-height: 1.15; }
+
+/* P3-d (UI/UX): Audiência em duas colunas no desktop (tempo real | histórico), cada métrica em cartão de largura natural; empilha no celular */
+.pt-audience { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ln-space-2) var(--ln-space-5); }
+.pt-audience .pt-metrics { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+@media (min-width: 768px) { .pt-audience { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } }
+/* Publicidade no mobile (≤ 767 px): formatos 320×100 e 300×250 do inventário. A caixa do DS traz proporção inline do formato desktop
+   (ex.: 1280×150, que viraria uma faixa de 46 px); aqui ela é trocada pela do formato mobile. Reserva só enquanto o criativo carrega
+   (TOP/rodapé 320×100; sidebars 300×250) e, com o criativo real, usa a dimensão dele. Sem criativo a posição recolhe (nada reservado). */
+@media (max-width: 767px) {
+  /* width: 100% evita que a margem automática encolha o wrapper ao tamanho do texto do rótulo (a caixa de 300×250 saía com 189 px). */
+  .pt-ad[data-device='mobile'] { width: 100%; margin-inline: auto; text-align: center; }
+  .pt-ad[data-device='mobile'][data-state='reservado'] .ln-ad__box { aspect-ratio: 320 / 100 !important; max-width: 320px !important; }
+  .pt-ad[data-device='mobile'][data-state='reservado'][data-position^='SIDEBAR'] .ln-ad__box { aspect-ratio: 300 / 250 !important; max-width: 300px !important; }
+  .pt-ad[data-device='mobile'][data-state='ad'] .ln-ad__box { aspect-ratio: var(--pt-ad-w) / var(--pt-ad-h) !important; max-width: calc(var(--pt-ad-w) * 1px) !important; }
+}
+
+/* O plano manda: posição só-mobile não ocupa espaço no desktop, e posição sem formato mobile não ocupa espaço no mobile (sem salto de layout). */
+@media (min-width: 768px) { .pt-ad[data-desktop='false'] { display: none; } }
+@media (max-width: 767px) { .pt-ad[data-mobile-formats='nenhum'] { display: none; } }
+
+/* Breadcrumb: o separador "/" fica no FIM do item anterior (::after) em vez de no começo do próximo (::before). Com título longo o item quebra de linha e o
+   "/" ficava sozinho no começo da linha (P2-5 da revisão visual int/012). O DS (packages/ui) usa ::before; aqui só se troca o lado, sem editar o pacote. */
+.pt .ln-breadcrumb__item + .ln-breadcrumb__item::before { content: none; margin: 0; }
+/* O último item é texto, sem a altura mínima dos links: centrado, senão fica acima da linha. */
+.pt .ln-breadcrumb__list { align-items: center; }
+.pt .ln-breadcrumb__item:not(:last-child)::after { content: "/"; margin-inline: var(--ln-space-2); color: var(--ln-role-fg-muted); }
+
+/* A-3: destaque com imagem em tela larga: a coluna de itens acompanha a altura do card principal (linhas de mesma altura), sem o vazio sob o 4º item */
+@media (min-width: 1024px) {
+  .pt-hero:not(.pt-hero--text) { align-items: stretch; }
+}
+
+/* P3-4 (revisão do staging 56e4cdc): sem lateral a matéria é filha direta do .pt-wrap e a coluna de leitura de 760 px ficava à esquerda, com ~40% da
+   largura vazia a 1440 px. Só nesse caso a coluna é centralizada; com lateral ela fica dentro de .pt-col (grade de duas colunas) e não muda. */
+.pt-wrap > .pt-article { margin-inline: auto; }
+
+/* P3-1 (revisão do staging 56e4cdc): nos perfis de pessoa e de empresa o nome aparecia 3 vezes a 390 px (último item do breadcrumb, que quebrava numa
+   2ª linha, e o h1). No celular o último item do breadcrumb do cabeçalho de página (a própria página) sai da vista, mas continua no DOM e com
+   aria-current para leitor de tela; no desktop nada muda. O breadcrumb da matéria (.pt-article) não é afetado. */
+@media (max-width: 767px) {
+  .pt-pagehead .ln-breadcrumb__item:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* o item antes do escondido não leva o "/" (ficava uma barra pendurada no fim da linha; ressalva P3 do QA 8) */
+  .pt-pagehead .ln-breadcrumb__item:nth-last-child(2)::after { content: none; }
+}
+
+/* P3-5: categorias de preço do mídia kit recolhíveis (<details>); o título da categoria é o alvo de toque (44 px). */
+.pt-fold { border-top: 1px solid var(--ln-color-border); padding-block: var(--ln-space-1); }
+.pt-fold > summary { display: flex; align-items: center; gap: var(--ln-space-2); min-height: var(--ln-touch-target); cursor: pointer; font-weight: 700; }
+.pt-fold[open] > summary { margin-bottom: var(--ln-space-2); }
+/* P3-5 (UI/UX): a categoria recolhida precisa parecer expansível. Seta ▸ fechada e ▾ aberta, na cor do título, a 8 px do texto (o gap do resumo),
+   sem ser lida pelo leitor de tela (texto alternativo vazio). Largura fixa para o título não pular ao abrir. */
+.pt-fold > summary::before { content: '▸' / ''; display: inline-block; flex: none; width: 1em; text-align: center; color: inherit; }
+.pt-fold[open] > summary::before { content: '▾' / ''; }
+
+/* Aviso de cookies aberto (Consentimento.tsx informa a altura real): o fim da página e a rolagem até um controle reservam o espaço
+   dele. Fechado, a variável não existe e nada sobra. Só na tela: no papel o aviso não sai. */
+@media screen {
+  html { scroll-padding-bottom: var(--pt-consent-h, 0px); }
+  body { padding-bottom: var(--pt-consent-h, 0px); }
+}
+
+/* P3-5 (UI/UX, exigência): o mídia kit impresso ou salvo em PDF traz TODAS as tabelas de preço. Um <details> fechado esconde o conteúdo também no papel;
+   aqui o conteúdo das categorias fechadas passa a sair, com o título de cada uma. Setas e marcadores de abrir/fechar não saem no papel. */
+@media print {
+  .pt-fold::details-content { content-visibility: visible; }
+  .pt-fold > summary { list-style: none; }
+  .pt-fold > summary::-webkit-details-marker { display: none; }
+  .pt-fold > summary::marker { content: none; }
+  .pt-fold > summary::before, .pt-fold[open] > summary::before { content: none; }
+  /* Controles que não fazem sentido no papel (botões, atalhos, formulário). */
+  .pt-no-print { display: none !important; }
+  /* P2 da auditoria do int/031: o PDF do mídia kit saía com cabeçalho, menu, rodapé e banner de cookies — cara de rascunho.
+     No papel sai só a peça comercial: nada de navegação, rodapé, aviso de cookies nem link de pular para o conteúdo. */
+  .ln-header, .ln-footer, .ln-consent, [data-testid='consentimento-banner'] { display: none !important; }
+  .pt-main { padding-bottom: 0 !important; }
+  .pt-wrap { max-width: none; padding: 0 !important; }
+  /* A faixa do topo é a peça de abertura do mídia kit: mantém o fundo no papel. */
+  .pt-hero-band--mk { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* Tabelas longas: uma linha não parte no meio da página e o cabeçalho se repete. */
+  .pt-table thead { display: table-header-group; }
+  .pt-table tr { break-inside: avoid; }
+  .pt-section > h2 { break-after: avoid; }
+}
+
+/* Leitura da matéria (especificação do LN UI/UX Director, 28/11/2026). Só tokens. O prefixo ".pt .pt-article" vence as regras
+ * anteriores da matéria acima (.pt-article-sub, .pt-body, .pt-sources). */
+.pt .pt-article { max-width: 40rem; } /* medida de leitura: ~70 caracteres por linha no desktop */
+
+/* trilha: o último item (a própria matéria) repete o título; sai da vista, continua para leitor de tela */
+.pt .pt-article .ln-breadcrumb__item:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pt .pt-article .ln-breadcrumb__item:nth-last-child(2)::after { content: none; }
+
+/* abertura: chapéu, título, linha fina, assinatura */
+.pt .pt-article .pt-kicker { margin: 0 0 var(--ln-space-2); }
+.pt .pt-article h1 { font-size: 1.75rem; line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; margin: 0 0 var(--ln-space-3); }
+.pt .pt-article .pt-article-sub { font-family: var(--ln-font-editorial); font-size: 1.125rem; line-height: 1.5; color: var(--ln-color-text-muted); margin: 0 0 var(--ln-space-4); }
+.pt .pt-article .pt-byline { display: flex; flex-wrap: wrap; gap: 2px var(--ln-space-4); margin: 0 0 var(--ln-space-5); padding: var(--ln-space-3) 0; border-block: 1px solid var(--ln-color-border); font-size: var(--ln-text-sm); line-height: var(--ln-leading-sm); color: var(--ln-color-text-muted); }
+.pt .pt-article .pt-byline > span:first-child { flex-basis: 100%; font-weight: var(--ln-weight-bold); color: var(--ln-color-primary); }
+
+/* imagem (opcional). Sem imagem não há caixa, espaço reservado nem arte genérica: a assinatura encosta no texto. */
+.pt .pt-article .pt-figure { margin: 0 0 var(--ln-space-5); }
+.pt .pt-article .pt-figure img { aspect-ratio: 16 / 9; object-fit: cover; }
+
+/* corpo */
+.pt .pt-article .pt-body { font-family: var(--ln-font-editorial); font-size: 1.125rem; line-height: 1.65; color: var(--ln-color-black); overflow-wrap: break-word; }
+.pt .pt-article .pt-body p { margin: 0 0 1.25em; }
+.pt .pt-article .pt-body h2 { position: relative; margin: 2.5rem 0 0.75rem; padding-top: 0.875rem; font-family: var(--ln-font-ui); font-size: 1.3125rem; line-height: 1.3; color: var(--ln-color-primary); text-wrap: balance; }
+.pt .pt-article .pt-body h2::before { content: ''; position: absolute; top: 0; left: 0; width: 40px; height: 3px; background: var(--ln-color-primary); }
+.pt .pt-article .pt-body a { color: var(--ln-color-primary); text-decoration: underline; text-underline-offset: 3px; }
+.pt .pt-article .pt-body ul, .pt .pt-article .pt-body ol { margin: 0 0 1.25em; padding-left: 1.25em; }
+.pt .pt-article .pt-body li { margin-bottom: 0.5em; }
+/* destaque: só quando a Editorial marcar a citação no corpo ("> "); o portal nunca escolhe frase sozinho */
+.pt .pt-article .pt-body blockquote { margin: var(--ln-space-5) 0; padding: var(--ln-space-1) 0 var(--ln-space-1) var(--ln-space-4); border-left: 4px solid var(--ln-color-secondary); font-size: 1.3125rem; line-height: 1.45; font-style: normal; color: var(--ln-color-primary); }
+
+/* "Em resumo": o campo resumo da matéria, depois do 1º parágrafo */
+.pt .pt-article .pt-resumo { margin: var(--ln-space-2) 0 var(--ln-space-5); padding: var(--ln-space-4); background: var(--ln-color-surface-subtle); border-left: 4px solid var(--ln-color-secondary); border-radius: var(--ln-radius-md); font-family: var(--ln-font-ui); font-size: var(--ln-text-md); line-height: 1.55; }
+.pt .pt-article .pt-body .pt-resumo h2 { position: static; margin: 0 0 var(--ln-space-1); padding: 0; font-size: var(--ln-text-xs); line-height: var(--ln-leading-xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ln-color-secondary-strong); }
+.pt .pt-article .pt-body .pt-resumo h2::before { content: none; }
+.pt .pt-article .pt-body .pt-resumo p { margin: 0; }
+
+/* fontes e correções */
+.pt .pt-article .pt-sources { margin-top: var(--ln-space-6); padding-top: var(--ln-space-4); border-top: 3px solid var(--ln-color-primary); font-family: var(--ln-font-ui); font-size: var(--ln-text-md); line-height: 1.5; }
+.pt .pt-article .pt-sources h2 { font-size: var(--ln-text-lg); line-height: var(--ln-leading-lg); margin: 0 0 var(--ln-space-2); }
+.pt .pt-article .pt-sources h3 { font-size: var(--ln-text-md); margin: var(--ln-space-5) 0 var(--ln-space-1); }
+.pt .pt-article .pt-sources ul { list-style: none; margin: 0; padding: 0; }
+.pt .pt-article .pt-sources li { padding: var(--ln-space-2) 0 var(--ln-space-3); border-bottom: 1px solid var(--ln-color-border); }
+/* uma linha por informação só na lista de fontes: no histórico de correções a data e o texto seguem na mesma frase */
+.pt .pt-article .pt-sources #fontes + ul > li { display: grid; }
+.pt .pt-article .pt-sources li > a { display: flex; align-items: center; min-height: var(--ln-touch-target); font-weight: var(--ln-weight-bold); color: var(--ln-color-primary); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.pt .pt-article .pt-sources .pt-meta { display: block; overflow-wrap: anywhere; }
+
+/* matéria anterior e próxima da editoria: lado a lado; uma embaixo da outra no celular */
+.pt-vizinhas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--ln-space-3); margin: var(--ln-space-5) 0 var(--ln-space-4); }
+.pt-vizinhas a { display: grid; align-content: start; gap: 4px; padding: var(--ln-space-3); border: 1px solid var(--ln-color-border); border-radius: var(--ln-radius-md); font-weight: var(--ln-weight-bold); font-size: var(--ln-text-md); line-height: 1.33; color: var(--ln-color-primary); }
+.pt-vizinhas .pt-meta { font-weight: var(--ln-weight-regular, 400); }
+
+@media (min-width: 768px) {
+  .pt .pt-article h1 { font-size: 2.5rem; line-height: 1.15; }
+  .pt .pt-article .pt-article-sub { font-size: 1.3125rem; line-height: 1.45; }
+  .pt .pt-article .pt-byline > span:first-child { flex-basis: auto; }
+  .pt .pt-article .pt-body { font-size: 1.1875rem; line-height: 1.7; }
+  .pt .pt-article .pt-body h2 { font-size: 1.5rem; margin-top: 3rem; }
+  .pt .pt-article .pt-sources li > a { min-height: 32px; }
+}
+
+/* Destaques, coluna lateral (HeroSide): todo item = miniatura 16:9 + chapéu + título + data, mesma estrutura com ou sem imagem.
+ * Sem imagem entra a placa neutra da marca (verde petróleo + editoria), então não há item sem miniatura nem vazio entre itens. */
+.pt-hero-side { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; align-content: start; min-width: 0; }
+.pt-hs { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: var(--ln-space-3); align-items: start; padding-block: var(--ln-space-3); border-bottom: 1px solid var(--ln-color-border); position: relative; min-width: 0; }
+.pt-hs:first-child { padding-top: 0; }
+.pt-hs:last-child { border-bottom: 0; padding-bottom: 0; }
+.pt-hs:focus-within { outline: var(--ln-focus-width) solid var(--ln-focus-color); outline-offset: var(--ln-focus-offset); border-radius: var(--ln-radius-sm); }
+.pt-hs__thumb { aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--ln-radius-md); background: var(--ln-color-mint); min-width: 0; }
+.pt-hs__thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pt-hs__thumb--brand { display: flex; flex-direction: column; justify-content: space-between; padding: var(--ln-space-2); background: var(--ln-color-primary); color: var(--ln-color-mint); }
+.pt-hs__mark { font-size: 1.125rem; line-height: 1; font-weight: var(--ln-weight-bold); color: var(--ln-color-white); letter-spacing: -0.02em; }
+.pt-hs__ed { font-size: 0.625rem; line-height: 0.8125rem; font-weight: var(--ln-weight-bold); letter-spacing: 0.05em; text-transform: uppercase; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.pt-hs__body { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.pt-hs__title { margin: 0; font-size: var(--ln-text-md); line-height: 1.33; text-wrap: balance; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.ln-root .pt-hs__link { color: var(--ln-color-black); text-decoration: none; }
+.ln-root .pt-hs__link:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.pt-hs__link::after { content: ""; position: absolute; inset: 0; }
+.ln-root .pt-hs__link:focus-visible { outline: none; }
+.pt-hs__date { margin: 0; font-size: 0.8125rem; line-height: 1.25rem; color: var(--ln-role-fg-muted); }
+
+@media (min-width: 1024px) {
+  /* com imagem na manchete: itens esticados à altura dela, em linhas de mesma altura, miniatura centrada na linha */
+  .pt-hero:not(.pt-hero--text) .pt-hero-side { grid-auto-rows: 1fr; align-content: stretch; }
+  .pt-hero:not(.pt-hero--text) .pt-hs { grid-template-columns: 144px minmax(0, 1fr); align-items: center; }
+  /* 1 a 2 itens: miniatura grande em cima, sem faixa vazia sob o texto */
+  .pt-hero:not(.pt-hero--text) .pt-hero-side[data-count="1"] .pt-hs,
+  .pt-hero:not(.pt-hero--text) .pt-hero-side[data-count="2"] .pt-hs { grid-template-columns: minmax(0, 1fr); align-content: start; align-items: start; }
+  .pt-hero:not(.pt-hero--text) .pt-hero-side[data-count="1"] .pt-hs__title,
+  .pt-hero:not(.pt-hero--text) .pt-hero-side[data-count="2"] .pt-hs__title { font-size: var(--ln-text-lg); }
+  .pt-hero:not(.pt-hero--text) .pt-hero-side[data-count="1"] .pt-hs__thumb--brand,
+  .pt-hero:not(.pt-hero--text) .pt-hero-side[data-count="2"] .pt-hs__thumb--brand { aspect-ratio: 16 / 6; }
+}
+
+/* manchete sem imagem: a manchete ocupa a largura toda e os laterais viram colunas verticais abaixo (sem vazio ao lado) */
+.pt-hero--text .pt-hero-side { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ln-space-4); padding-top: var(--ln-space-4); border-top: 1px solid var(--ln-color-border); }
+.pt-hero--text .pt-hs { grid-template-columns: minmax(0, 1fr); padding: 0; border-bottom: 0; align-content: start; }
+.pt-hero--text .pt-hero-side[data-count="1"] { grid-template-columns: minmax(0, 24rem); }
+.pt-hero--text .pt-hero-side[data-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pt-hero--text .pt-hero-side[data-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1023px) {
+  .pt-hero--text .pt-hero-side { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 767px) {
+  .pt-hero--text .pt-hero-side { grid-template-columns: minmax(0, 1fr) !important; gap: 0; }
+  .pt-hero--text .pt-hs { grid-template-columns: 112px minmax(0, 1fr); padding-block: var(--ln-space-3); border-bottom: 1px solid var(--ln-color-border); }
+  .pt-hero--text .pt-hs:last-child { border-bottom: 0; }
+}
+@media (max-width: 1023px) {
+  /* 12/12/2026: abaixo do desktop a miniatura fica centrada na altura do texto (chapéu + título + data), não colada no topo */
+  .pt-hs, .pt-hero--text .pt-hs { align-items: center; }
+  .pt-hs__thumb { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 639px) {
+  /* 390px: miniatura de 120 px em 4:3 (era 96 px em 16:9, baixa demais ao lado de 3 linhas de título); o card inteiro continua clicável */
+  .pt-hs, .pt-hero--text .pt-hs { grid-template-columns: 120px minmax(0, 1fr); gap: var(--ln-space-3); }
+  .pt-hs__mark { font-size: 1rem; }
+  .pt-hs__ed { font-size: 0.5625rem; line-height: 0.75rem; }
+}
+
+/* ── Market Data (UX fase A): veredito, régua, cartão de par, alerta e calculadora ───────────────────────────────────────────────── */
+.mk-selo { display: inline-block; font-size: var(--ln-text-xs); font-weight: var(--ln-weight-bold); border-radius: var(--ln-radius-sm); padding: 2px 8px; background: var(--ln-color-neutral-bg); color: var(--ln-color-neutral-fg); white-space: nowrap; }
+.mk-v--bom .mk-selo, .mk-selo.mk-v--bom { background: var(--ln-color-success-bg); color: var(--ln-color-success-fg); }
+.mk-v--recorde .mk-selo, .mk-selo.mk-v--recorde { background: var(--ln-color-primary); color: var(--ln-color-white); }
+.mk-v--esperar .mk-selo, .mk-selo.mk-v--esperar { background: var(--ln-color-warning-bg); color: var(--ln-color-warning-fg); }
+.mk-v--media .mk-selo, .mk-selo.mk-v--media { background: var(--ln-color-info-bg); color: var(--ln-color-info-fg); }
+.mk-veredito { border: 1px solid var(--ln-color-border); border-left-width: 4px; border-radius: var(--ln-radius-lg); padding: var(--ln-space-4); margin: var(--ln-space-4) 0; background: var(--ln-color-surface-subtle); display: grid; gap: var(--ln-space-2); }
+.mk-veredito.mk-v--bom, .mk-veredito.mk-v--recorde { border-left-color: var(--ln-color-success-fg); }
+.mk-veredito.mk-v--esperar { border-left-color: var(--ln-color-warning-fg); }
+.mk-veredito.mk-v--media { border-left-color: var(--ln-color-info-fg); }
+.mk-veredito.mk-v--neutro { border-left-color: var(--ln-color-border-strong); }
+.mk-veredito .mk-selo { justify-self: start; }
+.mk-veredito-frase { margin: 0; font-size: var(--ln-text-lg); line-height: var(--ln-leading-lg); color: var(--ln-color-black); max-width: 62ch; }
+.mk-regua { margin: var(--ln-space-4) 0; }
+.mk-regua-trilho { position: relative; height: 10px; border-radius: 5px; background: var(--ln-color-mint); border: 1px solid var(--ln-color-border); margin: 14px 8px 6px; }
+.mk-regua-media { position: absolute; top: -5px; width: 2px; height: 18px; background: var(--ln-color-primary); transform: translateX(-1px); }
+.mk-regua-atual { position: absolute; top: -6px; width: 20px; height: 20px; border-radius: 50%; background: var(--ln-color-secondary-strong); border: 3px solid var(--ln-color-white); box-shadow: 0 0 0 1px var(--ln-color-primary); transform: translateX(-10px); }
+.mk-regua-rotulos { display: flex; justify-content: space-between; gap: var(--ln-space-2); font-size: var(--ln-text-xs); color: var(--ln-color-text-muted); font-variant-numeric: tabular-nums; }
+.mk-regua-agora { font-size: var(--ln-text-sm); font-weight: var(--ln-weight-bold); color: var(--ln-color-secondary-strong); margin-top: 2px; }
+.mk-fonte { color: var(--ln-color-text-muted); font-size: 0.8125rem; margin: var(--ln-space-2) 0; }
+.mk-fonte a { text-decoration: underline; text-underline-offset: 3px; }
+.pt-table td, .mk-cartao, .mk-num { font-variant-numeric: tabular-nums; }
+
+.mk-grupo { margin: var(--ln-space-5) 0; }
+.mk-grupo > h2 { font-size: var(--ln-text-xl); color: var(--ln-color-primary); margin: 0 0 var(--ln-space-2); }
+.mk-grupo > .pt-meta { margin: 0 0 var(--ln-space-3); }
+.mk-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--ln-space-3); grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.mk-cartao { border: 1px solid var(--ln-color-border); border-radius: var(--ln-radius-lg); background: var(--ln-color-white); }
+.mk-cartao-link { display: grid; gap: var(--ln-space-1); padding: var(--ln-space-3); min-height: var(--ln-touch-target); color: inherit; text-decoration: none; height: 100%; align-content: start; }
+.mk-cartao-link:hover { background: var(--ln-color-surface-subtle); }
+.mk-cartao-link:focus-visible { outline: 3px solid var(--ln-color-focus); outline-offset: 2px; }
+.mk-cartao-par { font-size: var(--ln-text-md); }
+.mk-cartao-num { font-size: 2rem; font-weight: var(--ln-weight-bold); color: var(--ln-color-primary); line-height: 1.1; }
+.mk-cartao-sem { font-size: var(--ln-text-md); font-weight: var(--ln-weight-regular, 400); color: var(--ln-color-text-muted); }
+.mk-cartao-meta { color: var(--ln-color-text-muted); font-size: var(--ln-text-xs); line-height: 1.4; }
+
+.mk-filtros { display: flex; flex-wrap: wrap; gap: var(--ln-space-2); align-items: center; margin: var(--ln-space-3) 0; }
+.mk-filtros > span { font-size: var(--ln-text-sm); color: var(--ln-color-text-muted); margin-right: var(--ln-space-1); }
+.mk-pilula { display: inline-flex; align-items: center; min-height: var(--ln-touch-target); padding: 0 var(--ln-space-3); border: 1px solid var(--ln-color-border-strong); border-radius: 999px; font-size: var(--ln-text-sm); color: var(--ln-color-primary); text-decoration: none; background: var(--ln-color-white); }
+.mk-pilula[aria-current='true'] { background: var(--ln-color-primary); color: var(--ln-color-white); border-color: var(--ln-color-primary); }
+.mk-pilula:focus-visible { outline: 3px solid var(--ln-color-focus); outline-offset: 2px; }
+
+.mk-espera { border: 1px dashed var(--ln-color-border-strong); border-radius: var(--ln-radius-lg); padding: var(--ln-space-4); background: var(--ln-color-surface-subtle); margin: var(--ln-space-4) 0; }
+.mk-espera h2 { margin: 0 0 var(--ln-space-1); font-size: var(--ln-text-lg); color: var(--ln-color-primary); }
+.mk-espera p { margin: 0 0 var(--ln-space-2); max-width: 62ch; color: var(--ln-color-neutral-fg); }
+
+.mk-resumo { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--ln-space-3); margin: var(--ln-space-3) 0; }
+.mk-resumo > div { border: 1px solid var(--ln-color-border); border-radius: var(--ln-radius-md); padding: var(--ln-space-3); background: var(--ln-color-surface-subtle); }
+.mk-resumo small { display: block; color: var(--ln-color-text-muted); font-size: var(--ln-text-xs); }
+.mk-resumo strong { font-size: var(--ln-text-xl); color: var(--ln-color-primary); font-variant-numeric: tabular-nums; }
+
+.mk-form { display: grid; gap: var(--ln-space-2); max-width: 520px; margin: var(--ln-space-2) 0; }
+.mk-form label { display: grid; gap: 4px; font-size: var(--ln-text-sm); }
+.mk-form input[type='email'], .mk-form input[type='number'], .mk-form select { min-height: var(--ln-touch-target); padding: 0 var(--ln-space-3); border: 1px solid var(--ln-color-border-strong); border-radius: var(--ln-radius-md); font: inherit; background: var(--ln-color-white); }
+.mk-form input:focus-visible, .mk-form select:focus-visible { outline: 3px solid var(--ln-color-focus); outline-offset: 1px; }
+.mk-form .mk-check { display: flex; align-items: center; gap: var(--ln-space-2); min-height: var(--ln-touch-target); }
+.mk-form .mk-check input { width: 24px; height: 24px; flex: none; margin: 0; }
+.mk-calc { border: 1px solid var(--ln-color-border); border-radius: var(--ln-radius-lg); padding: var(--ln-space-4); margin: var(--ln-space-4) 0; }
+.mk-calc h2 { margin: 0 0 var(--ln-space-2); font-size: var(--ln-text-lg); color: var(--ln-color-primary); }
+.mk-calc-saida { margin: var(--ln-space-2) 0 0; font-size: var(--ln-text-md); display: grid; gap: 4px; }
+.mk-calc-saida strong { color: var(--ln-color-primary); font-variant-numeric: tabular-nums; }
+
+/* celular: a tabela de pares vira cartões (a visão em cartões é a padrão; a tabela fica para quem a escolhe) */
+@media (max-width: 719px) {
+  .mk-lista { grid-template-columns: minmax(0, 1fr); }
+  .mk-veredito-frase { font-size: var(--ln-text-md); }
+  .mk-tabela-pares { overflow-x: auto; }
+}

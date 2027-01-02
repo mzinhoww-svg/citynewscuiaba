@@ -1,0 +1,718 @@
+{
+  "$comment": "Contrato de variáveis de ambiente: SÓ NOMES. Valores nunca vão para repositório, chat, arquivo ou commit. Quem define na Vertra: DevOps/proprietário com chave de escrita própria (set_env), lendo do cofre do OpenBot. Outras frentes pedem novas variáveis por PR neste arquivo. Limites da Vertra: 256 variáveis por app, 3.072 caracteres por valor (PEM em variáveis separadas).",
+  "schema": 1,
+  "variaveis": [
+    {
+      "nome": "APP_ENV",
+      "secreto": false,
+      "apps": [
+        "web",
+        "workers"
+      ],
+      "valores": [
+        "staging",
+        "production"
+      ],
+      "dono_do_codigo": "todas as frentes"
+    },
+    {
+      "nome": "NODE_ENV",
+      "secreto": false,
+      "apps": [
+        "web",
+        "workers"
+      ],
+      "valores": [
+        "production"
+      ]
+    },
+    {
+      "nome": "APP_COMMIT",
+      "secreto": false,
+      "apps": [
+        "web",
+        "workers"
+      ],
+      "nota": "SHA do commit em deploy; a Vertra baixa o código sem .git, então quem faz o deploy atualiza esta variável. /api/health devolve como version."
+    },
+    {
+      "nome": "APP_URL",
+      "secreto": false,
+      "apps": [
+        "web",
+        "workers"
+      ],
+      "nota": "URL pública do ambiente (https://citynews-staging.vertraweb.app ou o domínio próprio); usada em links canônicos e callbacks de autenticação"
+    },
+    {
+      "nome": "NEXT_PUBLIC_SITE_URL",
+      "secreto": false,
+      "apps": [
+        "web"
+      ],
+      "dono_do_codigo": "apps/web/app/(portal)/_lib/site.ts",
+      "build_time": true,
+      "nota": "Lida no BUILD (Next embute NEXT_PUBLIC_*): define a URL de sitemap e canonical (padrão http://localhost:3000). A Vertra constrói na criação e mudar a variável depois NÃO reconstrói; por isso o pacote a embute no build_command (NEXT_PUBLIC_SITE_URL=<URL> npm run build ...). Mudou a URL, refaz o pacote."
+    },
+    {
+      "nome": "BETTER_AUTH_URL",
+      "secreto": false,
+      "apps": [
+        "web"
+      ],
+      "dono_do_codigo": "packages/auth (Backend)",
+      "nota": "mesma URL pública do ambiente (APP_URL)"
+    },
+    {
+      "nome": "BETTER_AUTH_SECRET",
+      "secreto": true,
+      "apps": [
+        "web"
+      ],
+      "dono_do_codigo": "packages/auth (Backend)",
+      "nota": "aleatório, ao menos 32 caracteres (o app recusa menos); valor DISTINTO em staging e produção; gerado pelo proprietário/DevOps direto no painel ou no cofre, nunca em arquivo, chat ou commit. Só necessário quando houver banco (ft/backend)."
+    },
+    {
+      "nome": "LN_ATTEMPT_HMAC_KEY",
+      "secreto": true,
+      "opcional": true,
+      "apps": [
+        "web"
+      ],
+      "dono_do_codigo": "packages/auth/src/attempts.ts (Backend)",
+      "nota": "Chave opcional (>= 32 bytes) do HMAC que pseudonimiza IP e e-mail no limite de tentativas (auth_attempt) e o IP do audit_log. Sem ela vale BETTER_AUTH_SECRET (HKDF, info ln:auth_attempt:v1); sem nenhuma das duas, em produção o app recusa (falha fechada). Trocar a chave zera na prática os contadores em curso (sujeitos novos) e muda o código de IP das novas linhas da auditoria (as antigas não se correlacionam com as novas). Valor nunca em arquivo, chat ou commit; DISTINTO em staging e produção."
+    },
+    {
+      "nome": "TRUSTED_PROXY_HOPS",
+      "secreto": false,
+      "apps": [
+        "web"
+      ],
+      "dono_do_codigo": "packages/auth (Backend)",
+      "nota": "inteiro de 1 a 10 = quantos proxies confiáveis há na frente do app; vale a N-ésima entrada de X-Forwarded-For contada da direita. Sem definir (ou inválido) o limite por IP fica INATIVO e vale só o limite por conta. Medir no primeiro staging com o diagnóstico DIAG_XFF; não chutar. Sem medir, o limite por IP fica inativo e o Better Auth NÃO limita por IP (disableIpTracking): sobra só o limite por conta. Procedimento: apps/web/app/api/README.md, seção \"Medição do TRUSTED_PROXY_HOPS no staging\"."
+    },
+    {
+      "nome": "DIAG_XFF",
+      "secreto": false,
+      "apps": [
+        "web"
+      ],
+      "provisorio": true,
+      "valores": [
+        "1"
+      ],
+      "nota": "só staging e só durante a medição: pedido ao Backend de um diagnóstico que devolve apenas a CONTAGEM de entradas de X-Forwarded-For (cabeçalho x-ln-xff-count), nunca os IPs. guard-env reprova em produção."
+    },
+    {
+      "nome": "DATABASE_URL",
+      "secreto": true,
+      "apps": [
+        "web",
+        "workers"
+      ],
+      "dono_do_codigo": "packages/db",
+      "nota": "URL postgres:// do banco do ambiente (contém usuário e senha). Convenção do scaffold (packages/db/src/migrate.ts). O host/banco devem coincidir com infra/vertra/bindings.json."
+    },
+    {
+      "nome": "DB_SSL_CA_PEM",
+      "secreto": false,
+      "apps": [
+        "web",
+        "workers"
+      ],
+      "nota": "CA do banco em texto PEM; a Vertra exige TLS verify-full + certificado de cliente (valor < 3.072 caracteres)"
+    },
+    {
+      "nome": "DB_SSL_CERT_PEM",
+      "secreto": true,
+      "apps": [
+        "web",
+        "workers"
+      ],
+      "nota": "certificado de cliente PEM"
+    },
+    {
+      "nome": "DB_SSL_KEY_PEM",
+      "secreto": true,
+      "apps": [
+        "web",
+        "workers"
+      ],
+      "nota": "chave privada do certificado de cliente PEM"
+    },
+    {
+      "nome": "REDIS_URL",
+      "secreto": true,
+      "apps": [
+        "web",
+        "workers"
+      ],
+      "provisorio": true,
+      "nota": "rediss://usuario:senha@host:porta (TLS + certificado de cliente na Vertra); nomes REDIS_SSL_*_PEM por analogia com o banco, a confirmar com o Backend"
+    },
+    {
+      "nome": "REDIS_SSL_CA_PEM",
+      "secreto": false,
+      "apps": [
+        "web",
+        "workers"
+      ],
+      "provisorio": true
+    },
+    {
+      "nome": "REDIS_SSL_CERT_PEM",
+      "secreto": true,
+      "apps": [
+        "web",
+        "workers"
+      ],
+      "provisorio": true
+    },
+    {
+      "nome": "REDIS_SSL_KEY_PEM",
+      "secreto": true,
+      "apps": [
+        "web",
+        "workers"
+      ],
+      "provisorio": true
+    },
+    {
+      "nome": "APP_MODE",
+      "secreto": false,
+      "apps": [
+        "web"
+      ],
+      "valores": [
+        "nodb"
+      ],
+      "nota": "só no staging-min: sobe sem banco/Redis; /api/ready devolve degraded"
+    },
+    {
+      "nome": "BLOB_S3_ENDPOINT",
+      "secreto": false,
+      "apps": [
+        "web",
+        "workers"
+      ],
+      "provisorio": true,
+      "nota": "nomes provisórios: a doc diz 'cliente compatível com S3' com credenciais derivadas de chave restrita à pasta; endpoint e formato exatos a confirmar na página da pasta Blob"
+    },
+    {
+      "nome": "BLOB_S3_BUCKET",
+      "secreto": false,
+      "apps": [
+        "web",
+        "workers"
+      ],
+      "provisorio": true
+    },
+    {
+      "nome": "BLOB_S3_PREFIX",
+      "secreto": false,
+      "apps": [
+        "web",
+        "workers"
+      ],
+      "opcional": true,
+      "dono_do_codigo": "apps/web/app/api/_lib/blob.ts",
+      "nota": "Pasta do ambiente no armazenamento, com barra no final (ex.: ln-staging/ ou ln-prod/): entra na frente de toda chave. Um valor por ambiente; valor fora do formato desliga o armazenamento (503)."
+    },
+    {
+      "nome": "BLOB_S3_ACCESS_KEY_ID",
+      "secreto": true,
+      "apps": [
+        "web",
+        "workers"
+      ],
+      "provisorio": true
+    },
+    {
+      "nome": "BLOB_S3_SECRET_ACCESS_KEY",
+      "secreto": true,
+      "apps": [
+        "web",
+        "workers"
+      ],
+      "provisorio": true
+    },
+    {
+      "nome": "LN_FLAGS_ON",
+      "secreto": false,
+      "apps": [
+        "web",
+        "workers"
+      ],
+      "so_staging": true,
+      "dono_do_codigo": "packages/contracts (resolveFlags, ADR-022)",
+      "nota": "Lista de nomes de flag separados por virgula, sem espacos. SO com APP_ENV=staging; em producao a variavel DEFINIDA reprova no guard-env (build e start) e a flag liga por commit revisado (PRODUCTION_FLAGS_ON + FLAG_RELEASES no contrato, DP-57; o release.json registra flagsPorCommit), nunca por esta variavel. E definida pelo PACOTE (package-web --flags grava flagsLigadas no release.json); o guard-env recusa se divergir. Flags sem decisao para o ambiente (ex.: openbotDispatch em production) fazem a subida falhar no codigo."
+    },
+    {
+      "nome": "LN_OPENBOT_PILOT",
+      "secreto": false,
+      "apps": [
+        "web",
+        "workers"
+      ],
+      "so_staging": true,
+      "dono_do_codigo": "packages/openbot (Integration; DP-41)",
+      "nota": "Liga o piloto OpenBot. SO com APP_ENV=staging e valor exato 1 (o codigo compara com \"1\", packages: apps/web/app/api/_lib/openbot.ts pilotEnabled); em production (ou qualquer APP_ENV diferente de staging) a variavel DEFINIDA reprova no guard-env (build e start). Fora do release.json: quem liga e o PM por set_env no staging, depois do checklist ATIVACAO-STAGING.md."
+    },
+    {
+      "nome": "OPENBOT_HMAC_SECRET",
+      "secreto": true,
+      "apps": [
+        "web",
+        "workers"
+      ],
+      "dono_do_codigo": "packages/openbot (Integration)",
+      "nota": "Segredo HMAC das tarefas do OpenBot (piloto DP-41). SO staging (decisao do Arquiteto/PM, 24/11): em production a variavel DEFINIDA reprova no guard-env (build e start); sem ela as rotas do OpenBot respondem 401. Do cofre, via set_env, nunca em arquivo, chat, log ou commit.",
+      "so_staging": true
+    },
+    {
+      "nome": "OPENBOT_HMAC_SECRET_PREVIOUS",
+      "secreto": true,
+      "apps": [
+        "web",
+        "workers"
+      ],
+      "opcional": true,
+      "dono_do_codigo": "packages/openbot (Integration)",
+      "nota": "Segredo anterior, aceito so durante a rotacao; apagar depois. SO staging (decisao do Arquiteto/PM, 24/11): em production a variavel DEFINIDA reprova no guard-env (build e start); sem ela as rotas do OpenBot respondem 401. Do cofre, via set_env, nunca em arquivo, chat, log ou commit.",
+      "so_staging": true
+    },
+    {
+      "nome": "LN_OPENBOT_PILOT_WIRING",
+      "secreto": false,
+      "apps": [
+        "workers"
+      ],
+      "opcional": true,
+      "so_staging": true,
+      "dono_do_codigo": "apps/workers/src/editorial-factory.ts (loadPilotWiring; DP-41)",
+      "nota": "Especificador do modulo de fiacao do piloto (padrao @ln/openbot-wiring); so e lido com LN_OPENBOT_PILOT=1 e APP_ENV=staging. E um import dinamico: em production a variavel DEFINIDA reprova no guard-env (build e start). Em geral nao precisa ser definida."
+    },
+    {
+      "nome": "LN_OPENBOT_GATEWAY_TIMEOUT_MS",
+      "secreto": false,
+      "apps": [
+        "workers"
+      ],
+      "opcional": true,
+      "so_staging": true,
+      "dono_do_codigo": "apps/workers/src/openbot-wiring.ts (createPilotWiring; DP-41)",
+      "nota": "Espera maxima por tarefa do gateway OpenBot, em ms (padrao 600000). No prazo a tarefa FICA na fila e repetir a chamada a retoma. SO staging; em production a variavel DEFINIDA reprova no guard-env (build e start)."
+    },
+    {
+      "nome": "MLABS_MCP_TOKEN",
+      "secreto": true,
+      "apps": [
+        "web",
+        "workers"
+      ],
+      "opcional": true,
+      "dono_do_codigo": "packages/growth (resumo social)",
+      "nota": "Token somente leitura do mLabs, do cofre. Opcional: sem ele a rota do resumo social fica desligada."
+    },
+    {
+      "nome": "MLABS_MCP_URL",
+      "secreto": false,
+      "apps": [
+        "web",
+        "workers"
+      ],
+      "opcional": true,
+      "dono_do_codigo": "packages/growth (resumo social)"
+    },
+    {
+      "nome": "MLABS_PROFILE_ID",
+      "secreto": false,
+      "apps": [
+        "web",
+        "workers"
+      ],
+      "opcional": true,
+      "dono_do_codigo": "packages/growth (resumo social)"
+    },
+    {
+      "nome": "MLABS_CHANNEL_ID",
+      "secreto": false,
+      "apps": [
+        "web",
+        "workers"
+      ],
+      "opcional": true,
+      "dono_do_codigo": "packages/growth (resumo social)"
+    },
+    {
+      "nome": "LN_LEAD_AUDIT_SALT",
+      "secreto": true,
+      "apps": [
+        "web",
+        "workers"
+      ],
+      "dono_do_codigo": "packages/commercial (lead-deletion)",
+      "nota": "Sal do servidor para a trilha de exclusao de lead (HMAC-SHA256 do id). Aleatorio, 32+ caracteres, o MESMO valor no web e no worker. Sem ele a rota de exclusao recusa (500) e a retencao do descartado nao apaga nada. Do cofre/set_env, nunca em arquivo, chat ou commit."
+    },
+    {
+      "nome": "LN_LEAD_RETENTION_DAYS",
+      "secreto": false,
+      "apps": [
+        "workers"
+      ],
+      "opcional": true,
+      "dono_do_codigo": "apps/workers/src/lead-retention.ts",
+      "nota": "Dias de guarda do lead descartado antes do apagamento automatico (inteiro >= 1; ausente = 30). Decisao de retencao DP-55."
+    },
+    {
+      "nome": "ANTHROPIC_API_KEY",
+      "secreto": true,
+      "apps": [
+        "workers"
+      ],
+      "opcional": true,
+      "dono_do_codigo": "packages/modelops (DP-116)",
+      "nota": "Chave da API Anthropic, do cofre/painel. Sem ela a Fábrica não chama modelo."
+    },
+    {
+      "nome": "LN_MODEL_TRIAGE",
+      "secreto": false,
+      "apps": [
+        "workers"
+      ],
+      "opcional": true,
+      "dono_do_codigo": "packages/modelops (DP-116)",
+      "nota": "Modelo da triagem (padrão Haiku 5.5)."
+    },
+    {
+      "nome": "LN_MODEL_DRAFT",
+      "secreto": false,
+      "apps": [
+        "workers"
+      ],
+      "opcional": true,
+      "dono_do_codigo": "packages/modelops (DP-116)",
+      "nota": "Modelo da redação (padrão Sonnet 5.5)."
+    },
+    {
+      "nome": "LN_MODEL_CHECK",
+      "secreto": false,
+      "apps": [
+        "workers"
+      ],
+      "opcional": true,
+      "dono_do_codigo": "packages/modelops (DP-116)",
+      "nota": "Modelo da checagem e revisão (padrão Opus 5.5); precisa ser distinto do da redação."
+    },
+    {
+      "nome": "LN_MODEL_POLICY",
+      "secreto": false,
+      "apps": [
+        "workers"
+      ],
+      "opcional": true,
+      "dono_do_codigo": "packages/modelops",
+      "nota": "Caminho alternativo da política de modelos; sem ela vale @ln/modelops/policy-producao."
+    },
+    {
+      "nome": "LN_FABRICA_API_URL",
+      "secreto": false,
+      "apps": [
+        "workers"
+      ],
+      "opcional": true,
+      "dono_do_codigo": "apps/workers/src/editorial-autopilot.ts (DP-115)",
+      "nota": "URL do portal para as rotas de serviço da Fábrica (ex.: https://citynews.sp1.vertraweb.app)."
+    },
+    {
+      "nome": "LN_FABRICA_SERVICE_TOKEN",
+      "secreto": true,
+      "apps": [
+        "workers"
+      ],
+      "opcional": true,
+      "dono_do_codigo": "apps/workers/src/editorial-autopilot.ts (DP-115)",
+      "nota": "Token de serviço da Fábrica (64 hex). O web guarda só o SHA-256."
+    },
+    {
+      "nome": "LN_FABRICA_SERVICE_TOKEN_SHA256",
+      "secreto": true,
+      "apps": [
+        "web"
+      ],
+      "opcional": true,
+      "dono_do_codigo": "apps/web/app/api/_lib/editorial/servico-fabrica.ts",
+      "nota": "SHA-256 do token de serviço; sem ela as rotas de serviço respondem 404."
+    },
+    {
+      "nome": "LN_PRIMEIRO_ACESSO",
+      "secreto": true,
+      "apps": [
+        "web"
+      ],
+      "opcional": true,
+      "dono_do_codigo": "packages/auth/src/primeiro-acesso.ts",
+      "nota": "Código de uso único (16 caracteres ou mais) para criar o primeiro administrador em /studio/primeiro-acesso. Só vale enquanto não há administrador com verificação em duas etapas; apagar depois."
+    },
+    {
+      "nome": "LN_OPENBOT_STUDIO_HMAC_SECRET",
+      "secreto": true,
+      "apps": [
+        "web"
+      ],
+      "opcional": true,
+      "dono_do_codigo": "apps/web/app/api/_lib/editorial/servico-openbot.ts",
+      "nota": "Segredo HMAC da identidade de serviço do OpenBot no Studio (L-04b), mínimo 32 caracteres; sem ele as rotas /api/servico/openbot respondem 404."
+    },
+    {
+      "nome": "LN_OPENBOT_STUDIO_HMAC_SECRET_PREVIOUS",
+      "secreto": true,
+      "apps": [
+        "web"
+      ],
+      "opcional": true,
+      "dono_do_codigo": "apps/web/app/api/_lib/editorial/servico-openbot.ts",
+      "nota": "Segredo anterior aceito durante a rotação de LN_OPENBOT_STUDIO_HMAC_SECRET."
+    },
+    {
+      "nome": "LN_FACTORY_PAUSED",
+      "secreto": false,
+      "apps": [
+        "workers"
+      ],
+      "opcional": true,
+      "dono_do_codigo": "apps/workers/src/editorial-autopilot.ts (DP-115)",
+      "nota": "1 pausa a Fábrica (parada de emergência)."
+    },
+    {
+      "nome": "LN_FACTORY_MAX_DAILY",
+      "secreto": false,
+      "apps": [
+        "workers"
+      ],
+      "opcional": true,
+      "dono_do_codigo": "apps/workers/src/editorial-autopilot.ts (DP-115)",
+      "nota": "Teto de publicações por dia de São Paulo (padrão 4)."
+    },
+    {
+      "nome": "LN_FACTORY_MAX_DAILY_ATTEMPTS",
+      "secreto": false,
+      "apps": [
+        "workers"
+      ],
+      "opcional": true,
+      "dono_do_codigo": "apps/workers/src/editorial-autopilot.ts (DP-115)",
+      "nota": "Teto de matérias redigidas por dia (padrão 3 × o teto de publicações)."
+    },
+    {
+      "nome": "LN_FACTORY_INTERVAL_MIN",
+      "secreto": false,
+      "apps": [
+        "workers"
+      ],
+      "opcional": true,
+      "dono_do_codigo": "apps/workers/src/editorial-autopilot.ts (DP-115)",
+      "nota": "Intervalo entre rodadas em minutos (padrão 120)."
+    },
+    {
+      "nome": "LN_FACTORY_FIRST_DELAY_MIN",
+      "secreto": false,
+      "apps": [
+        "workers"
+      ],
+      "opcional": true,
+      "dono_do_codigo": "apps/workers/src/editorial-autopilot.ts (DP-115)",
+      "nota": "Atraso da primeira rodada depois do início, em minutos."
+    },
+    {
+      "nome": "LN_FACTORY_FLAGS",
+      "secreto": false,
+      "apps": [
+        "workers"
+      ],
+      "opcional": true,
+      "dono_do_codigo": "apps/workers/src/editorial-autopilot.ts (DP-115)",
+      "nota": "Sobreposição das flags da Fábrica; normalmente ausente."
+    },
+    {
+      "nome": "LN_SOCIAL_PAUSED",
+      "secreto": false,
+      "apps": [
+        "workers"
+      ],
+      "opcional": true,
+      "dono_do_codigo": "packages/growth/src/pipeline/linkedin-autopost.ts",
+      "nota": "1 pausa a postagem automática nas redes."
+    },
+    {
+      "nome": "LN_SOCIAL_MAX_DAILY",
+      "secreto": false,
+      "apps": [
+        "workers"
+      ],
+      "opcional": true,
+      "dono_do_codigo": "packages/growth/src/pipeline/linkedin-autopost.ts",
+      "nota": "Teto de posts por canal por dia de São Paulo (padrão 3)."
+    },
+    {
+      "nome": "MLABS_LINKEDIN_PROFILE_ID",
+      "secreto": false,
+      "apps": [
+        "workers"
+      ],
+      "opcional": true,
+      "dono_do_codigo": "packages/growth (LinkedIn via mLabs)",
+      "nota": "Perfil mLabs; só o padrão travado no código é aceito."
+    },
+    {
+      "nome": "MLABS_LINKEDIN_CHANNEL",
+      "secreto": false,
+      "apps": [
+        "workers"
+      ],
+      "opcional": true,
+      "dono_do_codigo": "packages/growth (LinkedIn via mLabs)",
+      "nota": "Canal mLabs; só o padrão travado no código é aceito."
+    },
+    {
+      "nome": "MLABS_INSTAGRAM_PROFILE_ID",
+      "secreto": false,
+      "apps": [
+        "workers"
+      ],
+      "opcional": true,
+      "dono_do_codigo": "packages/growth",
+      "nota": "Sem ela o Instagram não é chamado."
+    },
+    {
+      "nome": "MLABS_MCP_DEFAULT_URL",
+      "secreto": false,
+      "apps": [
+        "web",
+        "workers"
+      ],
+      "opcional": true,
+      "dono_do_codigo": "packages/growth",
+      "nota": "URL do MCP do mLabs; padrão no código."
+    },
+    {
+      "nome": "LN_FACTORY_MAX_AGE_DAYS",
+      "secreto": false,
+      "apps": [
+        "workers"
+      ],
+      "opcional": true,
+      "dono_do_codigo": "apps/workers/src/editorial-autopilot.ts (DP-115)",
+      "nota": "Item publicado na fonte há mais dias que isto não vira matéria (padrão 7; 0 desliga)."
+    },
+    {
+      "nome": "GA4_PROPERTY_ID",
+      "secreto": false,
+      "apps": [
+        "workers"
+      ],
+      "opcional": true,
+      "dono_do_codigo": "apps/workers/src/ga4-collector.ts (Mídia Kit)",
+      "nota": "ID numérico (só dígitos) da propriedade GA4 do portal. Junto com GA4_SERVICE_ACCOUNT_JSON liga as tarefas ga4.tempo_real (5 min) e ga4.relatorio (60 min) do motor, que gravam a audiência do Mídia Kit em commercial_metrics. Sem qualquer uma das duas o coletor fica desligado (avisado uma vez na subida) e o Mídia Kit mostra \"não disponível\"."
+    },
+    {
+      "nome": "GA4_SERVICE_ACCOUNT_JSON",
+      "secreto": true,
+      "apps": [
+        "workers"
+      ],
+      "opcional": true,
+      "dono_do_codigo": "apps/workers/src/ga4-collector.ts (Mídia Kit)",
+      "nota": "Chave JSON da conta de serviço Google com acesso de Leitor na propriedade GA4 (escopo analytics.readonly), crua ou em base64. Na Vertra prefira a crua: a chave tem ~2.300 caracteres e cabe no limite de 3.072 por valor; em base64 passa de 3.000. Do cofre/painel; nunca em arquivo, chat, log ou commit. O worker não loga a chave, o token nem o client_email inteiro."
+    }
+  ],
+  "so_para_ci_nao_vai_para_a_vertra": [
+    {
+      "nome": "CI",
+      "secreto": false,
+      "valores": [
+        "true"
+      ],
+      "nota": "só nos jobs de CI. O scaffold só aceita DB_SSL_MODE=disable com CI=true; em staging/produção CI não pode existir (guard-env reprova)."
+    },
+    {
+      "nome": "DB_SSL_MODE",
+      "secreto": false,
+      "valores": [
+        "disable"
+      ],
+      "nota": "só no job de migrações do CI (PostgreSQL descartável sem TLS). Na Vertra o TLS com certificado de cliente é obrigatório; guard-env reprova DB_SSL_MODE=disable em deploy."
+    }
+  ],
+  "so_para_backup_nao_vao_para_apps_da_vertra": [
+    {
+      "nome": "BACKUP_ENV",
+      "secreto": false
+    },
+    {
+      "nome": "BACKUP_DEST",
+      "secreto": false,
+      "nota": "pasta ou s3://bucket/prefixo FORA da Vertra (ADR-012; escolha e custo do proprietário)"
+    },
+    {
+      "nome": "BACKUP_GPG_PUBKEY_PEM",
+      "secreto": false,
+      "nota": "chave PÚBLICA. A privada fica só com quem restaura, fora do repositório e do executor do backup."
+    },
+    {
+      "nome": "BACKUP_S3_ENDPOINT",
+      "secreto": false
+    },
+    {
+      "nome": "AWS_ACCESS_KEY_ID",
+      "secreto": true
+    },
+    {
+      "nome": "AWS_SECRET_ACCESS_KEY",
+      "secreto": true
+    },
+    {
+      "nome": "RESTORE_DATABASE_URL",
+      "secreto": true,
+      "nota": "instância DESCARTÁVEL do ensaio de restauração; nunca o banco de um ambiente (restore-check recusa hosts de bindings.json)"
+    },
+    {
+      "nome": "RESTORE_DB_SSL_CA_PEM",
+      "secreto": false
+    },
+    {
+      "nome": "RESTORE_DB_SSL_CERT_PEM",
+      "secreto": true
+    },
+    {
+      "nome": "RESTORE_DB_SSL_KEY_PEM",
+      "secreto": true
+    }
+  ],
+  "reservado_para_outras_frentes": [
+    "frente 11 ModelOps: chaves de provedores de modelo (OpenRouter etc.)",
+    "frente 09 Growth: credenciais mLabs (flag desligada)",
+    "frente 04/Studio: nada além de AUTH_SECRET por enquanto"
+  ],
+  "somente_staging": [
+    {
+      "nome": "PORTAL_VITRINE",
+      "regra": "Vitrine de demonstração do portal (decisão do Security 23/11/2026, R1-R3, R8, R9). Só existe com o valor exato 1 e APP_ENV=staging; em production/producao/homologacao a variável DEFINIDA (qualquer valor) reprova no guard-env (build e start). É definida pelo PACOTE (package-web --vitrine grava vitrine:true no release.json; build-web.mjs a passa ao next build a partir do release.json, não do painel; start-web.mjs recusa se a variável em execução divergir do release.json). Temporária: sai do staging antes do go-live (checklist), e o healthcheck de produção reprova os marcadores da vitrine. NÃO reabilita o valor mock em PORTAL_SOURCE nem em PORTAL_MODE, que seguem proibidos em qualquer deploy."
+    }
+  ],
+  "proibidas_em_staging_e_producao": [
+    {
+      "nome": "LN_STUDIO_TEST_SESSION",
+      "regra": "NUNCA definir, com qualquer valor, no ambiente da Vertra nem no build. Habilita sessão simulada do Studio (só e2e)."
+    },
+    {
+      "nome": "PORTAL_SOURCE",
+      "regra": "em staging/produção fica VAZIA ou não definida (só 'empty' explícito é aceito): nem 'mock' nem 'intelligence'. O guard recusa qualquer outro valor."
+    },
+    {
+      "nome": "PORTAL_MODE",
+      "regra": "em staging/produção vazia ou 'empty'; 'mock' só em teste"
+    }
+  ],
+  "vocabulario_app_env": "Canônico na Vertra: staging | production. O scaffold cita homologacao/producao; guard-env, migrate e as sondas aceitam os dois e normalizam. Quem lê APP_ENV no código só ecoa o valor."
+}
