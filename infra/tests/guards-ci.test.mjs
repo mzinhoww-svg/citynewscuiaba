@@ -45,7 +45,7 @@ test('(3) CI=true + GITHUB_ACTIONS=true + TLS desligado reprova (o perigo real q
 });
 
 test('(4) start-web, guard-env e build-web na Vertra: CI=true sem GITHUB_ACTIONS continua reprovando', () => {
-  const release = { siteUrl: 'https://citynews.vertraweb.app', appEnv: 'production', commit: 'a'.repeat(40), vitrine: false, indexavel: false };
+  const release = { siteUrl: 'https://citynews.sp1.vertraweb.app', appEnv: 'production', commit: 'a'.repeat(40), vitrine: false, indexavel: false };
   const base = { APP_ENV: 'production', NEXT_PUBLIC_SITE_URL: release.siteUrl, APP_COMMIT: release.commit };
   assert.deepEqual(startProblems(base, release), []);
   assert.match(juntar(startProblems({ ...base, CI: 'true' }, release)), MSG_CI);
@@ -78,7 +78,7 @@ test('(6) REDIS_SSL_MODE=disable e DB_SSL_MODE=disable reprovam em deploy, com e
 });
 
 test('(7) start-web reprova GITHUB_ACTIONS presente (nunca usa a exceção), mesmo com CI=true', () => {
-  const release = { siteUrl: 'https://citynews.vertraweb.app', appEnv: 'production', commit: 'a'.repeat(40), vitrine: false, indexavel: false };
+  const release = { siteUrl: 'https://citynews.sp1.vertraweb.app', appEnv: 'production', commit: 'a'.repeat(40), vitrine: false, indexavel: false };
   const base = { APP_ENV: 'production', NEXT_PUBLIC_SITE_URL: release.siteUrl, APP_COMMIT: release.commit };
   assert.match(juntar(startProblems({ ...base, GITHUB_ACTIONS: 'true' }, release)), /GITHUB_ACTIONS definida em execução/);
   const ci = juntar(startProblems({ ...base, CI: 'true', GITHUB_ACTIONS: 'true' }, release));

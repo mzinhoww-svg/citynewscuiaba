@@ -36,7 +36,7 @@ describe('pré-voo de indexação', () => {
       foto({
         robots: 'User-agent: *\nDisallow: /\n',
         sitemap: '<?xml version="1.0"?><urlset></urlset>',
-        paginas: [{ url: `${BASE}/`, html: `<link rel="canonical" href="https://citynews.vertraweb.app/"/><meta name="robots" content="noindex, nofollow">` }],
+        paginas: [{ url: `${BASE}/`, html: `<link rel="canonical" href="https://citynews.sp1.vertraweb.app/"/><meta name="robots" content="noindex, nofollow">` }],
       }),
     );
     expect(problemas.map((p) => p.regra)).toEqual(expect.arrayContaining(['robots', 'sitemap', 'canonical', 'noindex']));
@@ -44,7 +44,7 @@ describe('pré-voo de indexação', () => {
   });
 
   it('reprova sitemap apontando para o endereço da hospedagem mesmo com o resto certo', () => {
-    const problemas = auditarIndexacao(BASE, foto({ sitemap: `<urlset><url><loc>https://citynews.vertraweb.app/</loc></url></urlset>` }));
+    const problemas = auditarIndexacao(BASE, foto({ sitemap: `<urlset><url><loc>https://citynews.sp1.vertraweb.app/</loc></url></urlset>` }));
     expect(problemas.some((p) => p.regra === 'sitemap' && p.mensagem.includes('fora do domínio'))).toBe(true);
   });
 

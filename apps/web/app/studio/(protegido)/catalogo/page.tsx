@@ -80,7 +80,7 @@ export default async function CatalogoPage() {
 
         <Bloco titulo="Indicadores e cartões bento" uso={'<LinhaDeIndicadores><Indicador rotulo valor contexto icone variacao href carregando>'}>
           <LinhaDeIndicadores rotulo="Indicadores de exemplo">
-            <Indicador rotulo="Fontes ativas" valor="16" contexto="em 10 editorias" icone="award" />
+            <Indicador rotulo="Fontes ativas" valor="16" contexto="em 12 editorias" icone="award" />
             <Indicador rotulo="Matérias no mês" valor="120" contexto="publicadas" icone="history" variacao={{ sentido: 'sobe', texto: '4 a mais que em novembro' }} />
             <Indicador rotulo="Anúncios no ar" valor="7" contexto="agora" icone="calendar-clock" href="#" />
             <Indicador rotulo="Sem dado" valor={null} icone="gauge" />

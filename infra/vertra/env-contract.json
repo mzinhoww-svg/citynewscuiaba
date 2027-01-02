@@ -422,7 +422,7 @@
       ],
       "opcional": true,
       "dono_do_codigo": "apps/workers/src/editorial-autopilot.ts (DP-115)",
-      "nota": "URL do portal para as rotas de serviço da Fábrica (ex.: https://citynews.vertraweb.app)."
+      "nota": "URL do portal para as rotas de serviço da Fábrica (ex.: https://citynews.sp1.vertraweb.app)."
     },
     {
       "nome": "LN_FABRICA_SERVICE_TOKEN",
@@ -443,6 +443,16 @@
       "opcional": true,
       "dono_do_codigo": "apps/web/app/api/_lib/editorial/servico-fabrica.ts",
       "nota": "SHA-256 do token de serviço; sem ela as rotas de serviço respondem 404."
+    },
+    {
+      "nome": "LN_PRIMEIRO_ACESSO",
+      "secreto": true,
+      "apps": [
+        "web"
+      ],
+      "opcional": true,
+      "dono_do_codigo": "packages/auth/src/primeiro-acesso.ts",
+      "nota": "Código de uso único (16 caracteres ou mais) para criar o primeiro administrador em /studio/primeiro-acesso. Só vale enquanto não há administrador com verificação em duas etapas; apagar depois."
     },
     {
       "nome": "LN_OPENBOT_STUDIO_HMAC_SECRET",

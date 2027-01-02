@@ -9,7 +9,7 @@ import type { FullConfig } from '@playwright/test';
  */
 const mode = process.env.PORTAL_MODE ?? 'empty';
 
-const EDITORIAS = ['economia', 'politica', 'cuiaba', 'agro', 'cultura', 'esportes', 'servicos', 'seguranca', 'brasil', 'mato-grosso'];
+const EDITORIAS = ['economia', 'politica', 'cuiaba', 'agro', 'cultura', 'esportes', 'servicos', 'policia', 'justica', 'meio-ambiente', 'brasil', 'interior'];
 const DOCS = ['sobre', 'politica-editorial', 'correcoes', 'privacidade', 'termos', 'publicidade', 'contato'];
 const COMUNS = [
   '/', '/noticias', '/noticias?page=2', '/busca', '/busca?q=teste', '/agenda', '/em-alta', '/flash', '/analises', '/entrevistas', '/opiniao',

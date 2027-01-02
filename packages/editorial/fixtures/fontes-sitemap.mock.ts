@@ -8,7 +8,7 @@ export const FONTES_SITEMAP_ENSAIO = [
     "kind": "regulator",
     "editorias": [
       "economia",
-      "mato-grosso"
+      "interior"
     ],
     "host": "www.gov.br",
     "pathPrefix": "/cvm",
@@ -155,8 +155,8 @@ export const FONTES_SITEMAP_ENSAIO = [
     "name": "ANPD - Autoridade Nacional de Protecao de Dados",
     "kind": "regulator",
     "editorias": [
-      "mato-grosso",
-      "seguranca",
+      "interior",
+      "policia",
       "servicos"
     ],
     "host": "www.gov.br",

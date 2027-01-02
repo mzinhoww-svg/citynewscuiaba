@@ -23,10 +23,10 @@ describe('news-sitemap (Google Notícias)', () => {
   });
 
   it('XML válido com as tags news: obrigatórias (publicação, idioma pt, data ISO e título) e domínio do release', () => {
-    const xml = newsSitemapXml([item('a-b', 2, 'Título')], 'https://citynews.vertraweb.app', 'CityNews', AGORA);
+    const xml = newsSitemapXml([item('a-b', 2, 'Título')], 'https://citynews.sp1.vertraweb.app', 'CityNews', AGORA);
     expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>')).toBe(true);
     expect(xml).toContain('xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"');
-    expect(xml).toContain('<loc>https://citynews.vertraweb.app/noticia/a-b</loc>');
+    expect(xml).toContain('<loc>https://citynews.sp1.vertraweb.app/noticia/a-b</loc>');
     expect(xml).toContain('<news:name>CityNews</news:name>');
     expect(xml).toContain('<news:language>pt</news:language>');
     expect(xml).toContain(`<news:publication_date>${new Date(horasAtras(2)).toISOString()}</news:publication_date>`);
@@ -50,11 +50,11 @@ describe('news-sitemap (Google Notícias)', () => {
 
 describe('robots.txt', () => {
   it('liberado: Allow, bloqueios de busca/studio/api e os DOIS sitemaps (sitemap.xml e news-sitemap.xml) no domínio do release', () => {
-    const t = robotsTxt(false, 'https://citynews.vertraweb.app');
+    const t = robotsTxt(false, 'https://citynews.sp1.vertraweb.app');
     expect(t).toContain('Allow: /');
     expect(t).toContain('Disallow: /busca'); // cobre também /busca/sugestoes
-    expect(t).toContain('Sitemap: https://citynews.vertraweb.app/sitemap.xml');
-    expect(t).toContain('Sitemap: https://citynews.vertraweb.app/news-sitemap.xml');
+    expect(t).toContain('Sitemap: https://citynews.sp1.vertraweb.app/sitemap.xml');
+    expect(t).toContain('Sitemap: https://citynews.sp1.vertraweb.app/news-sitemap.xml');
   });
   it('bloqueado (staging, produção sem o interruptor): Disallow: / e nenhum sitemap', () => {
     expect(robotsTxt(true, 'https://x.test')).toBe('User-agent: *\nDisallow: /\n');

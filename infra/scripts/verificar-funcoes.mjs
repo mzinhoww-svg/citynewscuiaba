@@ -2,13 +2,13 @@
 // Verificação POR FUNÇÃO da produção (só leitura, sem credencial, nenhum POST): cada linha é algo que o leitor ou a redação usa.
 // Existe porque de 08 a 21/12/2026 várias entregas foram dadas como prontas e estavam quebradas no ar sem ninguém ver (auditoria de 21/12).
 // Roda depois de cada deploy e no monitor de produção. Uma função que falha é lida de novo após `--espera` ms antes de contar.
-// Uso: node infra/scripts/verificar-funcoes.mjs [--url https://citynews.vertraweb.app] [--espera 15000] [--expect-commit <sha40>] [--http-www]
+// Uso: node infra/scripts/verificar-funcoes.mjs [--url https://citynews.sp1.vertraweb.app] [--espera 15000] [--expect-commit <sha40>] [--http-www]
 // Saída: JSON { ok, em, falhas: [{ funcao, problema }], funcoes }. Código 0 = tudo ok; 1 = alguma falha; 2 = uso errado.
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from './lib/util.mjs';
 
 /** Páginas do menu e do rodapé: têm de abrir. */
-export const PAGINAS = ['/', '/noticias', '/editoria/cuiaba', '/editoria/mato-grosso', '/agenda', '/em-alta', '/midia-kit', '/privacidade', '/termos', '/studio/entrar'];
+export const PAGINAS = ['/', '/noticias', '/editoria/cuiaba', '/editoria/interior', '/agenda', '/em-alta', '/midia-kit', '/privacidade', '/termos', '/studio/entrar'];
 /** Sem matéria nova há mais que isto = problema (fim de semana e feriado ficam dentro da folga). */
 export const MATERIA_VELHA_MS = 36 * 3_600_000;
 
@@ -73,7 +73,7 @@ export async function verificar({ url, commit, httpWww = false, espera = 15_000,
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = parseArgs(process.argv.slice(2));
-  const url = String(args.url ?? 'https://citynews.vertraweb.app');
+  const url = String(args.url ?? 'https://citynews.sp1.vertraweb.app');
   const commit = args['expect-commit'] && args['expect-commit'] !== true ? String(args['expect-commit']) : undefined;
   if (!/^https:\/\/|^http:\/\/127\.0\.0\.1[:/]/.test(url) || (commit && !/^[0-9a-f]{40}$/.test(commit))) { console.error('use --url https://host e, se quiser, --expect-commit <sha40>'); process.exit(2); }
   const r = await verificar({ url, commit, httpWww: Boolean(args['http-www']), espera: Number(args.espera ?? 15_000) });

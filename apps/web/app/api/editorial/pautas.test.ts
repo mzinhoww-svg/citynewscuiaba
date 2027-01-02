@@ -13,7 +13,7 @@ let leitor: Awaited<ReturnType<typeof app.actor>>;
 let comercial: Awaited<ReturnType<typeof app.actor>>;
 const S = (p: string) => `/api/studio/editorial${p}`;
 const PAUTA = {
-  id: 'regras-de-validade-de-pontos', titulo: 'Como funcionam as regras de validade de pontos', formato: 'explicador', editoria: 'mato-grosso',
+  id: 'regras-de-validade-de-pontos', titulo: 'Como funcionam as regras de validade de pontos', formato: 'explicador', editoria: 'interior',
   angulo: 'Explicar, com base nas páginas oficiais citadas, como a validade dos pontos é tratada.',
   ancoras: ['https://www12.senado.leg.br/noticias/materias/2026/11/20/exemplo-a', 'https://www.camara.leg.br/noticias/1321186-exemplo-b'],
 };
@@ -41,7 +41,7 @@ describe('rotas /pautas', () => {
     expect((await call(d, 'POST', { path: S('/pautas'), body: PAUTA, as: admin })).status).toBe(409);
     const l = await call(d, 'GET', { path: S('/pautas'), as: admin });
     expect(l.body.items).toHaveLength(1);
-    expect(l.body.items[0]).toMatchObject({ id: PAUTA.id, estado: 'pendente', formato: 'explicador', editoria: 'mato-grosso' });
+    expect(l.body.items[0]).toMatchObject({ id: PAUTA.id, estado: 'pendente', formato: 'explicador', editoria: 'interior' });
     expect(l.body.items[0].submetidaPor).toBeTruthy();
     expect(l.body.items[0].resultado).toBeUndefined();
   });

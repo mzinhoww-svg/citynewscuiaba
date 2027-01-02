@@ -41,14 +41,16 @@ describe("tokens gerados a partir do design.tokens.json do brandkit", () => {
 });
 
 describe("editorias", () => {
-  it("são exatamente as 10 do CityNews, na ordem", () => {
+  it("são exatamente as 12 do CityNews, na ordem", () => {
     expect(EDITORIAS.map((e) => e.nome)).toEqual([
       "Cuiabá e Região",
-      "Mato Grosso",
+      "Interior de MT",
       "Política",
+      "Polícia",
+      "Justiça",
       "Economia",
       "Agro",
-      "Segurança e Justiça",
+      "Meio Ambiente",
       "Saúde e Serviços",
       "Esportes",
       "Cultura e Lazer",
@@ -57,7 +59,7 @@ describe("editorias", () => {
   });
   it("slugs únicos e URL-safe", () => {
     const slugs = EDITORIAS.map((e) => e.slug);
-    expect(new Set(slugs).size).toBe(10);
+    expect(new Set(slugs).size).toBe(12);
     for (const s of slugs) expect(s).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
   });
 });

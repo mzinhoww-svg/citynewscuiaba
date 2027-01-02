@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 /**
  * SEO técnico do portal para o lançamento com domínio próprio. Roda nos três modos e nos ambientes do env.spec:
  *   produção com PORTAL_INDEXAVEL=1 (padrão do e2e) = indexável; staging, mock e produção sem o interruptor = bloqueado.
- * O domínio do release é o NEXT_PUBLIC_SITE_URL do build (aqui https://portal.example.test; no lançamento, https://citynews.vertraweb.app).
+ * O domínio do release é o NEXT_PUBLIC_SITE_URL do build (aqui https://portal.example.test; no lançamento, https://citynews.sp1.vertraweb.app).
  */
 const SITE = 'https://portal.example.test';
 const appEnv = process.env.PORTAL_APP_ENV ?? 'production';
@@ -55,7 +55,7 @@ test.describe(`SEO técnico (${mode}, APP_ENV=${appEnv}${semInterruptor ? ', sem
 
   test('títulos e descrições únicos nas páginas principais; canonical sempre no domínio do release', async ({ page }) => {
     test.slow(); // 21 páginas em sequência
-    const rotas = ['/noticias', '/flash', '/analises', '/entrevistas', '/opiniao', '/em-alta', '/agenda', '/midia-kit', '/sobre', '/contato', '/privacidade', ...['economia', 'politica', 'cuiaba', 'agro', 'cultura', 'esportes', 'servicos', 'seguranca', 'brasil', 'mato-grosso'].map((e) => `/editoria/${e}`)];
+    const rotas = ['/noticias', '/flash', '/analises', '/entrevistas', '/opiniao', '/em-alta', '/agenda', '/midia-kit', '/sobre', '/contato', '/privacidade', ...['economia', 'politica', 'cuiaba', 'agro', 'cultura', 'esportes', 'servicos', 'policia', 'justica', 'meio-ambiente', 'brasil', 'interior'].map((e) => `/editoria/${e}`)];
     const titulos = new Map<string, string>();
     const descricoes = new Map<string, string>();
     for (const rota of rotas) {
@@ -75,7 +75,7 @@ test.describe(`SEO técnico (${mode}, APP_ENV=${appEnv}${semInterruptor ? ', sem
   test('toda editoria tem Open Graph e Twitter Card com a og:image PRÓPRIA do pacote de marca (1200×630, absoluta no domínio do release) e alt próprio', async ({ page }) => {
     test.slow(); // 10 páginas em sequência
     const alts = new Set<string>();
-    for (const e of ['economia', 'politica', 'cuiaba', 'agro', 'cultura', 'esportes', 'servicos', 'seguranca', 'brasil', 'mato-grosso']) {
+    for (const e of ['economia', 'politica', 'cuiaba', 'agro', 'cultura', 'esportes', 'servicos', 'policia', 'justica', 'meio-ambiente', 'brasil', 'interior']) {
       await page.goto(`/editoria/${e}`);
       expect(await meta(page, 'meta[property="og:image"]'), e).toBe(`${SITE}/og/editoria-${e}.png`);
       expect(await meta(page, 'meta[property="og:image:width"]'), e).toBe('1200');
@@ -218,7 +218,7 @@ test.describe(`SEO técnico (${mode}, APP_ENV=${appEnv}${semInterruptor ? ', sem
 
   test('toda og:image por editoria e a padrão existem: 200 image/png, 1200×630', async ({ request }, info) => {
     test.skip(info.project.name !== 'desktop', 'chamada direta: um projeto basta');
-    for (const e of ['economia', 'politica', 'cuiaba', 'agro', 'cultura', 'esportes', 'servicos', 'seguranca', 'brasil', 'mato-grosso']) {
+    for (const e of ['economia', 'politica', 'cuiaba', 'agro', 'cultura', 'esportes', 'servicos', 'policia', 'justica', 'meio-ambiente', 'brasil', 'interior']) {
       const r = await request.get(`/og/editoria-${e}.png`);
       expect(r.status(), e).toBe(200);
       expect(r.headers()['content-type'], e).toContain('image/png');

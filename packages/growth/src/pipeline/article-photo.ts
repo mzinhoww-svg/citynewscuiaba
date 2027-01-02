@@ -110,7 +110,7 @@ export const pinnedHttpsGet: PinnedGet = (url, pinned, o) =>
   new Promise((resolve, reject) => {
     const req = https.request(url, {
       method: 'GET',
-      headers: { 'user-agent': 'CityNewsBot/1.0 (+https://citynews.vertraweb.app)', accept: 'image/jpeg,image/png,image/webp;q=0.9', 'accept-encoding': 'identity' },
+      headers: { 'user-agent': 'CityNewsBot/1.0 (+https://citynews.sp1.vertraweb.app)', accept: 'image/jpeg,image/png,image/webp;q=0.9', 'accept-encoding': 'identity' },
       lookup: pinnedLookup(pinned),
       agent: false,
       timeout: o.timeoutMs,

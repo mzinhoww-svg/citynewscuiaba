@@ -72,7 +72,7 @@ test('applyOutcome grava o resultado do pipeline: aprovada, com rascunho e checa
 
 test('fila: filtros, paginação, bloqueadas primeiro, entrada inválida => 400', async () => {
   const store = await approvedStore('a1');
-  const blocked: ArticleRecord = { articleId: 'b1', editoria: 'mato-grosso', status: 'bloqueado', evidences: [], blockers: ['duplicate'], findings: [], reviews: [], recheckCount: 0, updatedAt: '2026-11-24T11:00:00.000Z' };
+  const blocked: ArticleRecord = { articleId: 'b1', editoria: 'interior', status: 'bloqueado', evidences: [], blockers: ['duplicate'], findings: [], reviews: [], recheckCount: 0, updatedAt: '2026-11-24T11:00:00.000Z' };
   await store.putArticle(blocked);
   const c = mkctx(editor, store);
   const all = await listQueue(c, {});
@@ -82,7 +82,7 @@ test('fila: filtros, paginação, bloqueadas primeiro, entrada inválida => 400'
   assert.equal(body.items[0]?.articleId, 'b1', 'bloqueada primeiro');
   assert.ok(body.items[1]?.titulo?.startsWith('MOCK'));
   assert.equal(((await listQueue(c, { status: 'aprovado' })).body as { total: number }).total, 1);
-  assert.equal(((await listQueue(c, { editoria: 'mato-grosso', limit: 1 })).body as { items: unknown[] }).items.length, 1);
+  assert.equal(((await listQueue(c, { editoria: 'interior', limit: 1 })).body as { items: unknown[] }).items.length, 1);
   assert.equal((await listQueue(c, { limit: 1000 })).status, 400);
   assert.equal((await listQueue(c, { status: 'inventado' })).status, 400);
   assert.equal((await listQueue(c, { editoria: 'pontos-milhas' })).status, 400); // slug antigo não existe mais

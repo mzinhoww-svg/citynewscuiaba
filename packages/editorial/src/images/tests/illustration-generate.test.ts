@@ -91,8 +91,8 @@ describe('prompt seguro e texto alternativo', () => {
   });
 
   it('sem conceito reconhecido, usa o motivo da editoria; editoria desconhecida cai no genérico', () => {
-    expect(illustrationMotifs({ headline: 'Novidade da semana', editoria: 'mato-grosso' })).toHaveLength(1);
-    expect(buildIllustrationPrompt({ headline: 'Novidade da semana', editoria: 'mato-grosso' })).toContain('wetland horizon');
+    expect(illustrationMotifs({ headline: 'Novidade da semana', editoria: 'interior' })).toHaveLength(1);
+    expect(buildIllustrationPrompt({ headline: 'Novidade da semana', editoria: 'meio-ambiente' })).toContain('wetland horizon');
     expect(buildIllustrationPrompt({ headline: 'Novidade da semana', editoria: 'xyz' })).toContain('interlocking geometric shapes');
   });
 

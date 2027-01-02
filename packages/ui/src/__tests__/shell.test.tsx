@@ -15,7 +15,7 @@ const LINKS = [
 const MENU = { label: "Editorias", position: 1 };
 
 describe("Header (barra enxuta + menu de editorias)", () => {
-  it("a barra tem poucas entradas fixas e NÃO lista as 10 editorias fora do menu", () => {
+  it("a barra tem poucas entradas fixas e NÃO lista as 12 editorias fora do menu", () => {
     render(<Header links={LINKS} menu={MENU} />);
     const bar = within(screen.getByRole("navigation", { name: "Seções do portal" }));
     // 2 links fixos + botão do menu: as editorias só existem dentro do menu (fechado = escondido)
@@ -30,7 +30,7 @@ describe("Header (barra enxuta + menu de editorias)", () => {
     expect(items[1]).toMatch(/^Editorias/);
     expect(items[2]).toBe("Serviços");
   });
-  it("mega-menu abre com as 10 editorias, marca a atual, fecha com Esc devolvendo o foco", async () => {
+  it("mega-menu abre com as 12 editorias, marca a atual, fecha com Esc devolvendo o foco", async () => {
     const user = userEvent.setup();
     render(<Header links={LINKS} menu={{ ...MENU, allLink: { label: "Ver todas", href: "/noticias" } }} currentSlug="cuiaba" />);
     const btn = screen.getByRole("button", { name: /Editorias/ });
@@ -39,7 +39,7 @@ describe("Header (barra enxuta + menu de editorias)", () => {
     await user.click(btn);
     expect(btn).toHaveAttribute("aria-expanded", "true");
     expect(mega).not.toHaveAttribute("hidden");
-    expect(within(mega).getAllByRole("link").filter((l) => !/Ver todas/.test(l.textContent ?? ""))).toHaveLength(10);
+    expect(within(mega).getAllByRole("link").filter((l) => !/Ver todas/.test(l.textContent ?? ""))).toHaveLength(12);
     expect(within(mega).getByRole("link", { name: "Cuiabá e Região" })).toHaveAttribute("aria-current", "page");
     expect(btn).toHaveAttribute("data-current", "true");
     expect(within(mega).getByRole("link", { name: "Ver todas" })).toHaveAttribute("href", "/noticias");
@@ -100,14 +100,14 @@ describe("Header (barra enxuta + menu de editorias)", () => {
       </a>
     );
     const { container } = render(<Header linkAs={Custom} links={LINKS} menu={MENU} cta={{ label: "Anuncie", href: "/m" }} />);
-    // logo + 2 links + 10 editorias no mega + CTA + 2 links e 10 editorias no painel móvel + CTA do painel
-    expect(container.querySelectorAll("[data-custom='1']").length).toBe(1 + 2 + 10 + 1 + 2 + 10 + 1);
+    // logo + 2 links + 12 editorias no mega + CTA + 2 links e 12 editorias no painel móvel + CTA do painel
+    expect(container.querySelectorAll("[data-custom='1']").length).toBe(1 + 2 + 12 + 1 + 2 + 12 + 1);
   });
   it("sem violações axe (barra, mega-menu aberto e painel)", async () => {
     const user = userEvent.setup();
     const { container } = render(
       <main id="conteudo">
-        <Header links={[{ label: "Agenda", href: "/agenda" }, { label: "Serviços", href: "/servicos", current: true }]} menu={MENU} currentSlug="seguranca" cta={{ label: "Anuncie", href: "/m" }} actions={<SearchIconLink />} />
+        <Header links={[{ label: "Agenda", href: "/agenda" }, { label: "Serviços", href: "/servicos", current: true }]} menu={MENU} currentSlug="policia" cta={{ label: "Anuncie", href: "/m" }} actions={<SearchIconLink />} />
       </main>,
     );
     await user.click(screen.getByRole("button", { name: /Editorias/ }));
@@ -124,9 +124,9 @@ describe("DemoBanner", () => {
 });
 
 describe("Footer", () => {
-  it("lista as 10 editorias, grupos extras e © sem inventar ano", () => {
+  it("lista as 12 editorias, grupos extras e © sem inventar ano", () => {
     render(<Footer groups={[{ title: "Institucional", links: [{ label: "Sobre", href: "/sobre" }] }]} />);
-    expect(within(screen.getByRole("navigation", { name: "Editorias (rodapé)" })).getAllByRole("link")).toHaveLength(10);
+    expect(within(screen.getByRole("navigation", { name: "Editorias (rodapé)" })).getAllByRole("link")).toHaveLength(12);
     expect(screen.getByRole("link", { name: "Sobre" })).toHaveAttribute("href", "/sobre");
     expect(screen.getByText(/© CityNews/)).toBeInTheDocument();
   });

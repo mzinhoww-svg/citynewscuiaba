@@ -78,10 +78,13 @@ const POR_EDITORIA: Record<Editoria, Termos> = {
     ['prefeitura', /\b(?:prefeitura de cuiaba|prefeito de cuiaba|abilio|palacio alencastro|camara de cuiaba)\b/],
     ['cidade', /\b(?:transito|onibus|brt|buracos?|coleta de lixo|abastecimento de agua|bairros?|avenida|iluminacao publica|obras?)\b/],
   ],
-  'mato-grosso': [
-    ['mato grosso', /\b(?:mato[ -]grosso(?! do sul)|mato[ -]?grossenses?)\b/], ['interior', /\b(?:rondonopolis|sinop|sorriso|lucas do rio verde|tangara da serra|primavera do leste|barra do garcas|alta floresta|nova mutum|caceres|interior do estado)\b/],
-    ['governo do estado', /\b(?:governo (?:do estado|de mato grosso)|palacio paiaguas|seduc|ses[- ]mt|sinfra|secretaria de estado)\b/], ['rodovia', /\b(?:br-?163|br-?364|mt-?\d{3}|rodovias?)\b/],
-    ['ambiente', /\b(?:pantanal|queimadas?|incendio florestal|desmatamento|sema)\b/],
+  interior: [
+    ['interior', /\b(?:rondonopolis|sinop|sorriso|lucas do rio verde|tangara da serra|primavera do leste|barra do garcas|alta floresta|nova mutum|caceres|interior do estado)\b/],
+    ['nortao', /\b(?:nortao|norte do estado|araguaia|regiao sul do estado)\b/], ['rodovia', /\b(?:br-?163|br-?364|mt-?\d{3}|rodovias?)\b/],
+  ],
+  'meio-ambiente': [
+    ['bioma', /\b(?:pantanal|cerrado|amazonia|biomas?|unidades? de conservacao|parque nacional)\b/], ['fogo e desmate', /\b(?:queimadas?|incendios? florest(?:al|ais)|desmatamento|desmate)\b/],
+    ['fauna', /\b(?:animais silvestres|fauna|onca(?:-pintada)?|piracema|pesca predatoria|especies?)\b/], ['orgao ambiental', /\b(?:sema|ibama|icmbio|licenciamento ambiental|crime ambiental|embargo)\b/],
   ],
   politica: [
     ['cargo', /\b(?:governador(?:a)?|deputad[oa]s?|senador(?:a|es)?|vereador(?:a|es)?|prefeit[oa]s?|secretari[oa] de)\b/], ['casa', /\b(?:assembleia legislativa|almt|camara (?:municipal|de vereadores|dos deputados)|senado)\b/],
@@ -96,9 +99,13 @@ const POR_EDITORIA: Record<Editoria, Termos> = {
     ['safra', /\b(?:safra|safrinha|colheita|plantio|lavouras?|produtividade)\b/], ['entidade agro', /\b(?:imea|famato|aprosoja|ampa|acrimat|conab|embrapa|mapa|ministerio da agricultura)\b/],
     ['campo', /\b(?:agronegocio|agro|produtor(?:es)? rura(?:l|is)|fazendas?|plano safra|credito rural|fertilizantes?|maquinas agricolas)\b/],
   ],
-  seguranca: [
+  policia: [
     ['policia', /\b(?:policia (?:civil|militar|federal|rodoviaria)|pm|prf|bope|rotam|ciopaer|delegacia|delegad[oa])\b/], ['crime', /\b(?:homicidios?|assassinat(?:o|os|a)|feminicidios?|roubos?|furtos?|trafico|estelionato|golpes?|faccao|faccoes|estupro)\b/],
-    ['prisao', /\b(?:pres[oa]s?|prisao|mandados?|operacao|flagrante|apreend(?:e|eu|idos?|ida)|apreensao)\b/], ['acidente', /\b(?:acidente|colisao|capotamento|atropelad[oa]|bombeiros|afogamento|incendio)\b/], ['justica criminal', /\b(?:juri|condenad[oa]|denuncia do mp|tribunal do juri)\b/],
+    ['prisao', /\b(?:pres[oa]s?|prisao|mandados?|operacao|flagrante|apreend(?:e|eu|idos?|ida)|apreensao)\b/], ['acidente', /\b(?:acidente|colisao|capotamento|atropelad[oa]|bombeiros|afogamento|incendio)\b/],
+  ],
+  justica: [
+    ['tribunal', /\b(?:tjmt?|tribunal de justica|trt|trf|stj|stf|desembargador(?:a|es)?|juiz(?:a|es)?|magistrad[oa]s?)\b/], ['decisao', /\b(?:liminar|condenad[oa]|condenacao|sentenca|habeas corpus|julgamento|absolvid[oa]|recurso|domiciliar)\b/],
+    ['orgao', /\b(?:ministerio publico|mpmt|mpe|promotor(?:a|ia)?|defensoria|oab)\b/], ['juri', /\b(?:juri|tribunal do juri|reu|re|acao civil publica|acao penal)\b/],
   ],
   servicos: [
     ['vagas e concursos', /\b(?:vagas de emprego|vagas abertas|sine|concursos? publicos?|processo seletivo|inscric(?:ao|oes)|edital)\b/], ['saude', /\b(?:vacinac(?:ao|oes)|vacinas?|mutirao|upa|postos? de saude|hospita(?:l|is)|dengue|sus)\b/],
@@ -119,8 +126,8 @@ const POR_EDITORIA: Record<Editoria, Termos> = {
   ],
 };
 
-/** Ordem de desempate: o assunto vence o lugar; Cuiabá antes de Mato Grosso; Brasil só por último. */
-const ORDEM_DESEMPATE: readonly Editoria[] = ['servicos', 'seguranca', 'agro', 'esportes', 'politica', 'economia', 'cultura', 'cuiaba', 'mato-grosso', 'brasil'];
+/** Ordem de desempate: o assunto vence o lugar; Cuiabá antes do interior; Brasil só por último. */
+const ORDEM_DESEMPATE: readonly Editoria[] = ['policia', 'justica', 'servicos', 'meio-ambiente', 'agro', 'esportes', 'politica', 'economia', 'cultura', 'cuiaba', 'interior', 'brasil'];
 
 /** Órgãos, entidades e empresas que pesam na vida do estado. */
 const EMPRESAS: Termos = [
@@ -207,7 +214,7 @@ export function notaEditorial(item: ItemParaNota, fonte: FonteParaNota | undefin
   const ordem = (ed: Editoria) => (prefFonte.includes(ed) ? -10 + prefFonte.indexOf(ed) : 0) + ORDEM_DESEMPATE.indexOf(ed);
   forca.sort((a, b) => b.pts - a.pts || ordem(a.ed) - ordem(b.ed));
   const top = forca[0]!;
-  const editoria: Editoria = top.pts > 0 ? top.ed : (prefFonte[0] ?? 'mato-grosso');
+  const editoria: Editoria = top.pts > 0 ? top.ed : (prefFonte[0] ?? 'cuiaba');
   const secundarias = forca.filter((f) => f.ed !== editoria && f.pts >= 2).slice(0, 2).map((f) => f.ed);
   const edPts = top.pts >= 6 ? 20 : top.pts >= 4 ? 16 : top.pts === 3 ? 12 : top.pts === 2 ? 8 : top.pts === 1 ? 4 : 0;
   const editorias: CriterioNota = { pontos: edPts, max: 20, sinais: top.pts > 0 ? [`${editoria}: ${top.termos.join(', ')}`, ...secundarias.map((s) => `secundária ${s}`)] : ['nenhum termo de editoria; editoria da fonte'] };

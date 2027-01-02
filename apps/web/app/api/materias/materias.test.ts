@@ -98,7 +98,7 @@ describe('editorias', () => {
     expect((await call(editorias.POST, 'POST', { body: { slug: 'inventada' }, as: chefe })).status).toBe(400);
     expect((await call(editorias.POST, 'POST', { body: { slug: 'brasil' }, as: editor })).status).toBe(403);
     const list = await call(editorias.GET, 'GET', { as: leitor });
-    expect(list.body.data).toHaveLength(10);
+    expect(list.body.data).toHaveLength(12);
     const p = await call(editoriaOne.PATCH, 'PATCH', { params: { slug: 'brasil' }, body: { nome: 'Brasil' }, as: chefe });
     expect(p.body.data.nome).toBe('Brasil');
     await create({ editoria: 'economia' });
@@ -118,9 +118,9 @@ describe('matérias: CRUD e validação', () => {
     expect(g.body.data.fontes).toHaveLength(1);
     expect((await call(materias.POST, 'POST', { body: draft({ slug: a.slug }), as: editor })).status).toBe(409);
     expect((await call(materias.POST, 'POST', { body: draft({ editoria: 'economia', evidenceIds: ['nao-existe'] }), as: editor })).body.error.code).toBe('UNKNOWN_EVIDENCE');
-    await app.db.delete(schema.editorias).where(eq(schema.editorias.slug, 'mato-grosso'));
-    expect((await call(materias.POST, 'POST', { body: draft({ editoria: 'mato-grosso' }), as: editor })).body.error.code).toBe('UNKNOWN_EDITORIA');
-    await app.db.insert(schema.editorias).values({ slug: 'mato-grosso', nome: 'Mato Grosso' });
+    await app.db.delete(schema.editorias).where(eq(schema.editorias.slug, 'interior'));
+    expect((await call(materias.POST, 'POST', { body: draft({ editoria: 'interior' }), as: editor })).body.error.code).toBe('UNKNOWN_EDITORIA');
+    await app.db.insert(schema.editorias).values({ slug: 'interior', nome: 'Interior de MT' });
   });
 
   it('recusa autor/assinatura no corpo, campos extras e patrocinado sem rótulo', async () => {

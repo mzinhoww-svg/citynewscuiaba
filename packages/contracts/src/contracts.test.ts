@@ -29,9 +29,9 @@ const baseArticle = {
 };
 
 describe('editorias', () => {
-  it('são as 10 do Blueprint, com slugs únicos', () => {
-    expect(EDITORIAS).toHaveLength(10);
-    expect(new Set(EDITORIAS.map((e) => e.slug)).size).toBe(10);
+  it('são as 12 da CN-02, com slugs únicos', () => {
+    expect(EDITORIAS).toHaveLength(12);
+    expect(new Set(EDITORIAS.map((e) => e.slug)).size).toBe(12);
   });
 });
 

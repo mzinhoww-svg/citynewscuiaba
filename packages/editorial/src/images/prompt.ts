@@ -35,14 +35,16 @@ const CONCEPTS: readonly { re: RegExp; motif: IllustrationMotif }[] = [
 ];
 
 const CIDADE: IllustrationMotif = { en: 'a flat city skyline under a large warm sun', pt: 'silhueta de cidade sob um sol grande' };
-/** Motivo padrão de cada editoria (as 10 de @ln/contracts), usado quando a manchete não traz conceito reconhecido. */
+/** Motivo padrão de cada editoria (as de @ln/contracts), usado quando a manchete não traz conceito reconhecido. */
 const BY_EDITORIA: Record<string, IllustrationMotif> = {
   cuiaba: CIDADE,
-  'mato-grosso': CONCEPTS[4]!.motif,
+  interior: CONCEPTS[2]!.motif,
+  'meio-ambiente': CONCEPTS[4]!.motif,
   politica: CONCEPTS[9]!.motif,
   economia: CONCEPTS[12]!.motif,
   agro: CONCEPTS[0]!.motif,
-  seguranca: CONCEPTS[8]!.motif,
+  policia: CONCEPTS[8]!.motif,
+  justica: CONCEPTS[8]!.motif,
   servicos: CONCEPTS[7]!.motif,
   esportes: CONCEPTS[10]!.motif,
   cultura: CONCEPTS[11]!.motif,

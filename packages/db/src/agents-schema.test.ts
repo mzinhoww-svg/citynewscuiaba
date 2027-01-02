@@ -38,7 +38,7 @@ describe('organização agêntica (0004_agentic_org)', () => {
     await t.db.insert(s.actionItems).values({ ...a, status: 'done', closedAt: new Date(), evidenceRef: 'ev-1' });
   });
 
-  it('memória setorial só nas dez editorias', async () => {
+  it('memória setorial só nas doze editorias', async () => {
     const m = { id: randomUUID(), kind: 'glossary', key: 'k', version: 1, content: {}, authorAgentId: 'editor_mercado', createdAt: new Date() };
     await t.db.insert(s.sectorMemory).values({ ...m, editoria: 'economia' });
     await expect(t.db.insert(s.sectorMemory).values({ ...m, id: randomUUID(), editoria: 'varejo' })).rejects.toThrow();

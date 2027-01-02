@@ -58,7 +58,7 @@ function ambienteDoBuild(release, painel = {}) {
   const dump = join(d, 'dump.txt');
   if (process.platform === 'win32') writeFileSync(join(bin, 'npm.cmd'), '@echo off\r\n>"%LN_DUMP%" echo GA=%NEXT_PUBLIC_GA_ID%\r\nexit /b 1\r\n');
   else { writeFileSync(join(bin, 'npm'), '#!/bin/sh\necho "GA=$NEXT_PUBLIC_GA_ID" > "$LN_DUMP"\nexit 1\n'); chmodSync(join(bin, 'npm'), 0o755); }
-  writeFileSync(join(d, 'release.json'), JSON.stringify({ siteUrl: 'https://citynews.vertraweb.app', appEnv: 'production', indexavel: true, ...release }));
+  writeFileSync(join(d, 'release.json'), JSON.stringify({ siteUrl: 'https://citynews.sp1.vertraweb.app', appEnv: 'production', indexavel: true, ...release }));
   const env = { PATH: bin + delimiter + process.env.PATH, SystemRoot: process.env.SystemRoot, ComSpec: process.env.ComSpec, LN_DUMP: dump, ...painel };
   const r = spawnSync(process.execPath, [join(S, 'build-web.mjs')], { cwd: d, encoding: 'utf8', env });
   let visto = null;
@@ -80,7 +80,7 @@ test('build-web: NEXT_PUBLIC_GA_ID do next build vem SÓ do release.json (o pain
 
 test('pré-construído: o .next só vale com o MESMO gaId do release.json (o ID é embutido no bundle); sem ID nos dois lados passa', () => {
   const commit = 'c'.repeat(40);
-  const base = { commit, appEnv: 'production', siteUrl: 'https://citynews.vertraweb.app', vitrine: false, indexavel: true, flagsLigadas: [], buildId: 'build_abc123', nextVersion: null, externos: [] };
+  const base = { commit, appEnv: 'production', siteUrl: 'https://citynews.sp1.vertraweb.app', vitrine: false, indexavel: true, flagsLigadas: [], buildId: 'build_abc123', nextVersion: null, externos: [] };
   assert.deepEqual(problemasPrebuilt({ ...base, gaId: 'G-3Y3YMHMLHZ' }, { ...base, gaId: 'G-3Y3YMHMLHZ' }, null), []);
   assert.deepEqual(problemasPrebuilt({ ...base }, { ...base }, null), []);
   assert.deepEqual(problemasPrebuilt({ ...base, gaId: null }, { ...base }, null), []);

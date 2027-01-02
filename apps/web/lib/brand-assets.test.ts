@@ -19,8 +19,8 @@ describe('assets de marca do lançamento', () => {
     for (const f of ['og/padrao.png', 'og/padrao-quadrada.png']) expect(statSync(pub(f)).size).toBeLessThanOrEqual(60 * KB);
   });
 
-  it('imagem social de cada uma das 10 editorias: 1200×630, até 60 KB', async () => {
-    expect(EDITORIAS).toHaveLength(10);
+  it('imagem social de cada uma das 12 editorias: 1200×630, até 60 KB', async () => {
+    expect(EDITORIAS).toHaveLength(12);
     for (const e of EDITORIAS) {
       const f = pub(`og/editoria-${e.slug}.png`);
       expect(existsSync(f), e.slug).toBe(true);

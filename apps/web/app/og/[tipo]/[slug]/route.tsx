@@ -69,7 +69,7 @@ function Card({ p }: { p: PlanoOgPagina }) {
 
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: `1px solid ${footer}`, paddingTop: 20 }}>
         <div style={{ fontSize: 24, color: footer }}>{p.secao}</div>
-        <div style={{ fontSize: 24, fontWeight: 700, color: headline }}>citynews.vertraweb.app</div>
+        <div style={{ fontSize: 24, fontWeight: 700, color: headline }}>citynews.sp1.vertraweb.app</div>
       </div>
     </div>
   );

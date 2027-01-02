@@ -18,7 +18,7 @@ export const LOGO_QUADRADO_URL = '/brand/icon-512.png';
 
 /** Assets de og:image por editoria (pacote de marca ft/brand-assets-lancamento): public/og/editoria-<slug>.png, 1200×630. Slug sem asset cai no padrão. */
 export const OG_EDITORIA_ASSETS: Readonly<Record<string, string>> = Object.fromEntries(
-  ['cuiaba', 'mato-grosso', 'politica', 'economia', 'agro', 'seguranca', 'servicos', 'esportes', 'cultura', 'brasil'].map((s) => [s, `/og/editoria-${s}.png`]),
+  ['cuiaba', 'interior', 'politica', 'policia', 'justica', 'economia', 'agro', 'meio-ambiente', 'servicos', 'esportes', 'cultura', 'brasil'].map((s) => [s, `/og/editoria-${s}.png`]),
 );
 
 export interface OgImagem {

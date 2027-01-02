@@ -15,7 +15,7 @@ export const getEditoria: RouteFn = async (_req, c) => {
   return json({ data: e });
 };
 
-/** Cadastra uma das dez editorias oficiais com o nome oficial. Repetir devolve 200 sem alterar. */
+/** Cadastra uma das 12 editorias oficiais com o nome oficial. Repetir devolve 200 sem alterar. */
 export const createEditoria: RouteFn = async (req, c) => {
   const { slug } = await readBody(req, EditoriaCreate);
   const nome = EDITORIAS.find((e) => e.slug === slug)?.nome ?? slug;

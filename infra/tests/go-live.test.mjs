@@ -13,7 +13,7 @@ const RAIZ = join(S, '..', '..');
 const prod = { profile: 'production', appKey: 'web' };
 
 test('HOST_DOMINIO: hostname DNS em minúsculas; recusa esquema, barra, porta, curinga, maiúsculas, IP e underscore', () => {
-  for (const ok of ['citynews.vertraweb.app', 'a-b.example.org', 'x.co']) assert.ok(HOST_DOMINIO.test(ok), ok);
+  for (const ok of ['citynews.sp1.vertraweb.app', 'a-b.example.org', 'x.co']) assert.ok(HOST_DOMINIO.test(ok), ok);
   for (const ruim of ['https://www.x.com.br', 'www.x.com.br/', 'www.x.com.br:443', '*.x.com.br', 'WWW.x.com.br', '1.2.3.4', 'a_b.x.com', '-a.x.com', 'a-.x.com', 'semponto', '.x.com', 'x..com', 'x.com.', 'x y.com']) assert.ok(!HOST_DOMINIO.test(ruim), ruim);
 });
 
@@ -35,7 +35,7 @@ test('resolverGoLive: recusa domínio inválido, domínio da Vertra, tipos errad
   const erro = (web, ctx = prod) => { try { resolverGoLive({ web, ...ctx }); return null; } catch (e) { return e.message; } };
   assert.match(erro({ dominio: 'https://www.x.com.br' }), /inválido/);
   assert.match(erro({ dominio: 'WWW.X.COM.BR' }), /inválido/);
-  assert.match(erro({ dominio: 'citynews.vertraweb.app' }), /fora de \*\.vertraweb\.app/);
+  assert.match(erro({ dominio: 'citynews.sp1.vertraweb.app' }), /fora de \*\.vertraweb\.app/);
   assert.match(erro({ dominio: 42 }), /inválido/);
   assert.match(erro({ dominio: 'a'.repeat(260) + '.com' }), /inválido/);
   assert.match(erro({ indexavel: 'true' }), /true ou false/);
@@ -62,16 +62,16 @@ test('package-web (repositório real): sem domínio declarado, a produção sai 
     assert.equal(real.dominio, undefined);
     assert.equal(real.indexavel, false);
     const a = rodar('citynews', ['--profile', 'production']);
-    assert.equal(a.release.siteUrl, 'https://citynews.vertraweb.app');
+    assert.equal(a.release.siteUrl, 'https://citynews.sp1.vertraweb.app');
     assert.equal(a.release.dominio, null);
     assert.equal(a.release.indexavel, false);
-    assert.equal(a.manifesto.siteUrl, 'https://citynews.vertraweb.app');
+    assert.equal(a.manifesto.siteUrl, 'https://citynews.sp1.vertraweb.app');
     const vars = JSON.stringify(a.manifesto.depois_do_create);
     assert.match(vars, /"nome":"NEXT_PUBLIC_SITE_URL","valor":"https:\/\/citynews\.vertraweb\.app"/);
     assert.match(vars, /"nome":"BETTER_AUTH_URL","valor":"https:\/\/citynews\.vertraweb\.app"/);
     assert.doesNotMatch(vars, /"nome":"PORTAL_INDEXAVEL","valor":"1"/);
     const b = rodar('citynews', ['--profile', 'production', '--sem-go-live', '--force']);
-    assert.equal(b.release.siteUrl, 'https://citynews.vertraweb.app');
+    assert.equal(b.release.siteUrl, 'https://citynews.sp1.vertraweb.app');
     assert.equal(b.release.dominio, null);
     assert.equal(b.release.indexavel, false);
     const c = rodar('citynews-stg', ['--profile', 'staging']);
@@ -90,7 +90,7 @@ test('package-web (CLI) recusa um commit cujo environments.json declara domínio
     const base = JSON.parse(readFileSync(join(RAIZ, 'infra/vertra/environments.json'), 'utf8'));
     const casos = [
       ['dominio inválido', (e) => { e.ambientes.production.recursos.web.dominio = 'https://www.x.com.br/'; }, /inválido/, ['--profile', 'production']],
-      ['domínio da Vertra no campo dominio', (e) => { e.ambientes.production.recursos.web.dominio = 'citynews.vertraweb.app'; }, /fora de \*\.vertraweb\.app/, ['--profile', 'production']],
+      ['domínio da Vertra no campo dominio', (e) => { e.ambientes.production.recursos.web.dominio = 'citynews.sp1.vertraweb.app'; }, /fora de \*\.vertraweb\.app/, ['--profile', 'production']],
       ['dominio no staging', (e) => { e.ambientes.staging.recursos.web.dominio = 'www.citynews.example'; }, /só vale para o web do perfil production/, ['--profile', 'staging']],
       ['indexavel true no staging', (e) => { e.ambientes.staging.recursos.web.indexavel = true; }, /só vale para o web do perfil production/, ['--profile', 'staging']],
       ['indexavel não booleano', (e) => { e.ambientes.production.recursos.web.indexavel = 'sim'; }, /true ou false/, ['--profile', 'production']],

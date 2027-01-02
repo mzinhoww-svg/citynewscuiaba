@@ -115,7 +115,7 @@ async function collectOne(
     const m = dedupe.add({ id, url: canonical, title: ev.title, text: ev.text });
     if (m) { out.duplicates.push({ url: ev.url, of: m.of, reason: m.reason, sourceId: s.id }); continue; }
     seenIds.add(id);
-    out.items.push({ articleId: id, editoria: s.editorias[0] ?? 'mato-grosso', sourceId: s.id, evidence: ev });
+    out.items.push({ articleId: id, editoria: s.editorias[0] ?? 'cuiaba', sourceId: s.id, evidence: ev });
   }
   return { sourceId: s.id, status: 'collected', evidences: res.evidences.length + (res.known ?? 0), skipped: res.skipped, ...(res.known ? { known: res.known } : {}) };
 }

@@ -8,10 +8,10 @@
 // Fontes: as HABILITADAS no CMS (estado das fontes no banco, o mesmo que o Studio edita); nada é habilitado nem desabilitado aqui.
 // Controles de operação (ambiente do worker):
 //   LN_FACTORY_PAUSED=1          parada de emergência: a rodada não roda (lido a cada rodada)
-//   LN_FACTORY_MAX_DAILY=4       teto de PUBLICAÇÕES por dia (dia de São Paulo), contado no banco (trilha editorial), nunca em memória
-//   LN_FACTORY_MAX_DAILY_ATTEMPTS teto de matérias que entram no pipeline (gastam modelo) por dia; padrão 3 × LN_FACTORY_MAX_DAILY
-//   LN_FACTORY_MAX_AGE_DAYS=7    item publicado na fonte há mais dias que isto não vira matéria (0 desliga)
-//   LN_FACTORY_INTERVAL_MIN=120  intervalo entre rodadas; LN_FACTORY_FIRST_DELAY_MIN=10 espera depois da subida
+//   LN_FACTORY_MAX_DAILY=30      teto de PUBLICAÇÕES por dia (dia de São Paulo), contado no banco (trilha editorial), nunca em memória
+//   LN_FACTORY_MAX_DAILY_ATTEMPTS teto de matérias que entram no pipeline (gastam modelo) por dia; padrão 2 × LN_FACTORY_MAX_DAILY
+//   LN_FACTORY_MAX_AGE_DAYS=2    item publicado na fonte há mais dias que isto não vira matéria (0 desliga)
+//   LN_FACTORY_INTERVAL_MIN=30   intervalo entre rodadas; LN_FACTORY_FIRST_DELAY_MIN=10 espera depois da subida
 //   LN_MODEL_POLICY              caminho de outra política (padrão: @ln/modelops/policy-producao)
 //   ANTHROPIC_API_KEY            OBRIGATÓRIA: todo o texto na API da Anthropic (DP-116). Ausente = log `no_provider` e nada é redigido.
 //                                OpenRouter não é usado nem consultado (sem pré-checagem de saldo).
@@ -20,7 +20,7 @@
 //   LN_MODEL_TRIAGE              triagem e contexto (padrão claude-haiku-5-5)
 //                                Orçamento: BudgetGate com ledger PostgreSQL (teto US$ 50/mês, verba anthropic 42; o Opus da checagem/revisão
 //                                conta na verba anthropic, não no sublimite de escalonamento de US$ 5), parada persistida e idempotência.
-//   LN_FABRICA_API_URL           URL base do web (ex.: https://citynews.vertraweb.app) para as rotas de serviço
+//   LN_FABRICA_API_URL           URL base do web (ex.: https://citynews.sp1.vertraweb.app) para as rotas de serviço
 //   LN_FABRICA_SERVICE_TOKEN     segredo do serviço (o web guarda só o SHA-256 em LN_FABRICA_SERVICE_TOKEN_SHA256)
 //   NEXT_PUBLIC_SITE_URL / LN_SITE_URL  URL pública do Portal (URL da matéria)
 // Duas instâncias do worker: trava consultiva de sessão no PostgreSQL; quem não pega a trava pula a rodada.
@@ -127,11 +127,11 @@ export const AUTOPILOT_TARGET = 'factory-autopilot';
 export const AUTOPILOT_LOCK_KEY = 7_010_101;
 /** Trava própria do lote do acervo (21/12/2026): roda em paralelo à rodada da Fábrica, que dura mais que o intervalo do acervo. */
 export const ACERVO_LOCK_KEY = 7_010_102;
-export const DEFAULT_MAX_DAILY = 4;
-export const DEFAULT_INTERVAL_MIN = 120;
+export const DEFAULT_MAX_DAILY = 30;
+export const DEFAULT_INTERVAL_MIN = 30;
 export const DEFAULT_FIRST_DELAY_MIN = 10;
 /** Atualidade: item publicado na fonte há mais que isto (dias) não vira matéria; 0 desliga o filtro. */
-export const DEFAULT_MAX_AGE_DAYS = 7;
+export const DEFAULT_MAX_AGE_DAYS = 2;
 /** Brasil sem horário de verão desde 2019: o dia editorial começa às 03:00 UTC. */
 const SAO_PAULO_OFFSET_MS = 4 * 3_600_000;
 
@@ -184,7 +184,7 @@ export function autopilotConfig(env: Env): AutopilotConfig {
   return {
     paused: env['LN_FACTORY_PAUSED'] === '1' || env['LN_FACTORY_PAUSED']?.toLowerCase() === 'true',
     maxDaily,
-    maxDailyAttempts: posInt(env['LN_FACTORY_MAX_DAILY_ATTEMPTS'], maxDaily * 3, 'LN_FACTORY_MAX_DAILY_ATTEMPTS'),
+    maxDailyAttempts: posInt(env['LN_FACTORY_MAX_DAILY_ATTEMPTS'], maxDaily * 2, 'LN_FACTORY_MAX_DAILY_ATTEMPTS'),
     intervalMs: Math.max(1, posInt(env['LN_FACTORY_INTERVAL_MIN'], DEFAULT_INTERVAL_MIN, 'LN_FACTORY_INTERVAL_MIN')) * 60_000,
     firstDelayMs: posInt(env['LN_FACTORY_FIRST_DELAY_MIN'], DEFAULT_FIRST_DELAY_MIN, 'LN_FACTORY_FIRST_DELAY_MIN') * 60_000,
     maxAgeDays: posInt(env['LN_FACTORY_MAX_AGE_DAYS'], DEFAULT_MAX_AGE_DAYS, 'LN_FACTORY_MAX_AGE_DAYS'),

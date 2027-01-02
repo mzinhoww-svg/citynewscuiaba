@@ -32,7 +32,7 @@ export const SEED_SOURCES: Source[] = [
     verification: VER('Disallow vazio: tudo permitido.', 'Feed oficial com itens do próprio dia. Página de termos de uso não localizada na página inicial.'),
   }),
   fonte({
-    id: 'ifmt', name: 'Instituto Federal de Mato Grosso (IFMT)', kind: 'government', editorias: ['servicos', 'mato-grosso'],
+    id: 'ifmt', name: 'Instituto Federal de Mato Grosso (IFMT)', kind: 'government', editorias: ['servicos', 'interior'],
     host: 'ifmt.edu.br', listingUrl: 'https://ifmt.edu.br/blog/', feedUrl: 'https://ifmt.edu.br/feed/', termsUrl: null, maxRequestsPerHour: 6,
     verification: VER('Disallow vazio: tudo permitido.', 'Feed oficial do instituto; último item de 30/12/2026. Página de termos de uso não localizada na página inicial.'),
   }),
@@ -42,32 +42,32 @@ export const SEED_SOURCES: Source[] = [
     verification: VER('Allow: /; só vedados /buscar, /produtor e páginas de confirmação.', 'Sem feed. Sitemap declarado no robots.txt; formato dos itens a conferir antes de ligar. Página de termos de uso não localizada na página inicial.'),
   }),
   fonte({
-    id: 'hnt', name: 'HNT', kind: 'trade_media', editorias: ['cuiaba', 'politica', 'seguranca', 'esportes'],
+    id: 'hnt', name: 'HNT', kind: 'trade_media', editorias: ['cuiaba', 'politica', 'policia', 'justica', 'esportes'],
     host: 'www.hnt.com.br', listingUrl: 'https://www.hnt.com.br', feedUrl: 'https://www.hnt.com.br/feed', termsUrl: null, maxRequestsPerHour: 10,
     verification: VER('Só o robô TNX tem regra própria; nenhum caminho vedado aos demais.', 'Feed com itens do próprio dia, horário de Cuiabá. Página de termos de uso não localizada na página inicial.'),
   }),
   fonte({
-    id: 'rdnews', name: 'RDNews', kind: 'trade_media', editorias: ['politica', 'cuiaba', 'economia'],
+    id: 'rdnews', name: 'RDNews', kind: 'trade_media', editorias: ['politica', 'cuiaba', 'policia', 'justica', 'economia', 'meio-ambiente'],
     host: 'www.rdnews.com.br', listingUrl: 'https://www.rdnews.com.br', feedUrl: 'https://www.rdnews.com.br/feed', termsUrl: null, maxRequestsPerHour: 10,
     verification: VER('Só o robô TNX tem regra própria; nenhum caminho vedado aos demais.', 'Feed com itens do próprio dia. Seção /nacional só entra quando a pauta cita Mato Grosso. Página de termos de uso não localizada na página inicial.'),
   }),
   fonte({
-    id: 'o-documento', name: 'O Documento', kind: 'trade_media', editorias: ['cuiaba', 'politica', 'mato-grosso', 'cultura'],
+    id: 'o-documento', name: 'O Documento', kind: 'trade_media', editorias: ['cuiaba', 'politica', 'interior', 'cultura'],
     host: 'odocumento.com.br', listingUrl: 'https://odocumento.com.br', feedUrl: 'https://odocumento.com.br/rss/', termsUrl: null, maxRequestsPerHour: 10,
     verification: VER('Vedados só /ghost/, /email/, /r/ e rotas internas.', 'Feed com itens do próprio dia. Página de termos de uso não localizada na página inicial.'),
   }),
   fonte({
-    id: 'so-noticias', name: 'Só Notícias', kind: 'trade_media', editorias: ['mato-grosso', 'seguranca', 'agro', 'esportes'],
+    id: 'so-noticias', name: 'Só Notícias', kind: 'trade_media', editorias: ['interior', 'policia', 'agro', 'meio-ambiente', 'esportes'],
     host: 'www.sonoticias.com.br', listingUrl: 'https://www.sonoticias.com.br', feedUrl: 'https://www.sonoticias.com.br/feed/', termsUrl: null, maxRequestsPerHour: 10,
     verification: VER('Vedado só /wp-admin/.', 'Feed com itens do próprio dia; cobre Sinop e o norte do estado. Página de termos de uso não localizada na página inicial.'),
   }),
   fonte({
-    id: 'circuito-mt', name: 'Circuito Mato Grosso', kind: 'trade_media', editorias: ['cuiaba', 'cultura', 'politica'],
+    id: 'circuito-mt', name: 'Circuito Mato Grosso', kind: 'trade_media', editorias: ['cuiaba', 'cultura', 'politica', 'justica'],
     host: 'circuitomt.com.br', listingUrl: 'https://circuitomt.com.br', feedUrl: 'https://circuitomt.com.br/feed/', termsUrl: null, maxRequestsPerHour: 8,
     verification: VER('Vedado só /wp-admin/.', 'Feed mistura noticiário local com receitas e conteúdo geral; só entra pauta que cita Mato Grosso. Página de termos de uso não localizada na página inicial.'),
   }),
   fonte({
-    id: 'primeira-pagina', name: 'Primeira Página', kind: 'trade_media', editorias: ['mato-grosso', 'seguranca', 'cultura', 'esportes'],
+    id: 'primeira-pagina', name: 'Primeira Página', kind: 'trade_media', editorias: ['interior', 'policia', 'meio-ambiente', 'cultura', 'esportes'],
     host: 'primeirapagina.com.br', listingUrl: 'https://primeirapagina.com.br', feedUrl: 'https://primeirapagina.com.br/feed/', termsUrl: null, maxRequestsPerHour: 8,
     verification: VER('Vedados só /wp-admin/, /?s e /*?opinion*.', 'Cobre Mato Grosso e Mato Grosso do Sul; só entra pauta que cita Mato Grosso. Página de termos de uso não localizada na página inicial.'),
   }),
@@ -87,12 +87,12 @@ export const SEED_SOURCES: Source[] = [
     verification: VER('Notícias permitidas; Crawl-delay de 10 s para todos os robôs.', 'Agência pública nacional; só entra pauta que cita Mato Grosso. Página de termos de uso não localizada na página inicial.'),
   }),
   fonte({
-    id: 'midianews', name: 'MidiaNews', kind: 'trade_media', editorias: ['politica', 'cuiaba', 'seguranca'],
+    id: 'midianews', name: 'MidiaNews', kind: 'trade_media', editorias: ['politica', 'cuiaba', 'policia', 'justica'],
     host: 'www.midianews.com.br', listingUrl: 'https://www.midianews.com.br', feedUrl: null, sitemapUrl: 'https://www.midianews.com.br/sitemaps/sitemap-index.xml', termsUrl: 'https://www.midianews.com.br/politica-e-privacidade/normas-de-seguranca-e-privacidade/404945', maxRequestsPerHour: 6,
     verification: VER('Vedado só /imprime.php.', 'Sem feed. Índice de sitemaps declarado no robots.txt; formato a conferir antes de ligar.'),
   }),
   fonte({
-    id: 'folhamax', name: 'FolhaMax', kind: 'trade_media', editorias: ['politica', 'seguranca', 'cuiaba'],
+    id: 'folhamax', name: 'FolhaMax', kind: 'trade_media', editorias: ['politica', 'policia', 'justica', 'cuiaba'],
     host: 'www.folhamax.com', listingUrl: 'https://www.folhamax.com', feedUrl: null, sitemapUrl: 'https://www.folhamax.com/storage/sitemaps/sitemap-index.xml', termsUrl: null, maxRequestsPerHour: 6,
     verification: VER('Crawl-delay de 10 s; nenhum caminho vedado.', 'Sem feed. Índice de sitemaps declarado no robots.txt; formato a conferir antes de ligar. Página de termos de uso não localizada na página inicial.'),
   }),

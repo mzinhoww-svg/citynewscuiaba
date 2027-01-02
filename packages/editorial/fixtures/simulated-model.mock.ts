@@ -16,7 +16,7 @@ function parseInput(req: ChatRequest): Record<string, unknown> {
 
 export class SimulatedEditorialModel implements ChatTransport {
   readonly calls: ChatRequest[] = [];
-  constructor(private readonly editoria: string = 'mato-grosso') {}
+  constructor(private readonly editoria: string = 'interior') {}
 
   async chat(req: ChatRequest): Promise<ChatResult> {
     this.calls.push(req);

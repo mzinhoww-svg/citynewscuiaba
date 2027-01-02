@@ -57,7 +57,7 @@ export async function rodar({ url, commit, indexavel = false, semConteudoAinda =
     const s = await get('/api/publico/site', true);
     check('publico/site: 200 JSON, sem demonstração', s.status === 200 && s.j !== null && !DEMO.test(s.body), `HTTP ${s.status}`);
     const e = await get('/api/publico/editorias', true);
-    check('publico/editorias: as 10 editorias oficiais', e.status === 200 && Array.isArray(e.j?.data) && e.j.data.length === 10, `HTTP ${e.status}`);
+    check('publico/editorias: as 12 editorias oficiais', e.status === 200 && Array.isArray(e.j?.data) && e.j.data.length === 12, `HTTP ${e.status}`);
     const m = await get('/api/publico/materias', true);
     check('publico/materias: 200 JSON, nenhuma matéria de demonstração', m.status === 200 && Array.isArray(m.j?.data) && !DEMO.test(m.body), `HTTP ${m.status}`);
     const a = await get('/api/publico/agenda', true);
@@ -138,7 +138,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   if (commit !== undefined && !/^[0-9a-f]{40}$/.test(commit)) { console.error('--expect-commit exige o SHA de 40 caracteres'); process.exit(2); }
   if (args['sem-conteudo-ainda'] && !args.indexavel) { console.error('--sem-conteudo-ainda só vale junto com --indexavel (sem go-live o sitemap e o feed já têm de estar vazios)'); process.exit(2); }
   const canonicalArg = args['expect-canonical'] && args['expect-canonical'] !== true ? String(args['expect-canonical']) : '';
-  if (args['expect-canonical'] !== undefined && !/^https:\/\/[a-z0-9.-]+$/.test(canonicalArg.replace(/\/+$/, ''))) { console.error('--expect-canonical exige a URL https do domínio, sem caminho (ex.: https://citynews.vertraweb.app)'); process.exit(2); }
+  if (args['expect-canonical'] !== undefined && !/^https:\/\/[a-z0-9.-]+$/.test(canonicalArg.replace(/\/+$/, ''))) { console.error('--expect-canonical exige a URL https do domínio, sem caminho (ex.: https://citynews.sp1.vertraweb.app)'); process.exit(2); }
   const cfgS = configSaude(args);
   const repo = args.repo && args.repo !== true ? String(args.repo) : undefined;
   const r = await rodar({ url, repo, commit, indexavel: Boolean(args.indexavel), semConteudoAinda: Boolean(args['sem-conteudo-ainda']), canonical: canonicalArg, cache: Boolean(args['expect-cache']), icones: Boolean(args['expect-icones']), seguranca: Boolean(args['expect-seguranca']), consecutivas: cfgS.n, intervaloMs: cfgS.intervaloMs, timeout: Number(args.timeout ?? 20000) || 20000 });

@@ -29,13 +29,13 @@ afterAll(async () => {
 });
 
 describe('fontes e evidências', () => {
-  const body = { id: 'fonte-gov', nome: 'Diário Oficial', url: 'https://example.org/do', tipo: 'site', editorias: ['mato-grosso', 'economia'] };
+  const body = { id: 'fonte-gov', nome: 'Diário Oficial', url: 'https://example.org/do', tipo: 'site', editorias: ['interior', 'economia'] };
 
   it('cria inativa; só ativa com termos revisados; evidência só de fonte ativa', async () => {
     const c = await call(fontes.POST, 'POST', { body, as: editor });
     expect(c.status).toBe(201);
     expect(c.body.data).toMatchObject({ ativo: false, acesso: 'publico', termosRevisados: false });
-    expect(c.body.data.editorias).toEqual(['economia', 'mato-grosso']);
+    expect(c.body.data.editorias).toEqual(['economia', 'interior']);
     const ev = { url: 'https://example.org/do/1', capturadoEm: '2026-11-20T10:00:00-04:00', sha256: 'd'.repeat(64) };
     expect((await call(evidencias.POST, 'POST', { params: { id: 'fonte-gov' }, body: ev, as: editor })).body.error.code).toBe('SOURCE_INACTIVE');
     const bad = await call(fonte.PATCH, 'PATCH', { params: { id: 'fonte-gov' }, body: { ativo: true }, as: chefe });

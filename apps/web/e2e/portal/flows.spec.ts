@@ -14,7 +14,7 @@ async function expand(button: import('@playwright/test').Locator) {
 }
 
 test.describe('navegação e menu', () => {
-  test('desktop: barra enxuta (poucas entradas) e as 10 editorias dentro do menu, não na barra', async ({ page }, info) => {
+  test('desktop: barra enxuta (poucas entradas) e as 12 editorias dentro do menu, não na barra', async ({ page }, info) => {
     test.skip(info.project.name !== 'desktop');
     await page.goto('/');
     const bar = page.getByRole('navigation', { name: 'Seções do portal' });
@@ -67,7 +67,7 @@ test.describe('navegação e menu', () => {
     await expect(nav).toBeHidden();
     await expand(toggle);
     await expect(nav).toBeVisible();
-    // O painel móvel traz as 10 editorias, os conteúdos e o Anuncie; a barra fechada é uma só (≤64 px).
+    // O painel móvel traz as 12 editorias, os conteúdos e o Anuncie; a barra fechada é uma só (≤64 px).
     for (const nome of ['Cuiabá e Região', 'Mato Grosso', 'Política', 'Economia', 'Agro', 'Segurança e Justiça', 'Saúde e Serviços', 'Esportes', 'Cultura e Lazer', 'MT no Brasil']) {
       await expect(nav.getByRole('link', { name: nome, exact: true })).toBeVisible();
     }
@@ -148,7 +148,7 @@ test.describe('mídia kit: alvos de toque (UI/UX: mínimo de 44 px no mobile)', 
     await page.goto('/midia-kit');
     await expect(page.locator('#cobertura .pt-table a').first()).toBeVisible(); // int/017: /midia-kit dinâmico com esqueleto; conta só depois de o conteúdo chegar
     const alvos = page.locator('#cobertura .pt-table a, main .ln-btn, nav[aria-label="Seções do mídia kit"] a');
-    expect(await alvos.count()).toBeGreaterThanOrEqual(13); // 10 editorias + 2 botões + 4 atalhos (a contagem exata muda com o conteúdo)
+    expect(await alvos.count()).toBeGreaterThanOrEqual(13); // 12 editorias + 2 botões + 4 atalhos (a contagem exata muda com o conteúdo)
     const ruins: string[] = [];
     for (const el of await alvos.all()) {
       const box = await el.boundingBox();
@@ -452,7 +452,7 @@ test.describe('conteúdo MOCK', () => {
   });
 
   test('foto com crédito não leva rótulo de ilustração; matéria sem imagem não quebra', async ({ page }) => {
-    await page.goto('/noticia/mock-mato-grosso-1');
+    await page.goto('/noticia/mock-interior-1');
     await expect(page.getByTestId('article-image').locator('figcaption')).toContainText('Crédito: Template de teste (MOCK)');
     await expect(page.getByTestId('image-label')).toHaveCount(0);
     await page.goto('/noticia/mock-economia-2');

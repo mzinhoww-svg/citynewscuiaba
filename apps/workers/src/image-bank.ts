@@ -62,7 +62,7 @@ export class PgImageBank implements ImageBankRepo {
 
 /** Hosts do próprio portal (a imagem padrão da editoria nunca entra no banco). */
 export function ownHostsFrom(env: Record<string, string | undefined>): string[] {
-  const hosts = ['citynews.vertraweb.app'];
+  const hosts = ['citynews.sp1.vertraweb.app'];
   for (const k of ['NEXT_PUBLIC_SITE_URL', 'LN_SITE_URL']) {
     try { if (env[k]) hosts.push(new URL(env[k]!).hostname.replace(/^www\./, '')); } catch { /* endereço inválido: ignora */ }
   }
@@ -75,7 +75,7 @@ export interface BackfillReport { lidas: number; novas: number }
 /** Povoa o banco com as fotos já publicadas. Idempotente (a mesma foto não entra duas vezes); roda na subida do worker. */
 export async function backfillImageBank(o: { db: Db; store: EditorialStore; bank?: ImageBankRepo; ownHosts?: readonly string[] }): Promise<BackfillReport> {
   const bank = o.bank ?? new PgImageBank(o.db);
-  const hosts = o.ownHosts ?? ['citynews.vertraweb.app'];
+  const hosts = o.ownHosts ?? ['citynews.sp1.vertraweb.app'];
   const entries: NewBankImage[] = [];
   await eachArticlesWhere(o.store, { statuses: ['publicado', 'corrigido'] }, (lote) => {
     for (const rec of lote) {
@@ -127,7 +127,7 @@ export const BANK_SIZE_TRIES = 8;
 export function createImageBankHooks(o: { store: EditorialStore; bank: ImageBankRepo; ownHosts?: readonly string[]; log?: (l: string) => void; now?: () => Date; judge?: ImageJudge; pequena?: MedirFoto }): ImageBankHooks {
   const log = o.log ?? ((l: string) => console.log(l));
   const now = o.now ?? (() => new Date());
-  const hosts = o.ownHosts ?? ['citynews.vertraweb.app'];
+  const hosts = o.ownHosts ?? ['citynews.sp1.vertraweb.app'];
   /** A escolha da foto leva minutos: se a matéria mudou de estado nesse meio-tempo (foi publicada), a cópia antiga não volta por cima. */
   const gravar = async (rec: ArticleRecord, nova: ArticleRecord): Promise<void> => {
     const atual = await o.store.getArticle(rec.articleId);

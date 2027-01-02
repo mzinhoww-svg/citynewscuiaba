@@ -66,19 +66,19 @@ describe('normalizePath', () => {
 });
 
 describe('classifyReferrer: só a categoria, nunca o host', () => {
-  const own = ['citynews.vertraweb.app'];
+  const own = ['citynews.sp1.vertraweb.app'];
   const cases: [string | undefined, string][] = [
     [undefined, 'direto'], ['', 'direto'],
     ['https://www.google.com/search?q=milhas', 'busca'], ['https://www.google.com.br/', 'busca'], ['https://duckduckgo.com/', 'busca'], ['https://www.bing.com/x', 'busca'],
     ['https://www.linkedin.com/feed/', 'social'], ['https://lnkd.in/abc', 'social'], ['https://t.co/x', 'social'], ['https://l.instagram.com/?u=x', 'social'],
-    ['https://citynews.vertraweb.app/materia/x', 'interno'], ['https://citynews.vertraweb.app/', 'interno'],
+    ['https://citynews.sp1.vertraweb.app/materia/x', 'interno'], ['https://citynews.sp1.vertraweb.app/', 'interno'],
     ['https://blog.exemplo.com/post', 'outro'], ['https://mail.exemplo.com/inbox/123', 'outro'],
     ['javascript:alert(1)', 'outro'], ['not a url', 'outro'], ['ftp://x.invalid/', 'outro'],
   ];
   for (const [ref, cat] of cases) test(`${ref ?? '(sem)'} → ${cat}`, () => assert.equal(classifyReferrer(ref, own), cat));
 
   test('host parecido não vira interno nem busca (sufixo enganoso)', () => {
-    assert.equal(classifyReferrer('https://citynews.vertraweb.app.evil.example/', own), 'outro');
+    assert.equal(classifyReferrer('https://citynews.sp1.vertraweb.app.evil.example/', own), 'outro');
     assert.equal(classifyReferrer('https://google.com.evil.example/', own), 'outro');
     assert.equal(classifyReferrer('https://notlinkedin.com/', own), 'outro');
   });

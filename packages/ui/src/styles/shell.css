@@ -1,6 +1,6 @@
 /* ---------- Header ----------
  * Barra única e enxuta (64px): logo + poucas entradas fixas + menu de editorias (mega-menu) + busca + chamada.
- * Sem faixa de editorias: as 10 editorias vivem no menu "Editorias ▾"/"Notícias ▾", no rodapé e como selo nos cartões.
+ * Sem faixa de editorias: as 12 editorias vivem no menu "Editorias ▾"/"Notícias ▾", no rodapé e como selo nos cartões.
  * <1200px: botão Menu abre um painel com links, conteúdo e editorias.
  */
 .ln-header { background: var(--ln-role-bg); position: relative; z-index: 40; }

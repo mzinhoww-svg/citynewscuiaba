@@ -64,12 +64,12 @@ class FakeLlm implements ChatTransport {
   }
 }
 
-const web = (items: string[] = [PAGE]) => {
+const web = (items: string[] = [PAGE], outras: Record<string, string> = {}) => {
   const feed = `<rss><channel>${items.map((u, i) => `<item><title>MOCK: Programa Alfa anuncia nova parceria ${i}</title><link>${u}</link></item>`).join('')}</channel></rss>`;
   const pages = Object.fromEntries(items.map((u) => [u, MOCK_ARTICLE_ALFA.replace('https://ri.mock.example/noticias/alfa-parceria', u)]));
-  return new MockFetcher({ [`https://${IFMT.host}/robots.txt`]: 'User-agent: *\nDisallow:', [IFMT.feedUrl!]: feed, ...pages });
+  return new MockFetcher({ [`https://${IFMT.host}/robots.txt`]: 'User-agent: *\nDisallow:', [IFMT.feedUrl!]: feed, ...pages, ...outras });
 };
-const collector = (items?: string[]) => new Collector(web(items), { minSpacingMs: 0, now: () => NOW, resolver: new FakeResolver({ 'ifmt.edu.br': [[MOCK_PUBLIC_IP]] }), flags: COLLECT_ON });
+const collector = (items?: string[], outras?: Record<string, string>) => new Collector(web(items, outras), { minSpacingMs: 0, now: () => NOW, resolver: new FakeResolver({ 'ifmt.edu.br': [[MOCK_PUBLIC_IP]] }), flags: COLLECT_ON });
 
 /** Porta de serviço FALSA: recibo com o hash do registro e publicação pela mesma função do servidor (applyPublication). */
 class FakePort implements PublishingPort {
@@ -173,6 +173,21 @@ describe('fábrica autônoma: rodada', () => {
     await s.client.close();
   });
 
+  it('fato que já saiu não volta a gastar modelo quando aparece de novo em outra página (CN-02)', async () => {
+    const s = await setup();
+    await enableInCms(s.store);
+    await startEditorialAutopilot(s.opts, false)!.tick();
+    const antes = s.llm.calls.length;
+    expect(antes).toBeGreaterThan(0);
+    const url = 'https://ifmt.edu.br/noticias/alfa-outra-pagina';
+    const resto = Array.from({ length: 12 }, (_, i) => `<p>Trecho próprio número ${i} da segunda página, com redação diferente sobre atendimento, lojas participantes e prazo de cadastro ${i}.</p>`).join('');
+    const pagina = MOCK_ARTICLE_ALFA.replace('https://ri.mock.example/noticias/alfa-parceria', url).replace('anuncia nova parceria</h1>', 'anuncia nova parceria com a Varejista Beta</h1>').replace('</article>', `${resto}</article>`);
+    const r = await startEditorialAutopilot({ ...s.opts, collector: collector([url], { [url]: pagina }) }, false)!.tick();
+    expect(s.llm.calls).toHaveLength(antes);
+    expect(r.articles.map((a) => a.status)).toEqual(['bloqueado']);
+    await s.client.close();
+  });
+
   it('caminho rápido: a aprovada vai ao ar assim que termina o pipeline, antes do fim da rodada, e não é publicada duas vezes', async () => {
     const s = await setup();
     await enableInCms(s.store);
@@ -196,14 +211,14 @@ describe('fábrica autônoma: rodada', () => {
     await s.client.close();
   });
 
-  it('atualidade (padrão 7 dias): item publicado na fonte há 12 dias é descartado sem redação nem modelo', async () => {
+  it('atualidade (padrão 2 dias): item publicado na fonte há 12 dias é descartado sem redação nem modelo', async () => {
     const s = await setup({ LN_FACTORY_MAX_AGE_DAYS: '' });
     await enableInCms(s.store);
     const r = await startEditorialAutopilot(s.opts, false)!.tick();
     expect(r.articles.filter((a) => a.publication === 'published')).toHaveLength(0);
     expect(s.llm.calls).toHaveLength(0);
-    expect(s.lines.some((l) => /publicado\(s\) na fonte há mais de 7 dias descartado/.test(l))).toBe(true);
-    expect(autopilotConfig({}).maxAgeDays).toBe(7);
+    expect(s.lines.some((l) => /publicado\(s\) na fonte há mais de 2 dias descartado/.test(l))).toBe(true);
+    expect(autopilotConfig({}).maxAgeDays).toBe(2);
     expect(autopilotConfig({ LN_FACTORY_MAX_AGE_DAYS: '0' }).maxAgeDays).toBe(0);
   });
 
@@ -428,8 +443,8 @@ describe('fábrica autônoma: trilha de saúde (L-11) e vigia de dentro do proce
 
 describe('configuração', () => {
   it('padrões e validação', () => {
-    expect(autopilotConfig({})).toMatchObject({ paused: false, maxDaily: 4, maxDailyAttempts: 12, intervalMs: 120 * 60_000 });
-    expect(autopilotConfig({ LN_FACTORY_PAUSED: '1', LN_FACTORY_MAX_DAILY: '2' })).toMatchObject({ paused: true, maxDaily: 2, maxDailyAttempts: 6 });
+    expect(autopilotConfig({})).toMatchObject({ paused: false, maxDaily: 30, maxDailyAttempts: 60, intervalMs: 30 * 60_000 });
+    expect(autopilotConfig({ LN_FACTORY_PAUSED: '1', LN_FACTORY_MAX_DAILY: '2' })).toMatchObject({ paused: true, maxDaily: 2, maxDailyAttempts: 4 });
     expect(() => autopilotConfig({ LN_FACTORY_MAX_DAILY: '-1' })).toThrow(/LN_FACTORY_MAX_DAILY/);
     expect(() => autopilotConfig({ LN_FACTORY_MAX_DAILY: 'quatro' })).toThrow(/LN_FACTORY_MAX_DAILY/);
   });

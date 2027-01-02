@@ -45,7 +45,7 @@ Uma página única, longa, navegável por âncoras, que vende por **prova + espe
 |---|---|---|---|---|
 | Âncoras + CTA | Cobertura · Audiência · Formatos · Catálogo · Como funciona · Contato · "Solicitar proposta" | fixo | **AnchorNav** (novo) | – |
 | Abertura | Frase do wireframe ("Quem decide o futuro da fidelidade precisa estar bem informado.") + 2 `KpiCard` | CMS e GA4 via `MetricStore` | `SectionHeading`, `KpiCard` | "Em atualização" (honesto) |
-| 1 Cobertura | Texto + as 10 editorias, cada uma com nº de matérias em 90 dias | CMS | **EditoriaCoverageList** (novo) | "—" por editoria sem dado |
+| 1 Cobertura | Texto + as 12 editorias, cada uma com nº de matérias em 90 dias | CMS | **EditoriaCoverageList** (novo) | "—" por editoria sem dado |
 | 2 Audiência | Um cartão por canal: Portal (GA4), The Loyal (ESP), LinkedIn; nota de metodologia | `METRIC_SLOTS` | `KpiCard` em grade | `EmptyState` "Sem analytics conectado ainda" · The Loyal atrás da flag `theLoyal` |
 | 3 Decisores | Perfis-alvo **rotulados como público pretendido**, sem estatística | texto aprovado | cartões simples | Oculto até haver evidência (como no módulo) |
 | 4 Tese | Comparativo qualitativo, sem métricas inventadas | texto aprovado | **ComparisonTable** (novo) | – |

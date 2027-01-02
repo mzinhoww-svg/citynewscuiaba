@@ -243,7 +243,7 @@
   "capacidade_nota": "O CityNews começa só com produção; não há staging na Vertra.",
   "dominio": {
     "agora": "subdomínio *.vertraweb.app",
-    "producao_web": "citynews.vertraweb.app (se disponível)",
+    "producao_web": "citynews.sp1.vertraweb.app (se disponível)",
     "nota": "A disponibilidade do subdomínio só se confirma ao definir. Domínio próprio depois: declarar \"dominio\" e \"indexavel\": true no web de produção, por PR.",
     "variavel": "APP_URL"
   },

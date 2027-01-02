@@ -32,7 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /** Blocos de editoria da home (wireframe v1.0): seis; as outras ficam no menu e nas páginas próprias. */
-const HOME_EDITORIAS = ['cuiaba', 'politica', 'economia', 'agro', 'esportes', 'cultura'] as const;
+const HOME_EDITORIAS = ['cuiaba', 'politica', 'policia', 'interior', 'agro', 'esportes'] as const;
 
 /** Variante do bloco Destaques: manchete sem imagem → largura total; sem laterais → só a manchete (sem coluna vazia). */
 function heroClass(main: Article | undefined, sideCount: number): string {

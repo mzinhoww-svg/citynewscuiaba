@@ -4,7 +4,7 @@
 import { ASSINATURA, EDITORIAS as EDITORIAS_CONTRATO } from '@ln/contracts';
 import type { ContentType, DataClass, EditoriaSlug } from '@ln/contracts';
 
-/** Slugs das dez editorias: fonte única em @ln/contracts (D13). */
+/** Slugs das 12 editorias: fonte única em @ln/contracts (D13). */
 export const EDITORIAS: readonly EditoriaSlug[] = EDITORIAS_CONTRATO.map((e) => e.slug);
 export type Editoria = EditoriaSlug;
 

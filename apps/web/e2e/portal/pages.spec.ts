@@ -33,7 +33,7 @@ const PAGES: PageSpec[] = [
 
 const EDITORIAS = [
   'economia', 'politica', 'cuiaba', 'agro', 'cultura',
-  'esportes', 'servicos', 'seguranca', 'brasil', 'mato-grosso',
+  'esportes', 'servicos', 'policia', 'justica', 'meio-ambiente', 'brasil', 'interior',
 ].map((slug) => ({ name: `editoria-${slug}`, path: `/editoria/${slug}`, empty: /Ainda não há matérias nesta editoria/ }) as PageSpec);
 
 for (const p of [...PAGES, ...EDITORIAS]) {

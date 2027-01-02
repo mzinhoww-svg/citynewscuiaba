@@ -36,14 +36,14 @@ describe('little text', () => {
 
 describe('marcação das empresas citadas', () => {
   const PAGES_P: CompanyPage[] = [{ ...PAGES[0]!, naoAntesDe: ['Pass'] }, PAGES[1]!];
-  const post = (body: string, title = 'Manchete') => `${title}\n\n${body}\n\n\nLeia a matéria completa: https://citynews.vertraweb.app/noticia/latam-e-smiles?utm_source=linkedin\n\nRedação CityNews · #Fidelidade`;
+  const post = (body: string, title = 'Manchete') => `${title}\n\n${body}\n\n\nLeia a matéria completa: https://citynews.sp1.vertraweb.app/noticia/latam-e-smiles?utm_source=linkedin\n\nRedação CityNews · #Fidelidade`;
 
   test('marca na primeira citação natural, dentro do texto; nome de produto e manchete ficam como estão', () => {
     const { commentary, mentioned } = buildCommentary(post('A Latam avisa assinantes do Clube Latam Pass.', 'Clube Latam Pass muda'), PAGES_P);
     assert.deepEqual(mentioned, [{ name: 'LATAM Airlines', orgId: '10116844' }]);
     assert.ok(commentary.startsWith('Clube Latam Pass muda\n\nA @[LATAM Airlines](urn:li:organization:10116844) avisa assinantes do Clube Latam Pass.'));
     assert.ok(!commentary.includes('Na matéria'));
-    assert.ok(commentary.includes('https://citynews.vertraweb.app/noticia/latam-e-smiles?utm\\_source=linkedin'));
+    assert.ok(commentary.includes('https://citynews.sp1.vertraweb.app/noticia/latam-e-smiles?utm\\_source=linkedin'));
     assert.ok(commentary.endsWith('#Fidelidade'));
   });
 
@@ -144,7 +144,7 @@ describe('auto-post: API direta com a mLabs de reserva', () => {
         image: { mode: 'source_image', sourceId: 'fonte-teste', url: 'https://www.programa-exemplo.com.br/og.jpg', credit: 'Divulgação/Programa Exemplo', creditLink: 'https://www.programa-exemplo.com.br', basis: { kind: 'authorization', reference: 'DP-119-og-image', registeredAt: '2026-12-05T12:00:00.000Z', validatedBy: 'editor-teste' } },
       },
       evidences: [{ id: 'ev1', sourceId: 'fonte-teste', url: 'https://www.programa-exemplo.com.br/r', canonicalUrl: 'https://www.programa-exemplo.com.br/r', fetchedAt: '2026-12-05T12:00:00.000Z', contentSha256: 'c'.repeat(64), title: 'R', text: 't', publishedAt: null, suspicious: false, suspiciousReasons: [] }],
-      publication: { ...base.publication!, isMock: false, url: `https://citynews.vertraweb.app/noticia/x-${id}` },
+      publication: { ...base.publication!, isMock: false, url: `https://citynews.sp1.vertraweb.app/noticia/x-${id}` },
     };
   };
   const fetchImpl = (async (url: string, init: RequestInit) => {

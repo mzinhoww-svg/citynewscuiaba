@@ -312,7 +312,7 @@ test('ADR-017: trocar manchete, imagem, fontes ou corpo depois da aprovação in
     ['manchete', { ...rec.draft!, headline: 'MOCK: outra manchete' }],
     ['imagem', { ...rec.draft!, image: { mode: 'source_image', sourceId: 'mock-ri', url: 'https://ri.mock.example/i.jpg', credit: 'c', creditLink: 'https://ri.mock.example', basis: null } }],
     ['fontes', { ...rec.draft!, evidenceIds: [...rec.draft!.evidenceIds, 'ev_outra'] }],
-    ['editoria', { ...rec.draft!, editoria: 'mato-grosso' }],
+    ['editoria', { ...rec.draft!, editoria: 'interior' }],
     ['corpo', { ...rec.draft!, body: `${rec.draft!.body} ` }],
   ];
   for (const [what, d] of variants) {
@@ -347,7 +347,7 @@ test('ADR-017: o id é um só e não muda — o registro e o PublishedArticle us
   const other = new InMemoryEditorialStore();
   const job = { articleId: 'zz', editoria: 'cuiaba' as const, evidences: [ev], attempt: 0 };
   await applyOutcome(other, job, { kind: 'next', next: { stage: 'context', jobId: 'zz:context:0', data: job } }, NOW.toISOString());
-  const again = await applyOutcome(other, { ...job, editoria: 'mato-grosso' as const }, { kind: 'blocked', blocked: { articleId: 'zz', stage: 'triage', blockers: ['duplicate'], findings: [] } }, NOW.toISOString());
+  const again = await applyOutcome(other, { ...job, editoria: 'interior' as const }, { kind: 'blocked', blocked: { articleId: 'zz', stage: 'triage', blockers: ['duplicate'], findings: [] } }, NOW.toISOString());
   assert.equal(again.articleId, 'zz');
   assert.deepEqual((await other.listArticles()).map((x) => x.articleId), ['zz']);
   // commitPublication grava sob o id do próprio registro (chave = article.articleId); não existe operação de renomear

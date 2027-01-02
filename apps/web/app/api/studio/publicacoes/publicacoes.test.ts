@@ -97,7 +97,7 @@ describe('lista', () => {
     expect(pg.body.data.map((p: any) => p.id)).toEqual(['fab-1']);
   });
   it('link canônico: base do portal quando configurada, senão o caminho /noticia/{slug}', () => {
-    expect(linkCanonico('a-b', { NEXT_PUBLIC_SITE_URL: 'https://citynews.vertraweb.app/' })).toBe('https://citynews.vertraweb.app/noticia/a-b');
+    expect(linkCanonico('a-b', { NEXT_PUBLIC_SITE_URL: 'https://citynews.sp1.vertraweb.app/' })).toBe('https://citynews.sp1.vertraweb.app/noticia/a-b');
     expect(linkCanonico('a-b', {})).toBe('/noticia/a-b');
   });
 });

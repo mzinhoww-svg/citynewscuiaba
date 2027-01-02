@@ -8,7 +8,7 @@ import { esquecerCache } from '../cache-leitura';
 import { lerPagina } from './html';
 import { setLeitorParaTeste } from './servico';
 
-vi.hoisted(() => { process.env.NEXT_PUBLIC_SITE_URL = 'https://citynews.vertraweb.app'; });
+vi.hoisted(() => { process.env.NEXT_PUBLIC_SITE_URL = 'https://citynews.sp1.vertraweb.app'; });
 vi.mock('next/navigation', () => ({ notFound: () => { throw new Error('NAO_ENCONTRADA'); }, usePathname: () => '/', useRouter: () => ({}) }));
 vi.mock('../../app/(portal)/_lib/source', async () => {
   const { emptySource } = await vi.importActual<typeof import('../../app/(portal)/_lib/empty-source')>('../../app/(portal)/_lib/empty-source');
@@ -24,7 +24,7 @@ const { lerVista } = await import('./vista');
 const { default: sitemap } = await import('../../app/(portal)/sitemap');
 
 const SEGREDO = 'segredo-de-teste-com-mais-de-32-caracteres';
-const SITE = 'https://citynews.vertraweb.app';
+const SITE = 'https://citynews.sp1.vertraweb.app';
 let app: Awaited<ReturnType<typeof makeApp>>;
 let agora: Date;
 let paginaFora = false;
@@ -220,7 +220,7 @@ describe('correção de auditoria', () => {
       title: 'Título de busca', meta_description: 'Descrição nova.',
       images: [{ src: 'https://img.example/meio.png', alt: 'Alt novo' }, { src: 'https://img.example/capa.png', new_src: 'https://img.example/capa2.png', alt: 'Capa nova', placement: 'hero' }],
       json_ld: { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: 'LD novo', dateModified: '2020-01-01' },
-    }, { url: 'http://citynews.vertraweb.app/blog/como-juntar-milhas/?utm=1' }));
+    }, { url: 'http://citynews.sp1.vertraweb.app/blog/como-juntar-milhas/?utm=1' }));
     expect([r.status, await r.json()]).toEqual([200, { sorank_webhook_version: 2, status: 'updated' }]);
     const p = await ver('como-juntar-milhas');
     expect(p).toMatchObject({ title: 'Título de busca', h1: ['Como juntar milhas'], meta_description: 'Descrição nova.' });

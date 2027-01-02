@@ -25,8 +25,8 @@ import { MediaUploadError, type PutBytes, type RasterizerPort, type UploadLedger
 // com chaves próprias `igpost:*` / `igpost-dia:*` (só hash da matéria, id opaco do mLabs e código de motivo; nada pessoal).
 // NUNCA lança para o chamador (o caminho de publicação da matéria não pode quebrar por causa da rede social).
 
-export const SITE_ORIGIN = 'https://citynews.vertraweb.app';
-const SITE_HOSTS = new Set(['citynews.vertraweb.app']);
+export const SITE_ORIGIN = 'https://citynews.sp1.vertraweb.app';
+const SITE_HOSTS = new Set(['citynews.sp1.vertraweb.app']);
 export const DEFAULT_SOCIAL_MAX_DAILY = 3;
 /** Atraso do agendamento: cobre as tentativas (backoff) sem a data virar passado no mLabs. */
 export const DEFAULT_SCHEDULE_DELAY_MS = 10 * 60_000;
@@ -133,11 +133,13 @@ export function summaryLines(resumo: string, maxChars = 240): string {
 
 const TAGS_BY_EDITORIA: Record<string, string[]> = {
   cuiaba: ['#Cuiabá', '#MatoGrosso'],
-  'mato-grosso': ['#MatoGrosso', '#MT'],
+  interior: ['#MatoGrosso', '#MT'],
+  'meio-ambiente': ['#Pantanal', '#MatoGrosso'],
   politica: ['#Política', '#MatoGrosso'],
   economia: ['#Economia', '#MatoGrosso'],
   agro: ['#Agro', '#MatoGrosso'],
-  seguranca: ['#Segurança', '#MatoGrosso'],
+  policia: ['#Polícia', '#MatoGrosso'],
+  justica: ['#Justiça', '#MatoGrosso'],
   servicos: ['#Serviço', '#Cuiabá'],
   esportes: ['#Esporte', '#MatoGrosso'],
   cultura: ['#Cultura', '#Cuiabá'],

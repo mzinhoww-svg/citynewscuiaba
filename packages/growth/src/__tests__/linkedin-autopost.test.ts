@@ -49,7 +49,7 @@ function published(id = 'ART-2026-0100', over: Partial<ArticleRecord> = {}, draf
       resumo: 'O programa mudou a regra de validade dos pontos. A mudança foi anunciada no regulamento. Outra frase que não entra.', ...draftOver,
     },
     evidences: [evidence('ev1', 'https://www.programa-exemplo.com.br/regulamento')],
-    publication: { ...base.publication!, isMock: false, url: `https://citynews.vertraweb.app/noticia/x-${id}` },
+    publication: { ...base.publication!, isMock: false, url: `https://citynews.sp1.vertraweb.app/noticia/x-${id}` },
     ...over,
   };
 }
@@ -98,7 +98,7 @@ describe('caminho feliz (mLabs simulado)', () => {
     assert.equal(args.scheduledAt, '2026-12-05T15:10:00.000Z');
     assert.deepEqual(args.labels, []);
     for (const k of ['imageIds', 'videoIds', 'documentIds', 'mediaUrls', 'imageObjects', 'videoObjects']) assert.equal(args[k], undefined, k);
-    const canonical = 'https://citynews.vertraweb.app/noticia/programa-exemplo-muda-regra-art-2026-0100';
+    const canonical = 'https://citynews.sp1.vertraweb.app/noticia/programa-exemplo-muda-regra-art-2026-0100';
     assert.deepEqual(args.urlData, {
       url: canonical, urlTitle: 'Programa Exemplo muda regra de validade dos pontos',
       urlDescription: 'O programa mudou a regra de validade dos pontos. A mudança foi anunciada no regulamento.',
@@ -190,7 +190,7 @@ describe('allowlist de canal: só linkedin, nunca os canais da outra empresa', (
     for (const c of OTHER_CHANNELS) {
       assert.throws(() => linkedinScheduledLinkMapper({ profileId: PROFILE, channel: c, previews: {}, scheduledAt: '2026-12-05T15:10:00.000Z' }), ChannelNotAllowed);
     }
-    const m = linkedinScheduledLinkMapper({ profileId: PROFILE, previews: { r: { url: 'https://citynews.vertraweb.app/noticia/a' } }, scheduledAt: '2026-12-05T15:10:00.000Z' });
+    const m = linkedinScheduledLinkMapper({ profileId: PROFILE, previews: { r: { url: 'https://citynews.sp1.vertraweb.app/noticia/a' } }, scheduledAt: '2026-12-05T15:10:00.000Z' });
     assert.throws(() => m.create({ channel: 'instagram', text: 't', imageRef: 'r', mentions: [] }, 'k'), ChannelNotAllowed);
     assert.throws(() => m.create({ channel: 'newsletter', text: 't', imageRef: 'r', mentions: [] }, 'k'), ChannelNotAllowed);
     assert.deepEqual(m.create({ channel: 'linkedin', text: 't', imageRef: 'r', mentions: [] }, 'k').args.channels, ['linkedin']);
@@ -200,7 +200,7 @@ describe('allowlist de canal: só linkedin, nunca os canais da outra empresa', (
     const seen: string[] = [];
     const inner: McpTransport = { call: async (tool) => { seen.push(tool); return { scheduleId: 'x' }; } };
     const t = linkedinOnlyTransport(inner, PROFILE);
-    const ok = { profileId: PROFILE, content: 'c', channels: ['linkedin'], urlData: { url: 'https://citynews.vertraweb.app/noticia/a' } };
+    const ok = { profileId: PROFILE, content: 'c', channels: ['linkedin'], urlData: { url: 'https://citynews.sp1.vertraweb.app/noticia/a' } };
     for (const c of OTHER_CHANNELS) await assert.rejects(() => t.call('create_post', { ...ok, channels: [c] }), ChannelNotAllowed, c);
     await assert.rejects(() => t.call('create_post', { ...ok, channels: ['linkedin', 'instagram', 'facebook', 'youtube', 'tiktok'] }), ChannelNotAllowed);
     await assert.rejects(() => t.call('create_post', { ...ok, profileId: 'ext_OUTRO_PERFIL' }), ChannelNotAllowed);
@@ -397,7 +397,7 @@ describe('post de IMAGEM com o card T01 (mLabs, PUT e rasterizador simulados)', 
     assert.match(String((args.imageIds as string[])[0]), /^SIM-IMG-/);
     assert.equal(args.requestId, requestIdFor('IMG-1:linkedin:auto:v1'));
     const content = String(args.content);
-    assert.ok(content.includes('Leia a matéria completa: https://citynews.vertraweb.app/noticia/'), 'o link canônico com UTM continua no texto');
+    assert.ok(content.includes('Leia a matéria completa: https://citynews.sp1.vertraweb.app/noticia/'), 'o link canônico com UTM continua no texto');
     assert.match(content, /utm_source=linkedin/);
     assert.equal(content.includes('Imagem:'), false, 'DP-128: o crédito da foto fica sobre a foto do card, não no texto');
     for (const re of FORBIDDEN_IN_POST) assert.doesNotMatch(content, re);
@@ -435,7 +435,7 @@ describe('post de IMAGEM com o card T01 (mLabs, PUT e rasterizador simulados)', 
     assert.equal(r.idempotencyKey, 'IMG-4:linkedin:auto:v1');
     const args = creates()[0]!.args;
     assert.equal(args.imageIds, undefined);
-    assert.equal((args.urlData as { url: string }).url.startsWith('https://citynews.vertraweb.app/noticia/'), true);
+    assert.equal((args.urlData as { url: string }).url.startsWith('https://citynews.sp1.vertraweb.app/noticia/'), true);
     assert.equal(args.requestId, requestIdFor('IMG-4:linkedin:auto:v1'));
     assert.equal(creates().length, 1);
     const h = createHash('sha256').update(linkedinAutoPostKey('IMG-4')).digest('hex').slice(0, 40);
@@ -510,7 +510,7 @@ describe('post de IMAGEM com o card T01 (mLabs, PUT e rasterizador simulados)', 
     await assert.rejects(() => t.call('prepare_media_upload', { ...prep, profileId: PROFILE }), ChannelNotAllowed);
     await assert.rejects(() => t.call('get_media_upload', { uploadId: 'u1', extra: 1 }), ChannelNotAllowed);
     const post = { profileId: PROFILE, content: 'c', channels: ['linkedin'], imageIds: ['img-1'] };
-    await assert.rejects(() => t.call('create_post', { ...post, urlData: { url: 'https://citynews.vertraweb.app/noticia/a' } }), ChannelNotAllowed);
+    await assert.rejects(() => t.call('create_post', { ...post, urlData: { url: 'https://citynews.sp1.vertraweb.app/noticia/a' } }), ChannelNotAllowed);
     await assert.rejects(() => t.call('create_post', { ...post, imageIds: ['a', 'b'] }), ChannelNotAllowed);
     await assert.rejects(() => t.call('create_post', { ...post, videoIds: ['v'] }), ChannelNotAllowed);
     await assert.rejects(() => t.call('create_post', { ...post, channels: ['instagram'] }), ChannelNotAllowed);

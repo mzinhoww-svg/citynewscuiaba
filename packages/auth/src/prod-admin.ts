@@ -82,7 +82,7 @@ async function tries<T>(io: ProdAdminIO, step: string, attempt: (n: number) => P
 }
 
 /** Apaga TUDO que o usuário criado deixou (S4): sessões, 2º fator, conta, desafios de verificação e contadores de tentativa. Cada passo é tentado mesmo se o anterior falhar. */
-async function removeEverything(db: Db, userId: string, email: string, env?: Record<string, string | undefined>): Promise<void> {
+export async function removeEverything(db: Db, userId: string, email: string, env?: Record<string, string | undefined>): Promise<void> {
   const steps: Array<() => Promise<unknown>> = [
     () => db.delete(schema.session).where(eq(schema.session.userId, userId)),
     () => db.delete(schema.twoFactor).where(eq(schema.twoFactor.userId, userId)),

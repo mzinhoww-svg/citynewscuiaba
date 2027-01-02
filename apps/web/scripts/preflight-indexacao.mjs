@@ -7,7 +7,7 @@
  *
  * Etapa A (noindex ainda ligado): exige sitemap com URLs reais e canonical/og no domínio certo, e aceita o noindex.
  * Etapa B (sem a flag): exige também robots aberto e nenhuma página com noindex. A ordem é obrigatória:
- *   1) NEXT_PUBLIC_SITE_URL=https://citynews.vertraweb.app no build, sitemap com URLs reais e canonical auto-referente;
+ *   1) NEXT_PUBLIC_SITE_URL=https://citynews.sp1.vertraweb.app no build, sitemap com URLs reais e canonical auto-referente;
  *   2) só então PORTAL_INDEXAVEL=1. Nunca o contrário.
  *
  * Sai com código 1 e a lista de incoerências quando o site ainda não está pronto para a etapa pedida.

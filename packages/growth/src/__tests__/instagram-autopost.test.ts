@@ -33,7 +33,7 @@ function published(id = 'ART-2026-0100', over: Partial<ArticleRecord> = {}): Art
     articleId: id,
     draft: { ...base.draft!, id, slug: `programa-exemplo-muda-regra-${id.toLowerCase()}`, resumo: 'O programa mudou a regra de validade dos pontos. A mudança foi anunciada no regulamento. Outra frase que não entra.' },
     evidences: [evidence('ev1', 'https://www.programa-exemplo.com.br/regulamento')],
-    publication: { ...base.publication!, isMock: false, url: `https://citynews.vertraweb.app/noticia/x-${id}` },
+    publication: { ...base.publication!, isMock: false, url: `https://citynews.sp1.vertraweb.app/noticia/x-${id}` },
     ...over,
   };
 }
@@ -96,7 +96,7 @@ describe('caminho feliz (mLabs simulado)', () => {
     assert.equal(lines[0], 'MOCK: Programa Exemplo muda regra de validade dos pontos');
     assert.equal(lines[2], 'O programa mudou a regra de validade dos pontos. A mudança foi anunciada no regulamento.');
     assert.ok(lines.includes('Editoria: Política'));
-    assert.ok(lines.includes('Leia a matéria completa em https://citynews.vertraweb.app/noticia/programa-exemplo-muda-regra-art-2026-0100 (link na bio)'));
+    assert.ok(lines.includes('Leia a matéria completa em https://citynews.sp1.vertraweb.app/noticia/programa-exemplo-muda-regra-art-2026-0100 (link na bio)'));
     assert.equal(lines.at(-1), 'Redação CityNews · #Política #MatoGrosso #CityNews');
     assert.equal(String(args.content).includes('Outra frase'), false);
     assert.deepEqual(results.map((x) => x.status), ['posted']);
@@ -249,7 +249,7 @@ describe('peças', () => {
   });
 
   test('legenda: link do portal com aviso de link na bio e 3 hashtags', () => {
-    const c = buildInstagramAutoCaption({ title: 'T', resumo: 'R.', editoriaNome: 'Pontos & Milhas', editoriaSlug: 'cuiaba', url: 'https://citynews.vertraweb.app/noticia/t' });
+    const c = buildInstagramAutoCaption({ title: 'T', resumo: 'R.', editoriaNome: 'Pontos & Milhas', editoriaSlug: 'cuiaba', url: 'https://citynews.sp1.vertraweb.app/noticia/t' });
     assert.match(c, /\(link na bio\)/);
     assert.equal((c.match(/#\S+/g) ?? []).length, 3);
   });
@@ -268,7 +268,7 @@ describe('peças', () => {
       mode: 'live', transport: t, liveAck: LIVE_ACK, actor: PUBLISHER_SOCIAL, flags: () => ({ ...DEFAULT_FLAGS, growth_instagram_enabled: true }),
       payloadMapper: instagramScheduledMapper({ profileId: 'ext_X', uploads: {}, scheduledAt: '2026-12-05T15:10:00.000Z' }),
     });
-    const art = { id: 'a', title: 't', editoria: 'e', url: 'https://citynews.vertraweb.app/noticia/a', facts: [{ text: 'f', source: 's' }], gatesPassed: true, approvedImage: { ref: 'r', credit: 'CityNews' } };
+    const art = { id: 'a', title: 't', editoria: 'e', url: 'https://citynews.sp1.vertraweb.app/noticia/a', facts: [{ text: 'f', source: 's' }], gatesPassed: true, approvedImage: { ref: 'r', credit: 'CityNews' } };
     await assert.rejects(() => pub.publish(PUBLISHER_SOCIAL, { article: art, channel: 'linkedin', text: 'x', idempotencyKey: 'k', imageRef: 'r' }), (e: unknown) => e instanceof PublishRefused && e.reason === 'publicacao_real_desligada');
     assert.deepEqual(t.calls, []);
   });

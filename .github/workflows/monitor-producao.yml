@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      SITE: https://citynews.vertraweb.app
+      SITE: https://citynews.sp1.vertraweb.app
       TITLE: "Alerta de produção"
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}

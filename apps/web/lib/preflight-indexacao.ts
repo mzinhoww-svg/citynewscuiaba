@@ -1,7 +1,7 @@
 /**
  * Pré-voo de indexação do portal.
  *
- * O site nasce no endereço da hospedagem (citynews.vertraweb.app), com noindex e robots `Disallow: /`. Abrir o índice antes de trocar a
+ * O site nasce no endereço da hospedagem (citynews.sp1.vertraweb.app), com noindex e robots `Disallow: /`. Abrir o índice antes de trocar a
  * URL pública deixaria o Google com páginas que apontam para OUTRO domínio e um sitemap do endereço provisório.
  *
  * A ORDEM é obrigatória e não se inverte:

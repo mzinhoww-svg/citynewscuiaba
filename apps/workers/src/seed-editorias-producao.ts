@@ -1,6 +1,6 @@
-// CLI mínima do worker: cria as 10 editorias OFICIAIS em PRODUÇÃO (DP-52, autorizada pelo proprietário) e nada mais.
+// CLI mínima do worker: cria as 12 editorias OFICIAIS em PRODUÇÃO (DP-52, autorizada pelo proprietário) e nada mais.
 // Dono: Frente 02 — LN Backend Engineer.
-//  - Insere SÓ as 10 editorias de EDITORIAS (@ln/contracts), com `insert … onConflictDoNothing`: repetir é seguro (idempotente). Nunca atualiza nem apaga uma editoria que já exista.
+//  - Insere SÓ as 12 editorias de EDITORIAS (@ln/contracts), com `insert … onConflictDoNothing`: repetir é seguro (idempotente). Nunca atualiza nem apaga uma editoria que já exista.
 //  - NÃO cria matéria, evento, documento de site, demonstração, usuário nem qualquer outro dado.
 //  - Recusa (nada é conectado antes de passar): sem `--confirm-production`; APP_ENV diferente de `production` (exato); DATABASE_URL cujo host/banco difere do registrado para produção
 //    em infra/vertra/bindings.json (produção sem vínculo = recusa). A mensagem de recusa nunca repete a URL, o host nem o nome do banco.
@@ -61,6 +61,16 @@ export async function seedEditoriasProducao(db: Db, now: Date = new Date()): Pro
   });
 }
 
+/** Na subida do worker, junto com as migrações (LN_DB_MIGRATE_ON_BOOT=on). Só grava quando falta alguma; erro aqui impede a subida, como nas migrações. */
+export async function seedEditoriasNaSubida(db: Db, env: Record<string, string | undefined>, log: (l: string) => void): Promise<SeedEditoriasReport | null> {
+  if ((env.LN_DB_MIGRATE_ON_BOOT ?? '').toLowerCase() !== 'on') return null;
+  const tem = new Set((await db.select({ slug: schema.editorias.slug }).from(schema.editorias)).map((r) => r.slug));
+  if (EDITORIAS.every((e) => tem.has(e.slug))) return { criadas: 0, existiam: EDITORIAS.length };
+  const r = await seedEditoriasProducao(db);
+  log(`[workers] editorias criadas: ${r.criadas}, já existiam: ${r.existiam}`);
+  return r;
+}
+
 export async function run(
   argv: string[],
   env: Record<string, string | undefined> = process.env,
@@ -69,7 +79,7 @@ export async function run(
   inj: { db?: unknown; bindings?: BindingsFile } = {},
 ): Promise<number> {
   if (argv.length !== 1 || argv[0] !== CONFIRM_FLAG) {
-    out(`uso: seed-editorias-producao ${CONFIRM_FLAG}  (cria as 10 editorias oficiais; só com APP_ENV=production no banco de produção registrado)`);
+    out(`uso: seed-editorias-producao ${CONFIRM_FLAG}  (cria as 12 editorias oficiais; só com APP_ENV=production no banco de produção registrado)`);
     return 2;
   }
   try {

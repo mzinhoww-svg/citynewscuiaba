@@ -18,7 +18,7 @@ beforeEach(() => {
   flags = { analytics: true };
   version = '2026-11-v1';
   store = new InMemoryAggregateStore();
-  deps = { store, flags: () => flags, policy: () => ({ currentVersion: version }), now: () => new Date('2026-11-23T15:00:00Z'), ownHosts: ['citynews.vertraweb.app'] };
+  deps = { store, flags: () => flags, policy: () => ({ currentVersion: version }), now: () => new Date('2026-11-23T15:00:00Z'), ownHosts: ['citynews.sp1.vertraweb.app'] };
 });
 
 const collect = (obj: unknown, signals?: { gpc?: boolean; dnt?: boolean }) => handleCollect(deps, { body: typeof obj === 'string' ? obj : JSON.stringify(obj), signals });

@@ -21,7 +21,7 @@ import { Header, Footer, ArticleCard } from "@ln/ui";
 `secondary #34877A` tem 4,29:1 sobre branco (abaixo de AA 4,5:1 para texto normal) e o branco sobre ele idem. Uso restrito a gráficos/texto grande; para texto e botões usa-se `secondary-strong #2A6F65` (derivado). Coberto por `test/contrast.test.ts`.
 
 ## Componentes
-Logo/Monogram (4+2 variações oficiais), Header (skip link, 10 editorias, menu mobile com Esc), Footer, Container, Grid, VisuallyHidden, ArticleCard (`lg|md|sm|compact`, título é o único link), Tag, EditoriaBadge, Button, Input, SearchInput, Pagination (links reais), Breadcrumb, SectionHeading, EmptyState (`empty|error|unavailable`), AdSlot (rotulado "Publicidade", placeholder honesto), MockBadge, MockFrame.
+Logo/Monogram (4+2 variações oficiais), Header (skip link, 12 editorias, menu mobile com Esc), Footer, Container, Grid, VisuallyHidden, ArticleCard (`lg|md|sm|compact`, título é o único link), Tag, EditoriaBadge, Button, Input, SearchInput, Pagination (links reais), Breadcrumb, SectionHeading, EmptyState (`empty|error|unavailable`), AdSlot (rotulado "Publicidade", placeholder honesto), MockBadge, MockFrame.
 
 ## Comandos
 `npm test` (vitest + axe + contraste WCAG; na raiz ou `-w @ln/ui`) · `npm run typecheck -w @ln/ui` · `npm run showcase -w @ln/ui` (vitrine em http://127.0.0.1:5175; `?axe` roda axe-core no navegador e expõe `window.__axe`) · `npm run showcase:build`.

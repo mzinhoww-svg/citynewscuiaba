@@ -3,12 +3,14 @@ import { EDITORIAS, SIGNATURE } from '../types';
 /** Escopo de cada editoria na triagem; o desempate pelo PROTAGONISTA do fato fica em TRIAGE_TIEBREAK. */
 const TRIAGE_SCOPE_BY_SLUG: Record<string, string> = {
   cuiaba: 'cuiaba: o dia a dia de Cuiabá, Várzea Grande e região (Chapada dos Guimarães, Santo Antônio de Leverger, Nossa Senhora do Livramento, Acorizal): bairros, obras, trânsito, transporte, clima, prefeituras como prestadoras de serviço, comércio local e gente da cidade',
-  'mato-grosso': 'mato-grosso: fatos das outras cidades do estado (Rondonópolis, Sinop, Sorriso, Lucas do Rio Verde, Cáceres, Barra do Garças e demais), rodovias, meio ambiente, Pantanal e temas do estado inteiro que não cabem melhor em outra editoria',
+  interior: 'interior: o dia a dia das outras cidades do estado (Rondonópolis, Sinop, Sorriso, Lucas do Rio Verde, Cáceres, Barra do Garças e demais): obras, rodovias, estragos de chuva, festas que mudam a rotina, comércio e gente do lugar',
   politica: 'politica: governo do estado, Assembleia, prefeituras e câmaras quando o assunto é poder, eleição, aliança, votação, orçamento público ou nomeação; bancada de Mato Grosso no Congresso',
   economia: 'economia: emprego, empresas, comércio, indústria, preços, impostos, investimentos, turismo de negócios e custo de vida em Mato Grosso',
   agro: 'agro: soja, milho, algodão, gado, frigoríficos, clima e safra, crédito rural, logística de grãos, terra e exportação com ligação com Mato Grosso',
-  seguranca: 'seguranca: polícia, acidentes, crimes, operações, tribunais, Ministério Público e decisões judiciais em Mato Grosso',
-  servicos: 'servicos: informação que o leitor usa: saúde, vacinação, educação, matrículas, concursos, vagas, documentos, benefícios, abastecimento de água e energia, calendário de pagamento',
+  policia: 'policia: crimes, prisões, operações, buscas, acidentes com vítima, resgates dos bombeiros, sistema prisional e números da segurança pública em Mato Grosso',
+  justica: 'justica: decisões e julgamentos de tribunais (TJMT, TRT, TRE, TRF, STJ e STF com caso de MT), Ministério Público, Defensoria, OAB, disputa por vagas em tribunais e direitos do cidadão na Justiça',
+  'meio-ambiente': 'meio-ambiente: Pantanal, Cerrado e Amazônia em Mato Grosso, queimadas, desmatamento, rios, fauna, pesca, licenciamento e fiscalização ambiental',
+  servicos: 'servicos: informação que o leitor usa: saúde, vacinação, educação, matrículas, concursos, vagas, documentos, benefícios, isenções, previsão do tempo e alertas, abastecimento de água e energia, o que abre e fecha, calendário de pagamento',
   esportes: 'esportes: Cuiabá Esporte Clube, Mixto, Luverdense, União e demais clubes, campeonatos no estado, atletas de Mato Grosso e eventos na Arena Pantanal',
   cultura: 'cultura: música, teatro, cinema, festas, gastronomia, turismo de lazer, cururu, siriri e patrimônio de Mato Grosso; programação da região',
   brasil: 'brasil: fato nacional em que Mato Grosso é parte central: decisão federal, do Congresso ou do STF com efeito direto no estado, obra federal, ranking nacional, personagem de Mato Grosso em destaque no país',
@@ -16,14 +18,15 @@ const TRIAGE_SCOPE_BY_SLUG: Record<string, string> = {
 /** Desempate quando a pauta cabe em mais de uma editoria: vale o protagonista do fato, nesta ordem. */
 const TRIAGE_TIEBREAK = [
   'Desempate (a pauta cabe em mais de uma editoria): escolha pelo PROTAGONISTA do fato, nesta ordem.',
-  '1. Crime, acidente, operação policial, processo ou decisão da Justiça → seguranca, em qualquer cidade.',
-  '2. Votação, eleição, aliança, nomeação ou disputa de poder → politica, em qualquer cidade.',
+  '1. Crime, prisão, operação policial, acidente com vítima ou resgate → policia, em qualquer cidade. Decisão de juiz ou tribunal, ação do Ministério Público ou da Defensoria → justica; se o fato novo é a prisão ou a operação, é policia.',
+  '2. Votação, orçamento, lei, empréstimo público, posse, eleição, aliança, nomeação ou disputa de poder → politica, em qualquer cidade.',
   '3. Produção rural, safra, gado, frigorífico ou logística de grãos → agro.',
-  '4. Prazo, inscrição, vaga, atendimento ou orientação que o leitor usa → servicos.',
-  '5. Clube, atleta ou competição → esportes. Show, festa, exposição ou gastronomia → cultura.',
-  '6. Empresa, emprego, preço, imposto ou investimento → economia.',
-  '7. Decisão ou destaque nacional com Mato Grosso no centro → brasil.',
-  '8. O que sobra: em Cuiabá, Várzea Grande ou região → cuiaba; no resto do estado → mato-grosso.',
+  '4. Queimada, desmatamento, rio, fauna ou fiscalização ambiental → meio-ambiente.',
+  '5. Previsão do tempo, alerta, isenção, prazo, inscrição, vaga, atendimento ou orientação que o leitor usa → servicos.',
+  '6. Clube, atleta ou competição → esportes. Show, festa, exposição ou gastronomia → cultura.',
+  '7. Empresa, emprego, preço, imposto ou investimento → economia.',
+  '8. Decisão ou destaque nacional com Mato Grosso no centro → brasil.',
+  '9. O que sobra (bairro, obra, trânsito, estrago de chuva, gente da cidade): em Cuiabá, Várzea Grande ou região → cuiaba; no resto do estado → interior.',
 ].join('\n');
 const TRIAGE_SCOPE = EDITORIAS.map((e) => `- ${TRIAGE_SCOPE_BY_SLUG[e] ?? e}`).join('\n');
 import { RESUMO_MAX } from '../publishable';
@@ -35,7 +38,7 @@ import type { GatewayRequest, TaskClass } from '../gateway';
  * formato pedido. O modelo não tem rede nem ferramentas e não define autoria, tipo, classe ou patrocínio.
  */
 
-export const FACTORY_PROMPT_VERSION = 'citynews-1.0';
+export const FACTORY_PROMPT_VERSION = 'citynews-1.1';
 
 export interface ChatMessage { role: 'system' | 'user'; content: string }
 
@@ -88,7 +91,7 @@ export const SEO_REDACAO = [
 ].join('\n');
 
 const FORMAT: Record<TaskClass, string> = {
-  triage: `Tarefa: triagem. Decida se a pauta tem ângulo para ALGUMA das 10 editorias do portal e escolha a mais adequada.\n${TRIAGE_SCOPE}\n${TRIAGE_TIEBREAK}\nRelevante = o fato aconteceu em Cuiabá, em Várzea Grande, na região ou em outra cidade de Mato Grosso, ou é nacional com Mato Grosso, um mato-grossense, uma empresa ou uma instituição do estado no centro do fato, ou tem efeito direto e declarado no estado. Mato Grosso do Sul NÃO é Mato Grosso. Não relevante = fato de outro estado ou nacional que só menciona Mato Grosso de passagem, celebridade sem ligação com o estado, receita, horóscopo, loteria, aposta, publicidade, nota de pesar sem interesse público ou texto sem fato novo.\nFormato: {"relevant": boolean, "editoria": "<slug>"}`,
+  triage: `Tarefa: triagem. Decida se a pauta tem ângulo para ALGUMA das 12 editorias do portal e escolha a mais adequada.\n${TRIAGE_SCOPE}\n${TRIAGE_TIEBREAK}\nRelevante = o fato aconteceu em Cuiabá, em Várzea Grande, na região ou em outra cidade de Mato Grosso, ou é nacional com Mato Grosso, um mato-grossense, uma empresa ou uma instituição do estado no centro do fato, ou tem efeito direto e declarado no estado. Mato Grosso do Sul NÃO é Mato Grosso. Não relevante = fato de outro estado ou nacional que só menciona Mato Grosso de passagem, celebridade sem ligação com o estado, receita, horóscopo, loteria, aposta, publicidade, artigo de opinião, coluna, nota de bastidor sem fato verificável, nota de pesar sem interesse público ou texto sem fato novo.\nFormato: {"relevant": boolean, "editoria": "<slug>"}`,
   context: 'Tarefa: contexto. Liste notas de contexto úteis, cada uma ancorada em evidências.\nFormato: {"notes": [{"text": string, "evidenceIds": [string]}]} (evidenceIds obrigatórios e existentes).',
   draft: [
     'Tarefa: redigir a matéria a partir das evidências, em português do Brasil, tom jornalístico direto.',

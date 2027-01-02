@@ -117,11 +117,11 @@ describe('resolveFlags', () => {
   });
 
   it('o staging recusa NEXT_PUBLIC_SITE_URL de host de produção, em qualquer caixa; o host do staging passa', () => {
-    expect([...PRODUCTION_HOSTS]).toEqual(['citynews.vertraweb.app']);
-    for (const url of ['https://citynews.vertraweb.app', 'https://citynews.vertraweb.app/', 'https://CityNews.vertraweb.app/qualquer']) {
+    expect([...PRODUCTION_HOSTS]).toEqual(['citynews.sp1.vertraweb.app']);
+    for (const url of ['https://citynews.sp1.vertraweb.app', 'https://citynews.sp1.vertraweb.app/', 'https://CityNews.sp1.vertraweb.app/qualquer']) {
       expect(() => resolveFlags({ APP_ENV: 'staging', NEXT_PUBLIC_SITE_URL: url })).toThrow(/NEXT_PUBLIC_SITE_URL de produção/);
     }
     expect(() => resolveFlags({ APP_ENV: 'staging', NEXT_PUBLIC_SITE_URL: 'https://citynews-stg.vertraweb.app' })).not.toThrow();
-    expect(() => resolveFlags({ APP_ENV: 'production', NEXT_PUBLIC_SITE_URL: 'https://citynews.vertraweb.app' })).not.toThrow();
+    expect(() => resolveFlags({ APP_ENV: 'production', NEXT_PUBLIC_SITE_URL: 'https://citynews.sp1.vertraweb.app' })).not.toThrow();
   });
 });

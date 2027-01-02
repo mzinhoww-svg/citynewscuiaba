@@ -58,7 +58,7 @@ describe.skipIf(!URL_LOCAL)('rodada simulada local (PostgreSQL real, modelo simu
   let pool: pg.Pool; let db: Db; let store: PgEditorialStore;
   let chefe: { id: string; cookie: string }; let admin: { id: string; cookie: string };
   const dados: Record<string, unknown> = { geradoEm: new Date().toISOString(), aviso: 'SIMULADO — ensaio local; nada foi publicado; nenhum modelo real foi chamado.' };
-  const sim = new SimulatedEditorialModel('mato-grosso');
+  const sim = new SimulatedEditorialModel('interior');
   const registry = new SourceRegistry(SEED_SOURCES);
 
   beforeAll(async () => {

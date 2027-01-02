@@ -1,10 +1,10 @@
 import type { Article, HomeBlock, SiteEvent } from './types';
 
 /**
- * Blocos de editoria da home (Cuiabá, Política e Agro). Só 3; a ordem é configurável aqui.
+ * Blocos de editoria da home (Cuiabá, Política e Polícia). Só 3; a ordem é configurável aqui.
  * Um bloco sem matéria some (nunca vira caixa vazia).
  */
-export const HOME_EDITORIAS = ['cuiaba', 'politica', 'agro'] as const;
+export const HOME_EDITORIAS = ['cuiaba', 'politica', 'policia'] as const;
 
 /** Título que o visual pode esconder no bloco principal (a manchete já abre a página). Qualquer outro foi escolhido pela redação e aparece. */
 export const TITULO_DESTAQUES = 'Destaques';

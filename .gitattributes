@@ -1,0 +1,2 @@
+# O GitHub troca $Format:%H$ pelo commit ao gerar o arquivo do repositorio (e o que a Vertra baixa para montar a imagem).
+infra/imagem/commit.txt export-subst

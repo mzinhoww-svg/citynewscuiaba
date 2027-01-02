@@ -5515,7 +5515,7 @@
       "checkConstraints": {
         "sector_memory_editoria_ck": {
           "name": "sector_memory_editoria_ck",
-          "value": "\"sector_memory\".\"editoria\" IN ('cuiaba','mato-grosso','politica','economia','agro','seguranca','servicos','esportes','cultura','brasil')"
+          "value": "\"sector_memory\".\"editoria\" IN ('cuiaba','interior','politica','policia','justica','economia','agro','meio-ambiente','servicos','esportes','cultura','brasil')"
         },
         "sector_memory_kind_ck": {
           "name": "sector_memory_kind_ck",

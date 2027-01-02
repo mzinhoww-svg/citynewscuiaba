@@ -66,7 +66,7 @@ const INTERESSE: Termos = [
   ['decisao publica', /\b(?:aprova(?:do|da|ou)?|sanciona|veta|decret(?:o|a)|portaria|projeto de lei|liminar|determina)\b/],
   ['dinheiro publico', /\b(?:licitacao|contrato|repasses?|emendas?|orcamento|improbidade|superfaturamento|tce|tribunal de contas|r\$\s?\d+(?:[.,]\d+)? (?:milhoes|bilhoes))\b/],
   ['saude e educacao', /\b(?:hospita(?:l|is)|saude|vacina(?:cao|s)?|escolas?|ensino|professores|alunos)\b/],
-  ['seguranca', /\b(?:operacao|homicidios?|feminicidios?|trafico|faccao|faccoes|policia)\b/],
+  ['policia', /\b(?:operacao|homicidios?|feminicidios?|trafico|faccao|faccoes|policia)\b/],
   ['infraestrutura', /\b(?:rodovias?|ferrovias?|duplicacao|pavimentacao|brt|abastecimento|energia|saneamento)\b/],
   ['economia do estado', /\b(?:safra|exportac(?:ao|oes)|empregos?|icms|industrias?|investimentos?)\b/],
   ['meio ambiente', /\b(?:pantanal|queimadas?|desmatamento|seca|estiagem|temporal|alagamentos?)\b/],

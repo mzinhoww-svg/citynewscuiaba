@@ -55,14 +55,16 @@ const placeholder = (fundo, bloco, glifo) => `<svg xmlns="http://www.w3.org/2000
 escreve(join(pub, 'brand', 'placeholder-materia.svg'), placeholder(COR.menta, COR.primaria, COR.branco));
 escreve(join(pub, 'brand', 'placeholder-materia-escuro.svg'), placeholder(COR.primaria, COR.menta, COR.primaria));
 
-// --- ícones das 10 editorias (24x24, traço de 2 px, currentColor) ---
+// --- ícones das 12 editorias (24x24, traço de 2 px, currentColor) ---
 const ICONES = {
   cuiaba: '<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
-  'mato-grosso': '<path d="M3 20h18"/><path d="M4 20l3-8h5l2 4h3l3 4"/><circle cx="17" cy="6" r="2.5"/>',
+  interior: '<path d="M3 20h18"/><path d="M4 20l3-8h5l2 4h3l3 4"/><circle cx="17" cy="6" r="2.5"/>',
   politica: '<path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M3 10l9-6 9 6z"/>',
   economia: '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/>',
   agro: '<path d="M12 21V9"/><path d="M12 13c0-4 2.5-6.5 7-7 0 4.5-2.5 7-7 7zM12 17c0-3.5-2.2-5.7-6.5-6 0 3.8 2.3 6 6.5 6z"/>',
-  seguranca: '<path d="M12 3l8 3v6c0 4.5-3.2 7.9-8 9-4.8-1.1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  justica: '<path d="M12 3v18M8 21h8M5 7h14"/><path d="M5 7l-3 7h6zM19 7l-3 7h6z"/>',
+  'meio-ambiente': '<path d="M5 19C4 10 9 4 20 4c0 11-6 16-15 15z"/><path d="M4 21c2-5 6-9 11-12"/>',
+  policia: '<path d="M12 3l8 3v6c0 4.5-3.2 7.9-8 9-4.8-1.1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
   servicos: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/>',
   esportes: '<circle cx="12" cy="12" r="9"/><path d="M12 7.5l4.2 3-1.6 5H9.4l-1.6-5zM12 3v4.5M20.6 9.3l-4.4 1.2M17.3 19.3l-2.7-3.8M6.7 19.3l2.7-3.8M3.4 9.3l4.4 1.2"/>',
   cultura: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
@@ -78,9 +80,9 @@ for (const e of EDITORIAS) {
 const inter = (peso) => readFileSync(join(raiz, 'node_modules', '@fontsource', 'inter', 'files', `inter-latin-${peso}-normal.woff2`)).toString('base64');
 const fontes = [600, 700, 800].map((p) => `@font-face{font-family:'InterOG';font-weight:${p};src:url(data:font/woff2;base64,${inter(p)}) format('woff2')}`).join('');
 const ARTE = { viagem: CONTEXT_SVG.travel, varejo: CONTEXT_SVG.retail, pagamentos: CONTEXT_SVG.payments };
-const ARTE_DA_EDITORIA = { cuiaba: 'varejo', servicos: 'varejo', cultura: 'varejo', seguranca: 'varejo', 'mato-grosso': 'viagem', agro: 'viagem', esportes: 'viagem', brasil: 'viagem', politica: 'pagamentos', economia: 'pagamentos' };
+const ARTE_DA_EDITORIA = { cuiaba: 'varejo', servicos: 'varejo', cultura: 'varejo', policia: 'varejo', justica: 'pagamentos', interior: 'viagem', 'meio-ambiente': 'viagem', agro: 'viagem', esportes: 'viagem', brasil: 'viagem', politica: 'pagamentos', economia: 'pagamentos' };
 const FRASE = 'O ponto da cidade. Notícia, agenda e serviço no mesmo lugar.';
-const ENDERECO = 'citynews.vertraweb.app'; // URL canônica (DP-54), exibida no rodapé das imagens sociais
+const ENDERECO = 'citynews.sp1.vertraweb.app'; // URL canônica (DP-54), exibida no rodapé das imagens sociais
 const arte = (svg, w, h) => svg.replace('<svg ', `<svg width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" `);
 
 const cartaz = ({ w, h, kicker, titulo, tamanho, arteChave, quadrado }) => {
@@ -114,7 +116,9 @@ const png = async (html, w, h, destino, opcoes = {}) => {
   const buf = await p.screenshot({ clip: { x: 0, y: 0, width: w, height: h }, omitBackground: Boolean(opcoes.transparente) });
   await p.close();
   mkdir(dirname(destino));
-  const saida = await sharp(buf).png({ palette: opcoes.paleta ?? false, quality: 92, effort: 10, compressionLevel: 9 }).toBuffer();
+  const gravar = (quality) => sharp(buf).png({ palette: opcoes.paleta ?? false, quality, effort: 10, compressionLevel: 9 }).toBuffer();
+  let saida = await gravar(92);
+  if (opcoes.paleta && saida.length > 60 * 1024) saida = await gravar(80); // teto de 60 KB das imagens sociais
   writeFileSync(destino, saida);
   return saida.length;
 };
@@ -172,7 +176,7 @@ escreve(join(pub, 'site.webmanifest'), JSON.stringify({
 if (folha) {
   mkdir(folha);
   const cel = (svg, nome) => `<div style="display:inline-block;width:170px;margin:8px;text-align:center;font:12px sans-serif;color:#0f1b2d"><div style="width:64px;height:64px;margin:0 auto 6px;color:#0f1b2d">${svg.replace('width="24" height="24"', 'width="64" height="64"')}</div>${nome}</div>`;
-  const html = `<html><body style="margin:16px;background:#fff;font-family:sans-serif"><h3 style="color:#0f1b2d">Ícones das 10 editorias</h3>${EDITORIAS.map((e) => cel(iconeSvg(ICONES[e.slug]), e.nome)).join('')}
+  const html = `<html><body style="margin:16px;background:#fff;font-family:sans-serif"><h3 style="color:#0f1b2d">Ícones das 12 editorias</h3>${EDITORIAS.map((e) => cel(iconeSvg(ICONES[e.slug]), e.nome)).join('')}
   <h3 style="color:#0f1b2d">Logo e monograma</h3><div style="display:flex;gap:16px;align-items:center"><div style="background:#fff;border:1px solid #ccc;padding:16px">${logoSvg('primary', 44)}</div><div style="background:#0f1b2d;padding:16px">${logoSvg('reverse', 44)}</div><div>${monoSvg('dark', 64)}</div><div>${monoSvg('light', 64)}</div></div>
   <h3 style="color:#0f1b2d">Placeholders</h3><div style="display:flex;gap:16px"><div style="width:320px">${placeholder(COR.menta, COR.primaria, COR.branco)}</div><div style="width:320px">${placeholder(COR.primaria, COR.menta, COR.primaria)}</div></div></body></html>`;
   await png(html, 980, 640, join(folha, 'folha-de-contato.png'));

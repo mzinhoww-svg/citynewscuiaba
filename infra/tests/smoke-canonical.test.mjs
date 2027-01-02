@@ -19,7 +19,7 @@ function comSite(origem, { semOg = false, sitemapFora = false } = {}) {
     const resp = (corpo, status = 200, tipo = 'text/html') => new Response(corpo, { status, headers: { 'content-type': tipo } });
     if (u === '/') return resp(`<html><head><link rel="canonical" href="${origem}"/>${semOg ? '' : `<meta property="og:image" content="${origem}/og-padrao.png"/>`}</head><body>ok</body></html>`);
     if (u === '/robots.txt') return resp(`User-agent: *\nAllow: /\nSitemap: ${origem}/sitemap.xml\n`, 200, 'text/plain');
-    if (u === '/sitemap.xml') return resp(`<urlset><url><loc>${origem}/</loc></url><url><loc>${sitemapFora ? 'https://citynews.vertraweb.app/noticias' : `${origem}/noticias`}</loc></url></urlset>`, 200, 'application/xml');
+    if (u === '/sitemap.xml') return resp(`<urlset><url><loc>${origem}/</loc></url><url><loc>${sitemapFora ? 'https://citynews.sp1.vertraweb.app/noticias' : `${origem}/noticias`}</loc></url></urlset>`, 200, 'application/xml');
     return resp('', 404);
   };
   return () => { globalThis.fetch = real; };
@@ -40,7 +40,7 @@ test('canonical do go-live: www em tudo passa (home canonical, og:image, sitemap
 });
 
 test('A-01 reproduzido: canonical e og:image no host da Vertra (como a produção de 25/11) reprovam, com o valor encontrado no detalhe', async () => {
-  const r = await rodarCom('https://citynews.vertraweb.app');
+  const r = await rodarCom('https://citynews.sp1.vertraweb.app');
   const can = so(r, 'home: canonical aponta para')[0];
   const og = so(r, 'home: og:image aponta para')[0];
   assert.equal(can.ok, false);
@@ -60,7 +60,7 @@ test('og:image ausente reprova; URL de sitemap fora do domínio reprova; prefixo
 });
 
 test('sem --expect-canonical nada disso é cobrado (comportamento anterior)', async () => {
-  const r = await rodarCom('https://citynews.vertraweb.app', {}, '');
+  const r = await rodarCom('https://citynews.sp1.vertraweb.app', {}, '');
   assert.equal(so(r, 'home: canonical').length, 0);
   assert.equal(so(r, 'sitemap.xml: todas as URLs').length, 0);
 });

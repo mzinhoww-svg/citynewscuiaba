@@ -22,14 +22,14 @@ const PAGES: CompanyPage[] = [
 ];
 
 describe('conteúdo do Postiz', () => {
-  const post = 'Latam muda regra\n\nA Latam avisa <assinantes> & clientes.\n\nLeia: https://citynews.vertraweb.app/noticia/x?utm_source=linkedin\n\n#Fidelidade';
+  const post = 'Latam muda regra\n\nA Latam avisa <assinantes> & clientes.\n\nLeia: https://citynews.sp1.vertraweb.app/noticia/x?utm_source=linkedin\n\n#Fidelidade';
   test('marcação dentro do texto, HTML escapado, texto sem little text', () => {
     const { html, mentioned } = buildPostizContent(post, PAGES);
     assert.deepEqual(mentioned, [{ name: 'LATAM Airlines', orgId: '10116844' }]);
     assert.equal(
       html,
       '<p>Latam muda regra</p><p></p><p>A <span data-mention-id="10116844" data-mention-label="LATAM Airlines">@LATAM Airlines</span> avisa &lt;assinantes&gt; &amp; clientes.</p><p></p>' +
-        '<p>Leia: https://citynews.vertraweb.app/noticia/x?utm_source=linkedin</p><p></p><p>#Fidelidade</p>',
+        '<p>Leia: https://citynews.sp1.vertraweb.app/noticia/x?utm_source=linkedin</p><p></p><p>#Fidelidade</p>',
     );
   });
   test('sem empresa: só o texto em parágrafos', () => {
@@ -60,7 +60,7 @@ describe('auto-post: Postiz com a mLabs de reserva', () => {
         image: { mode: 'source_image', sourceId: 'fonte-teste', url: 'https://www.programa-exemplo.com.br/og.jpg', credit: 'Divulgação/Programa Exemplo', creditLink: 'https://www.programa-exemplo.com.br', basis: { kind: 'authorization', reference: 'DP-119-og-image', registeredAt: '2026-12-05T12:00:00.000Z', validatedBy: 'editor-teste' } },
       },
       evidences: [{ id: 'ev1', sourceId: 'fonte-teste', url: 'https://www.programa-exemplo.com.br/r', canonicalUrl: 'https://www.programa-exemplo.com.br/r', fetchedAt: '2026-12-05T12:00:00.000Z', contentSha256: 'c'.repeat(64), title: 'R', text: 't', publishedAt: null, suspicious: false, suspiciousReasons: [] }],
-      publication: { ...base.publication!, isMock: false, url: `https://citynews.vertraweb.app/noticia/x-${id}` },
+      publication: { ...base.publication!, isMock: false, url: `https://citynews.sp1.vertraweb.app/noticia/x-${id}` },
     };
   };
   let calls: Array<{ url: string; method: string; body?: unknown; auth?: string }>;

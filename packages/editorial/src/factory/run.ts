@@ -16,8 +16,8 @@ import { anchorEvidences } from './anchor';
 import type { CollectOutcome, SourceCollectReport } from './collect';
 import { isOffTopic, isPermittedBlogAnchor } from '../rules/blog-anchor';
 import { isRegiaoTopic } from '../rules/mt-topic';
-import { agruparPorAssunto, anterioresDoMesmoAssunto, JANELA_MS, MAX_JUNTOS, registroSuperavel, resumoDoAnterior, type RegistroAnterior } from './agrupar';
-import type { Finding } from '../types';
+import { agruparPorAssunto, porRepercussao, anterioresDoMesmoAssunto, JANELA_MS, MAX_JUNTOS, mesmoFato, registroSuperavel, resumoDoAnterior, type RegistroAnterior } from './agrupar';
+import type { Evidence, Finding } from '../types';
 
 /**
  * Fábrica ponta a ponta até a APROVAÇÃO: coleta (fontes habilitadas) → triagem → contexto → redação → checagem em provedor
@@ -91,7 +91,7 @@ export interface FactoryReport {
   deferred: string[];
   /** Itens descartados por data de publicação na fonte mais antiga que `maxAgeDays` (registrados como bloqueados). */
   stale: string[];
-  /** Itens de fonte secundária fora das 10 editorias do portal (DP-117), barrados sem modelo. */
+  /** Itens de fonte secundária fora das 12 editorias do portal (DP-117), barrados sem modelo. */
   offTopic: string[];
   articles: ArticleRunReport[];
   /** Motivo de parada antecipada (orçamento esgotado, parada de emergência, modelos desabilitados). */
@@ -199,11 +199,16 @@ export async function runFactory(deps: FactoryDeps, opts: FactoryOptions = {}): 
     await deps.store.appendAudit({ at: now().toISOString(), userId: null, action: 'factory.article', target: r.articleId, detail: `${row.status}; retomada da reavaliação; estágios: ${row.stages.join('>')}` });
     if (opts.onArticle) await opts.onArticle(row).catch(() => undefined);
   }
-  const grupos = agruparPorAssunto(fresh.filter((i) => !retomadas.has(i.articleId)));
+  const grupos = porRepercussao(agruparPorAssunto(fresh.filter((i) => !retomadas.has(i.articleId))));
   // só as barradas recentes interessam a anterioresDoMesmoAssunto (antes: a tabela inteira, segura a rodada toda; incidente de 17/12/2026)
   const anteriores: RegistroAnterior[] = [];
   await eachArticlesWhere(deps.store, { statuses: ['bloqueado'], updatedSinceIso: new Date(now().getTime() - JANELA_MS).toISOString() }, (lote) => {
     for (const r of lote) if (registroSuperavel(r)) anteriores.push(resumoDoAnterior(r));
+  });
+  // o fato que já saiu não volta a gastar modelo só porque outro portal deu depois (CN-02). Suíte com fato novo tem outra abertura e passa.
+  const noAr: Evidence[] = [];
+  await eachArticlesWhere(deps.store, { statuses: ['publicado', 'corrigido'], updatedSinceIso: new Date(now().getTime() - JANELA_MS).toISOString() }, (lote) => {
+    for (const r of lote) for (const e of Array.isArray(r.evidences) ? r.evidences : []) noAr.push({ ...e, text: (e.text ?? '').slice(0, 400) });
   });
   const juntosDe = new Map(grupos.map((g) => [g.lider.articleId, g.juntos] as const));
   const ordem = grupos.map((g) => g.lider);
@@ -235,12 +240,19 @@ export async function runFactory(deps: FactoryDeps, opts: FactoryOptions = {}): 
     /** Aviso para a revisão (não bloqueia): blog autorizado sem confirmação oficial, ou com página oficial que não pôde ser lida. */
     let unconfirmed: Finding | null = null;
     if (foraDoSetor) {
-      // DP-117: fonte secundária fora das 10 editorias não segue, sem busca de âncora nem modelo
+      // DP-117: fonte secundária fora das 12 editorias não segue, sem busca de âncora nem modelo
       const out: StageOutcome = { kind: 'blocked', blocked: { articleId: item.articleId, stage: 'triage', blockers: ['not_relevant'], findings: [{ code: 'off_topic', message: 'fonte secundária fora das editorias do portal (DP-117)' }] } };
       const rec = await applyOutcome(deps.store, job, out, now().toISOString());
       row.status = rec.status; row.blockers = ['not_relevant']; row.findings = out.blocked.findings.map((f) => `${f.code}: ${f.message}`);
       offTopic++;
       report.offTopic.push(item.articleId);
+      continue;
+    }
+    const jaSaiu = noAr.find((e) => mesmoFato(item.evidence, e));
+    if (jaSaiu) {
+      const out: StageOutcome = { kind: 'blocked', blocked: { articleId: item.articleId, stage: 'triage', blockers: ['duplicate'], findings: [{ code: 'duplicate', message: `fato já publicado: ${jaSaiu.title.slice(0, 160)}` }] } };
+      const rec = await applyOutcome(deps.store, job, out, now().toISOString());
+      row.status = rec.status; row.blockers = ['duplicate']; row.findings = out.blocked.findings.map((f) => `${f.code}: ${f.message}`);
       continue;
     }
     if (item.evidence.sourceTier === 'secondary') {

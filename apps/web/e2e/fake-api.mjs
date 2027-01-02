@@ -114,7 +114,7 @@ const leitura = {
   resumo: 'Resumo de teste (MOCK): o que a matéria de exemplo diz, em duas frases. Nada aqui é fato.',
   tipoConteudo: 'analise',
   tempoLeituraMin: 3,
-  editoria: 'seguranca',
+  editoria: 'policia',
   corpo: [paragrafo(1), '### Primeiro subtítulo (MOCK)', paragrafo(2), paragrafo(3), '### Segundo subtítulo (MOCK)', paragrafo(4), '> Citação de destaque (MOCK).', '### Terceiro subtítulo (MOCK)', paragrafo(5)].join('\r\n\r\n'),
   imagem: null,
   publicadoEm: '2026-11-20T10:00:00-04:00',
@@ -224,7 +224,7 @@ const adPlan = (positions) => ({
 });
 
 // Catálogo de editorias do @ln/contracts (editorias.data.ts): fora dele a API responde 400, não lista vazia.
-const EDITORIAS = ['economia', 'politica', 'cuiaba', 'agro', 'cultura', 'esportes', 'servicos', 'seguranca', 'brasil', 'mato-grosso'];
+const EDITORIAS = ['economia', 'politica', 'cuiaba', 'agro', 'cultura', 'esportes', 'servicos', 'policia', 'justica', 'meio-ambiente', 'brasil', 'interior'];
 const TIPOS = ['noticia', 'flash', 'analise', 'entrevista', 'opiniao', 'estudo', 'patrocinado', 'cobertura_evento'];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // Portão de teste do estado "carregando": q=portao-<chave> segura a resposta até POST /__portao/abrir?chave=<chave> (ou 30 s). Determinístico:

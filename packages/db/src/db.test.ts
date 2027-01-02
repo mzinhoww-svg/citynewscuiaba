@@ -14,9 +14,9 @@ afterAll(async () => {
 
 describe('migrações em PGlite', () => {
   // A carga dos 47 formatos (com preço) é testada pela Frente 10 a partir do catálogo de @ln/commercial.
-  it('carregam as 10 editorias', async () => {
+  it('carregam as 12 editorias', async () => {
     await t.db.insert(s.editorias).values(EDITORIAS.map((e) => ({ slug: e.slug, nome: e.nome })));
-    expect(await t.db.$count(s.editorias)).toBe(10);
+    expect(await t.db.$count(s.editorias)).toBe(12);
   });
 
   it('matéria com a assinatura institucional é gravada; outra assinatura é recusada pelo banco', async () => {

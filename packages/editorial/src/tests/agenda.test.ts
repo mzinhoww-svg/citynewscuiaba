@@ -26,7 +26,7 @@ describe('semente', () => {
     const todas = sementeCuradoria();
     expect(todas.length).toBeGreaterThanOrEqual(8);
     expect(new Set(todas.map((e) => e.chave)).size).toBe(todas.length);
-    const editorias = new Set(['economia', 'politica', 'cuiaba', 'agro', 'cultura', 'esportes', 'servicos', 'seguranca', 'brasil', 'mato-grosso']);
+    const editorias = new Set(['economia', 'politica', 'cuiaba', 'agro', 'cultura', 'esportes', 'servicos', 'policia', 'justica', 'meio-ambiente', 'brasil', 'interior']);
     for (const e of todas) {
       expect(e.fim >= e.inicio, e.chave).toBe(true);
       expect(e.fonteUrl.startsWith('https://'), e.chave).toBe(true);

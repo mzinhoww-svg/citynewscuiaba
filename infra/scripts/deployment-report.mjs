@@ -9,7 +9,7 @@ import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const INDISPONIVEL = 'indisponível';
-export const URLS_PADRAO = ['https://citynews.vertraweb.app', 'https://citynews-stg.vertraweb.app'];
+export const URLS_PADRAO = ['https://citynews.sp1.vertraweb.app', 'https://citynews-stg.vertraweb.app'];
 
 /** Texto "indisponível (motivo)". */
 export function indisponivel(motivo) {

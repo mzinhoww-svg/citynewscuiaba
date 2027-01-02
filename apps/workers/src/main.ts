@@ -15,6 +15,7 @@ import { startLeadRetention } from './lead-retention';
 import { startAuditIpRetention } from './audit-ip-retention';
 import { roundLogLine, startEditorialCollector } from './editorial-collector';
 import { startAgendaCollector } from './agenda-collector';
+import { seedEditoriasNaSubida } from './seed-editorias-producao';
 import { migrateOnBoot } from './migrate-boot';
 import { ACERVO_LOCK_KEY, pgAdvisoryLock, productionComposition, startEditorialAutopilot } from './editorial-autopilot';
 import { providerChainLine } from './provider-reader';
@@ -114,6 +115,8 @@ async function main() {
   // DP-126: migrações pendentes aplicadas pelo próprio worker quando LN_DB_MIGRATE_ON_BOOT=on (antes de qualquer job usar o banco)
   await migrateOnBoot({ env: process.env, pool, log: (l) => (l.includes('FALHOU') ? console.error(l) : console.log(l)) });
   const db = drizzle(pool, { schema }) as unknown as Db;
+  // As 12 editorias são chave estrangeira das matérias: banco novo sobe vazio, então o worker as cria (idempotente) antes da 1ª rodada.
+  await seedEditoriasNaSubida(db, process.env, (l) => console.log(l));
   // L-11: alertas, falhas e erros também vão para o banco (`ops.log`), porque a Vertra não exporta logs
   startOpsLog(new PgEditorialStore(db));
   // Fontes aprovadas pelo proprietário (DP-125): habilita só as que nunca tiveram estado no CMS; falha aqui não derruba o worker.

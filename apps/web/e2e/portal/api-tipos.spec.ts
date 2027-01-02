@@ -70,7 +70,7 @@ test.describe('páginas por tipo de matéria', () => {
       expect(r.status(), qs).toBe(400);
       expect((await r.json()).error.code, qs).toBe('VALIDATION_ERROR');
     }
-    for (const qs of ['limit=1', 'limit=100', 'offset=0', 'editoria=brasil', 'editoria=mato-grosso']) expect((await get(qs)).status(), qs).toBe(200);
+    for (const qs of ['limit=1', 'limit=100', 'offset=0', 'editoria=brasil', 'editoria=interior']) expect((await get(qs)).status(), qs).toBe(200);
     // nenhum erro de validação usa 422
     for (const qs of ['tipo=', 'tipo=invalido', 'q=%20', `q=${'a'.repeat(101)}`]) expect((await get(qs)).status()).not.toBe(422);
   });

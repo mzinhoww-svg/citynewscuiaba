@@ -13,7 +13,7 @@ const TAGS = [
 export interface OpcoesHtml { regras?: readonly RegraImagem[]; site?: string }
 
 /** Tira script, evento, iframe, estilo e formulário. O H1 é o título da página: no corpo vira H2. */
-export function limparHtml(html: string, { regras, site = 'https://citynews.vertraweb.app' }: OpcoesHtml = {}): string {
+export function limparHtml(html: string, { regras, site = 'https://citynews.sp1.vertraweb.app' }: OpcoesHtml = {}): string {
   return sanitizeHtml(html, {
     allowedTags: TAGS,
     allowedAttributes: {

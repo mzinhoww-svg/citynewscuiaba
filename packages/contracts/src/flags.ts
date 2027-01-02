@@ -97,7 +97,7 @@ export const PRODUCTION_FLAGS_ON = [
  * Hosts públicos da produção (N7): o staging RECUSA subir com NEXT_PUBLIC_SITE_URL de qualquer um deles (staging não pode ser a produção mal configurada).
  * O domínio próprio do CityNews ainda não foi definido pelo dono; quando for, entra aqui (www e apex).
  */
-export const PRODUCTION_HOSTS: readonly string[] = ['citynews.vertraweb.app'];
+export const PRODUCTION_HOSTS: readonly string[] = ['citynews.sp1.vertraweb.app'];
 
 export type FlagEnv = 'staging' | 'production';
 

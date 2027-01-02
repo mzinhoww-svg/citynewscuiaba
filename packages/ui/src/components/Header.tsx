@@ -28,7 +28,7 @@ export interface HeaderMenu {
 }
 
 export interface HeaderProps {
-  /** Padrão: as 10 editorias oficiais (ficam dentro do menu, não na barra). */
+  /** Padrão: as 12 editorias oficiais (ficam dentro do menu, não na barra). */
   editorias?: readonly EditoriaLike[];
   /** Slug da editoria atual (marca `aria-current="page"` no menu). */
   currentSlug?: string;

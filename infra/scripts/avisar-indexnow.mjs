@@ -40,6 +40,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const arg = (n) => { const i = process.argv.indexOf(`--${n}`); return i > 0 ? process.argv[i + 1] : undefined; };
   const desde = new Date(arg('desde') ?? Date.now() - 48 * 3_600_000);
   if (Number.isNaN(desde.getTime())) { console.error('--desde inválido'); process.exit(2); }
-  avisar({ site: arg('site') ?? 'https://citynews.vertraweb.app', desde, ensaio: process.argv.includes('--ensaio') })
+  avisar({ site: arg('site') ?? 'https://citynews.sp1.vertraweb.app', desde, ensaio: process.argv.includes('--ensaio') })
     .catch((e) => { console.error(e.message); process.exit(1); });
 }

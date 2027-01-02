@@ -34,7 +34,7 @@ describe('publicações: filtros e rótulos', () => {
     expect(dataHora('lixo')).toBe('—');
   });
   it('link canônico: só http(s) ou /noticia/; javascript: e afins não viram link', () => {
-    expect(linkSeguro('https://citynews.vertraweb.app/noticia/a')).toBe('https://citynews.vertraweb.app/noticia/a');
+    expect(linkSeguro('https://citynews.sp1.vertraweb.app/noticia/a')).toBe('https://citynews.sp1.vertraweb.app/noticia/a');
     expect(linkSeguro('/noticia/a-b')).toBe('/noticia/a-b');
     expect(linkSeguro('javascript:alert(1)')).toBeNull();
     expect(linkSeguro('/studio/x')).toBeNull();

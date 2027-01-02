@@ -20,7 +20,7 @@ export const sectorMemory = pgTable(
   (t) => [
     unique('sector_memory_editoria_key_version_uq').on(t.editoria, t.key, t.version),
     index('sector_memory_editoria_kind_idx').on(t.editoria, t.kind),
-    check('sector_memory_editoria_ck', sql`${t.editoria} IN ('cuiaba','mato-grosso','politica','economia','agro','seguranca','servicos','esportes','cultura','brasil')`),
+    check('sector_memory_editoria_ck', sql`${t.editoria} IN ('cuiaba','interior','politica','policia','justica','economia','agro','meio-ambiente','servicos','esportes','cultura','brasil')`),
     check('sector_memory_kind_ck', sql`${t.kind} IN ('sources','glossary','style','lessons','open_threads','decision')`),
     check('sector_memory_version_ck', sql`${t.version} >= 1`),
   ],

@@ -6,9 +6,9 @@ import { formatDate, normalize } from '../app/(portal)/_lib/format';
 import { INFO_DOCS, INFO_SLUGS } from '../app/(portal)/_lib/institutional';
 
 describe('editorias', () => {
-  it('são exatamente dez, com slugs únicos e descrição', () => {
-    expect(EDITORIAS).toHaveLength(10);
-    expect(new Set(EDITORIAS.map((e) => e.slug)).size).toBe(10);
+  it('são exatamente doze, com slugs únicos e descrição', () => {
+    expect(EDITORIAS).toHaveLength(12);
+    expect(new Set(EDITORIAS.map((e) => e.slug)).size).toBe(12);
     for (const e of EDITORIAS) {
       expect(e.description.length).toBeGreaterThan(10);
       expect(getEditoria(e.slug)?.name).toBe(e.name);
@@ -38,7 +38,7 @@ describe('fonte vazia (padrão)', () => {
 describe('fonte MOCK', () => {
   it('marca todos os itens como mock e nunca traz audiência numérica', async () => {
     const all = (await mockSource.getLatest({ pageSize: 100 })).items;
-    expect(all.length).toBe(20);
+    expect(all.length).toBe(24);
     expect(all.every((a) => a.mock && a.title.includes('MOCK'))).toBe(true);
     expect((await mockSource.listEvents()).items.every((e) => e.mock)).toBe(true);
     const a = await mockSource.getAudience();
@@ -50,7 +50,7 @@ describe('fonte MOCK', () => {
     const p1 = await mockSource.getLatest({ page: 1, pageSize: 12 });
     const p2 = await mockSource.getLatest({ page: 2, pageSize: 12 });
     expect(p1.items).toHaveLength(12);
-    expect(p2.items).toHaveLength(8);
+    expect(p2.items).toHaveLength(12);
   });
   it('busca ignora acentos e caixa', async () => {
     expect((await mockSource.search('política')).total).toBeGreaterThan(0);

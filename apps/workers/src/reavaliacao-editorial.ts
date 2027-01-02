@@ -9,7 +9,8 @@
 //    a segunda passada só pega as barradas novas. Trava consultiva: duas instâncias não rodam juntas.
 //  - LN_REAVALIACAO_EDITORIAL=off desliga. Roda na subida e a cada LN_REAVALIACAO_INTERVALO_H horas (padrão 6). Logs: só contagens.
 import { mkdir, rename, writeFile } from 'node:fs/promises';
-import { dirname, resolve } from 'node:path';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
 import { HALTING, NOTA_VERSAO, NOTA_VERSAO_1, notaEditorial2, planilhaOperacionalCsv, SEED_SOURCES, SourceRegistry, sourcePriority, type LinhaOperacional } from '@ln/editorial';
 import type { FaixaNota, PropostaNota } from '@ln/editorial';
 import { sql } from 'drizzle-orm';
@@ -116,7 +117,7 @@ export async function runReavaliacaoEditorial(deps: {
     // planilha operacional completa no disco do worker (pedido do proprietário, 17/12/2026: "me dê o arquivo para download"); falha aqui não derruba a reavaliação
     if ((env['LN_REAVALIACAO_PLANILHA'] ?? '').toLowerCase() !== 'off') {
       try {
-        const n = await gravarPlanilha(q, resolve(process.cwd(), env['LN_REAVALIACAO_PLANILHA_ARQUIVO'] ?? 'exports/barradas-reavaliadas.csv'));
+        const n = await gravarPlanilha(q, resolve(process.cwd(), env['LN_REAVALIACAO_PLANILHA_ARQUIVO'] ?? join(tmpdir(), 'citynews', 'barradas-reavaliadas.csv')));
         log(`[workers] reavaliação editorial: planilha gravada com ${n} linha(s)`);
       } catch (e) { log(`[workers] reavaliação editorial: planilha falhou: ${e instanceof Error ? e.message : String(e)}`); }
     }

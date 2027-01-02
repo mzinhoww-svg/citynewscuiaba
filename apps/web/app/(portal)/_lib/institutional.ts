@@ -41,7 +41,7 @@ export const INFO_DOCS: Record<string, InfoDoc> = {
       {
         heading: 'O que cobrimos',
         paragraphs: [
-          'Cuiabá, Várzea Grande e a Baixada Cuiabana; os municípios de Mato Grosso; e os fatos nacionais que mexem com a vida no estado. São dez editorias: Cuiabá e Região, Mato Grosso, Política, Economia, Agro, Segurança e Justiça, Saúde e Serviços, Esportes, Cultura e Lazer e MT no Brasil.',
+          'Cuiabá, Várzea Grande e a Baixada Cuiabana; os municípios de Mato Grosso; e os fatos nacionais que mexem com a vida no estado. São 12 editorias: Cuiabá e Região, Interior de MT, Política, Polícia, Justiça, Economia, Agro, Meio Ambiente, Saúde e Serviços, Esportes, Cultura e Lazer e MT no Brasil.',
         ],
       },
       {

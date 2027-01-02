@@ -1,5 +1,6 @@
 import type { Evidence } from '../types';
 import { isOffTopic, isPermittedBlogAnchor } from '../rules/blog-anchor';
+import { cidadesMT } from '../rules/mt-topic';
 
 /**
  * Matéria com várias fontes (pedido do proprietário, 11/12/2026): até aqui cada item coletado virava uma matéria com uma fonte só,
@@ -67,9 +68,36 @@ export function nomesDoTitulo(titulo: string): Set<string> {
   return out;
 }
 
+/** Palavras de data e de ligação que toda abertura de notícia local traz: não contam como assunto. */
+const DATA_E_LIGACAO = /^(?:segund|terca|quarta|quinta|sexta|sabado|doming|feira|desta|deste|nesta|neste|ontem|durant|madrug|manha|tarde|noite|janeir|feverei|fevere|marco|abril|maio|junho|julho|agosto|setemb|outubr|novemb|dezemb|20\d\d|\d{1,2}|seman|semana|pessoa|contra|sendo|foram|estava|apos|segun|sobre)$/;
+const radicais = (t: string): Set<string> => new Set([...palavrasDoTitulo(t)].map((w) => w.slice(0, 6)).filter((w) => !DATA_E_LIGACAO.test(w)));
+const emComum = (a: ReadonlySet<string>, b: ReadonlySet<string>): number => { let c = 0; for (const w of a) if (b.has(w)) c++; return c; };
+/** Trecho de abertura da página comparado junto com o título. */
+const ABERTURA = 400;
+
+/**
+ * Repercussão (CN-02, 02/01/2027): os portais de Cuiabá dão o MESMO fato com títulos muito diferentes ("Alerta do ChatGPT leva Polícia Civil a
+ * investigar homem" e "Empresa de inteligência artificial alerta Polícia Civil"). Aqui vale o título somado à abertura, por radical de palavra.
+ * Limiares medidos em 205 itens de 8 feeds locais de 01/01/2027. Cidades citadas e sem nenhuma em comum: são fatos diferentes.
+ */
+export function mesmoFato(a: Evidence, b: Evidence): boolean {
+  const ta = a.title ?? ''; const tb = b.title ?? '';
+  const la = `${ta} . ${(a.text ?? '').slice(0, ABERTURA)}`; const lb = `${tb} . ${(b.text ?? '').slice(0, ABERTURA)}`;
+  const ca = cidadesMT(la); const cb = cidadesMT(lb);
+  if (ca.size && cb.size && ![...ca].some((c) => cb.has(c))) return false;
+  const titulo = emComum(radicais(ta), radicais(tb));
+  if (titulo < 1) return false;
+  const ra = radicais(la); const rb = radicais(lb);
+  const menor = Math.min(ra.size, rb.size); const comuns = emComum(ra, rb);
+  if (!menor) return false;
+  const parte = comuns / menor;
+  return (titulo >= 4 && parte >= 0.5) || (titulo >= 2 && comuns >= 6 && menor >= 10 && parte >= 0.45) || (comuns >= 9 && parte >= 0.6);
+}
+
 export function mesmoAssunto(a: Evidence, b: Evidence): boolean {
   const ta = Date.parse(a.publishedAt ?? ''); const tb = Date.parse(b.publishedAt ?? '');
   if (Number.isFinite(ta) && Number.isFinite(tb) && Math.abs(ta - tb) > JANELA_MS) return false;
+  if (mesmoFato(a, b)) return true;
   const pa = palavrasDoTitulo(a.title ?? ''); const pb = palavrasDoTitulo(b.title ?? '');
   let comuns = 0;
   for (const w of pa) if (pb.has(w)) comuns++;
@@ -147,4 +175,12 @@ export function anterioresDoMesmoAssunto(
     fontes.add(e.sourceId); urls.add(e.canonicalUrl);
   }
   return out;
+}
+
+/**
+ * Ordem da redação: o fato que mais portais deram vem primeiro (é o assunto do dia), e dentro do mesmo número de fontes vale a ordem da
+ * rodada. Com vaga limitada por rodada, é isso que garante a repercussão antes da nota que só um veículo publicou.
+ */
+export function porRepercussao<T extends ItemAgrupavel>(grupos: readonly Grupo<T>[]): Grupo<T>[] {
+  return grupos.map((g, i) => ({ g, i })).sort((a, b) => b.g.juntos.length - a.g.juntos.length || a.i - b.i).map((x) => x.g);
 }

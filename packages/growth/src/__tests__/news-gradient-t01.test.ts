@@ -12,7 +12,7 @@ import type { Article } from '../types';
 
 const ARTICLE: Article = {
   id: 'MOCK-T01', title: 'Programa Exemplo amplia parceria com rede de varejo fictícia', editoria: 'Programas de Fidelidade',
-  url: 'https://citynews.vertraweb.app/noticia/mock-t01', facts: [], gatesPassed: true, mock: false,
+  url: 'https://citynews.sp1.vertraweb.app/noticia/mock-t01', facts: [], gatesPassed: true, mock: false,
 };
 
 async function syntheticPhoto(w = 1600, h = 1000, credit = 'Divulgação/Programa Exemplo'): Promise<T01Photo> {

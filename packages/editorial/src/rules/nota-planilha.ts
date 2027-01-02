@@ -113,7 +113,7 @@ const CAB_OPERACIONAL = [COLUNA_ID, 'Decisão recomendada pelo novo modelo', 'No
 const PRIORIDADE: Record<string, string> = { P0: 'P0 — Publicação imediata', P1: 'P1 — Alta prioridade', P2: 'P2 — Monitoramento estratégico', P3: 'P3 — Baixa prioridade', P4: 'P4 — Descartar' };
 const PUBLICADA = new Set(['publicado', 'corrigido']);
 
-export function planilhaOperacionalCsv(linhas: readonly LinhaOperacional[], siteUrl = 'https://citynews.vertraweb.app'): string {
+export function planilhaOperacionalCsv(linhas: readonly LinhaOperacional[], siteUrl = 'https://citynews.sp1.vertraweb.app'): string {
   const out = [CAB_OPERACIONAL.map(celula).join(';')];
   for (const l of linhas) {
     const publicada = PUBLICADA.has(l.statusArtigo);

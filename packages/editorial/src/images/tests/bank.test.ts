@@ -16,7 +16,7 @@ describe('banco de imagens: etiquetas', () => {
   });
 
   it('palavra comum não vira marca: sorriso, rumo, dourado, operário', () => {
-    const t = imageTagsFor({ headline: 'Com sorriso no rosto, operário muda de rumo e ganha troféu dourado', editoria: 'mato-grosso' });
+    const t = imageTagsFor({ headline: 'Com sorriso no rosto, operário muda de rumo e ganha troféu dourado', editoria: 'interior' });
     expect(t.filter((x) => x.startsWith('marca:'))).toEqual([]);
     expect(imageTagsFor({ headline: 'Dourado e Mixto jogam em Sorriso (MT) com patrocínio da Rumo', editoria: 'esportes' }))
       .toEqual(expect.arrayContaining(['marca:cuiaba-ec', 'marca:mixto', 'marca:sorriso', 'marca:rumo']));
@@ -30,7 +30,7 @@ describe('banco de imagens: o que entra', () => {
     expect(bankable({ url: 'https://cdn.example/assets/logo-site.png', credit: 'X', creditLink: 'https://x.example' })).toBe(false);
     expect(bankable({ url: 'https://cdn.example/og-default.png', credit: 'X', creditLink: 'https://x.example' })).toBe(false);
     expect(bankable({ url: 'https://cdn.example/foto.jpg', credit: '', creditLink: 'https://x.example' })).toBe(false);
-    expect(bankable({ url: 'https://citynews.vertraweb.app/og/editoria-cuiaba.png', credit: 'X', creditLink: 'https://x.example' }, ['citynews.vertraweb.app'])).toBe(false);
+    expect(bankable({ url: 'https://citynews.sp1.vertraweb.app/og/editoria-cuiaba.png', credit: 'X', creditLink: 'https://x.example' }, ['citynews.sp1.vertraweb.app'])).toBe(false);
     expect(normalizeImageUrl('https://CDN.example/a.jpg#x')).toBe('https://cdn.example/a.jpg');
   });
 

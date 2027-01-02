@@ -109,7 +109,7 @@ export function planejarOgCard(entrada: OgCardEntrada): OgCardPlano {
     eyebrow: entrada.editoria.trim().toUpperCase(),
     credit: (entrada.credit ?? '').trim(),
     dateLabel: dataCurta(entrada.publishedAt),
-    site: 'citynews.vertraweb.app',
+    site: 'citynews.sp1.vertraweb.app',
   };
 }
 

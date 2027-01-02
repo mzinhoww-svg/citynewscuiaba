@@ -52,7 +52,7 @@ describe('banco de imagens no PostgreSQL', () => {
       { id: 'p2', slug: 'ilustrada', titulo: 'Matéria com ilustração', editoria: 'cuiaba', corpo: 'x', resumo: 'r', status: 'publicado', publicadoEm: NOW,
         imagem: { url: 'https://cdn.example/i.png', origem: 'ilustracao_gerada', credito: 'CityNews', baseDeDireito: 'gerada_ia' } },
       { id: 'p3', slug: 'padrao', titulo: 'Matéria com imagem do portal', editoria: 'cuiaba', corpo: 'x', resumo: 'r', status: 'publicado', publicadoEm: NOW,
-        imagem: { url: 'https://citynews.vertraweb.app/og/editoria-cuiaba.png', origem: 'fonte_terceiro', credito: 'X', link: 'https://x.example', baseDeDireito: 'excecao_validada' } },
+        imagem: { url: 'https://citynews.sp1.vertraweb.app/og/editoria-cuiaba.png', origem: 'fonte_terceiro', credito: 'X', link: 'https://x.example', baseDeDireito: 'excecao_validada' } },
     ] as never);
     const bank = new PgImageBank(db);
     expect(await backfillImageBank({ db, store, bank })).toEqual({ lidas: 2, novas: 2 });
@@ -182,6 +182,6 @@ describe('banco de imagens: ganchos da Fábrica', () => {
   });
 
   it('hosts do próprio portal saem das variáveis do site', () => {
-    expect(ownHostsFrom({ NEXT_PUBLIC_SITE_URL: 'https://citynews.vertraweb.app', LN_SITE_URL: 'https://staging.ln.example' })).toEqual(['citynews.vertraweb.app', 'staging.ln.example']);
+    expect(ownHostsFrom({ NEXT_PUBLIC_SITE_URL: 'https://citynews.sp1.vertraweb.app', LN_SITE_URL: 'https://staging.ln.example' })).toEqual(['citynews.sp1.vertraweb.app', 'staging.ln.example']);
   });
 });

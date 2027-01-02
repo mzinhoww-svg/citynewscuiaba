@@ -25,7 +25,7 @@ describe('imagemDoCard (cena padrão desligada em 06/12/2026)', () => {
 });
 
 describe('ilustracaoPadraoDaEditoria (F-04, guardada para religar)', () => {
-  it('as 10 editorias têm ilustração e só as 3 do Brandkit são usadas', () => {
+  it('as 12 editorias têm ilustração e só as 3 do Brandkit são usadas', () => {
     expect(EDITORIAS.every((e) => ILUSTRACAO_POR_EDITORIA[e.slug])).toBe(true);
     expect(new Set(Object.values(ILUSTRACAO_POR_EDITORIA))).toEqual(new Set(['viagem', 'varejo', 'pagamentos']));
   });
