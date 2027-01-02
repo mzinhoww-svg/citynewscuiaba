@@ -50,11 +50,10 @@ export interface AcervoConfig {
 }
 
 /**
- * Verba do acervo por mês (US$). Decisão do proprietário (card de 17/12/2026): US$ 30 só em janeiro de 2027; nos demais meses, US$ 2.
+ * Verba do acervo por mês (US$), dentro do teto mensal: US$ 2 em todos os meses.
  * `LN_ACERVO_TETO_MES_USD` troca o valor de todos os meses; `LN_ACERVO_TETO_MES_USD_AAAA_MM` troca o de um mês só.
  */
-// 2026-12 = 12 (2 + 10): card do proprietário de 17/12/2026 14:18Z, "Somar US$ 10 em dezembro" para as 117 P0 da régua 2.0.
-export const ACERVO_TETO_POR_MES_USD: Readonly<Record<string, number>> = { '2026-12': 12, '2027-01': 30 };
+export const ACERVO_TETO_POR_MES_USD: Readonly<Record<string, number>> = {};
 export const ACERVO_TETO_PADRAO_USD = 2;
 export function tetoDoMes(env: Env, mes: string): number {
   const ler = (k: string): number | null => { const raw = (env[k] ?? '').trim(); const n = Number(raw); return raw !== '' && Number.isFinite(n) && n >= 0 ? n : null; };

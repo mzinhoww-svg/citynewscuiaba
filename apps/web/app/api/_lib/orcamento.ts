@@ -16,7 +16,7 @@ import { HttpError, json, readBody, type RouteFn } from './http';
 let cfg: { mes: string; config: GateConfig } | null = null;
 /**
  * Configuração do portão a partir da política de produção validada (teto, verbas por provedor e degraus; DP-116). Guardada por mês:
- * um mês pode ter teto maior aprovado pelo proprietário (MONTHLY_CAP_OVERRIDES_USD, ex.: janeiro de 2027).
+ * um mês pode ter teto maior aprovado pelo proprietário (MONTHLY_CAP_OVERRIDES_USD; hoje nenhum).
  */
 export function budgetConfig(agora: Date = new Date()): GateConfig {
   const mes = monthKey(agora);

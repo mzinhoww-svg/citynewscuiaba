@@ -12,7 +12,7 @@ import { validatePolicy } from './policy';
 import type { ModelPolicy } from './types';
 
 const policy = validatePolicy(policyProducao).policy as ModelPolicy;
-// novembro: teto-base de US$ 150 (dezembro de 2026 e janeiro de 2027 têm teto próprio, MONTHLY_CAP_OVERRIDES_USD)
+// novembro: teto de US$ 150
 const NOW = new Date('2026-11-06T12:00:00-04:00');
 const MONTH = '2026-11';
 const cfg = gateConfigFromPolicy(policy, NOW);

@@ -9,12 +9,10 @@ export function budgetStepKeys(capUsd: number): string[] {
 }
 
 /**
- * Teto maior só num mês (decisão do proprietário no card de 17/12/2026: "Sim, US$ 180 em janeiro"): janeiro de 2027 vai de US$ 150 a
- * US$ 180 para os US$ 30 do acervo retroativo não saírem da verba das notícias do dia. Os US$ 30 a mais entram na verba anthropic e os
- * degraus somam a mesma diferença (135/150/156/180; dez/2026: 115/130/136/160). Só sobe, nunca desce, e só sobre o teto de 150. Mês = calendário de São Paulo.
+ * Meses com teto maior que o da política. Vazio no CityNews: o proprietário aprovou US$ 150 por mês, todos os meses (card de 02/01/2027).
+ * Só entra mês aqui com nova aprovação dele; a diferença somaria na verba anthropic e em todos os degraus. Só sobe, e só sobre o teto de 150.
  */
-// 2026-12 = 160: card do proprietário de 17/12/2026 14:18Z ("Somar US$ 10 em dezembro" para publicar as 117 do acervo aprovadas pela régua 2.0).
-export const MONTHLY_CAP_OVERRIDES_USD: Readonly<Record<string, number>> = { '2026-12': 160, '2027-01': 180 };
+export const MONTHLY_CAP_OVERRIDES_USD: Readonly<Record<string, number>> = {};
 export function capForMonth(baseCapUsd: number, month: string): number {
   const o = MONTHLY_CAP_OVERRIDES_USD[month];
   return baseCapUsd === 150 && o !== undefined && o > baseCapUsd ? o : baseCapUsd;

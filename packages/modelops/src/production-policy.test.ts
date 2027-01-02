@@ -56,15 +56,17 @@ describe('meses sem teto (decisão do proprietário de 21/12/2026: "Tire o budge
     expect(r.ok).toBe(true);
     expect((await gate.snapshot(base.at)).totalMicro).toBe(500_000_000);
   });
-  it('sem a env, dezembro volta a 160 com degraus 115/130/136 (tirar a env desfaz sem deploy)', () => {
+  it('sem a env, todo mês fica em 150 com degraus 105/120/126 (aprovado em 02/01/2027)', () => {
     delete process.env[UNCAPPED_ENV];
-    const dez = gateConfigFromPolicy(POLICY, new Date('2026-12-17T15:00:00Z'));
-    expect(dez.capMicro).toBe(160_000_000);
-    expect(dez.ceilingMicro).toEqual({ premium: 115_000_000, non_essential: 130_000_000, essential: 136_000_000, reserve: 160_000_000 });
-    expect(gateConfigFromPolicy(POLICY, new Date('2027-01-15T12:00:00Z')).capMicro).toBe(180_000_000);
+    for (const at of ['2026-12-17T15:00:00Z', '2027-01-15T12:00:00Z', '2027-06-15T12:00:00Z']) {
+      const c = gateConfigFromPolicy(POLICY, new Date(at));
+      expect(c.capMicro).toBe(150_000_000);
+      expect(c.ceilingMicro).toEqual({ premium: 105_000_000, non_essential: 120_000_000, essential: 126_000_000, reserve: 150_000_000 });
+    }
   });
-  it('capForMonth: só sobe e só sobre o teto de 150', () => {
+  it('capForMonth: nenhum mês passa do teto da política', () => {
     expect(capForMonth(50, '2027-01')).toBe(50);
+    expect(capForMonth(150, '2027-01')).toBe(150);
     expect(capForMonth(150, '2027-03')).toBe(150);
   });
 });

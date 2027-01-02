@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { entrar } from './helpers';
-// Teto do mês com o acréscimo aprovado pelo proprietário (dez/2026 160, jan/2027 180): a diferença soma na verba anthropic e em todos os degraus.
+// Teto do mês (US$ 150) com o acréscimo que o proprietário aprovar para um mês, hoje nenhum: a diferença soma na verba anthropic e em todos os degraus.
 import { capForMonth } from '../../../packages/modelops/src/budget-steps';
 import { monthKey } from '../../../packages/modelops/src/month';
 

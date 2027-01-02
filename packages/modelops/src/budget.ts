@@ -107,7 +107,7 @@ export function gateConfigFromPolicy(policy: ModelPolicy, at: Date = new Date())
     reserveTaskIds: AUDIT_RESERVE_TASK_KEYS,
     qualificationCapMicro: qualificationPoolCapMicro(policy.qualification?.mode),
     // degraus nas frações do teto (70/80/84/100%): 35/40/42/50 com teto 50; 105/120/126/150 com teto 150. Mês com teto maior aprovado:
-    // a diferença soma em TODOS os degraus (dez/2026 +10: 115/130/136/160), senão o degrau de 80% engole quase tudo e nada novo roda.
+    // a diferença soma em TODOS os degraus, senão o degrau de 80% engole quase tudo e nada novo roda.
     ceilingMicro: (() => {
       const [premium, nonEssential, essential, reserve] = budgetStepKeys(rules.hard_monthly_budget_usd).map((k) => findStep(steps, k) + extraUsd);
       return { premium: usdToMicro(premium!), non_essential: usdToMicro(nonEssential!), essential: usdToMicro(essential!), reserve: usdToMicro(reserve!) };
