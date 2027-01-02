@@ -5,7 +5,7 @@ test('home responde e lista as 12 editorias', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1, name: 'CityNews' })).toBeVisible();
   // A home real pode repetir o menu (cabeçalho e rodapé/mobile): confere as 12 editorias, não a contagem de itens.
   const nav = page.getByRole('navigation', { name: 'Editorias' }).first();
-  for (const nome of ['Cuiabá e Região', 'Mato Grosso', 'Política', 'Economia', 'Agro', 'Segurança e Justiça', 'Saúde e Serviços', 'Esportes', 'Cultura e Lazer', 'MT no Brasil']) {
+  for (const nome of ['Cuiabá e Região', 'Interior de MT', 'Política', 'Polícia', 'Justiça', 'Economia', 'Agro', 'Meio Ambiente', 'Saúde e Serviços', 'Esportes', 'Cultura e Lazer', 'MT no Brasil']) {
     await expect(nav.getByText(nome, { exact: true }).first()).toBeVisible();
   }
 });

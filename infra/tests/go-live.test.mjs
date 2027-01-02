@@ -67,8 +67,8 @@ test('package-web (repositório real): sem domínio declarado, a produção sai 
     assert.equal(a.release.indexavel, false);
     assert.equal(a.manifesto.siteUrl, 'https://citynews.sp1.vertraweb.app');
     const vars = JSON.stringify(a.manifesto.depois_do_create);
-    assert.match(vars, /"nome":"NEXT_PUBLIC_SITE_URL","valor":"https:\/\/citynews\.vertraweb\.app"/);
-    assert.match(vars, /"nome":"BETTER_AUTH_URL","valor":"https:\/\/citynews\.vertraweb\.app"/);
+    assert.match(vars, /"nome":"NEXT_PUBLIC_SITE_URL","valor":"https:\/\/citynews\.sp1\.vertraweb\.app"/);
+    assert.match(vars, /"nome":"BETTER_AUTH_URL","valor":"https:\/\/citynews\.sp1\.vertraweb\.app"/);
     assert.doesNotMatch(vars, /"nome":"PORTAL_INDEXAVEL","valor":"1"/);
     const b = rodar('citynews', ['--profile', 'production', '--sem-go-live', '--force']);
     assert.equal(b.release.siteUrl, 'https://citynews.sp1.vertraweb.app');

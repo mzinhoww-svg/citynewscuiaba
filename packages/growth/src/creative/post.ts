@@ -36,15 +36,17 @@ export class CreativeRefusal extends Error {
 
 const CONTEXT_BY_EDITORIA: Record<string, 'travel' | 'retail' | 'payments'> = {
   'Cuiabá e Região': 'retail',
-  'Saúde e Serviços': 'retail',
-  'Cultura e Lazer': 'retail',
-  'Segurança e Justiça': 'retail',
-  'Mato Grosso': 'travel',
-  'Agro': 'travel',
-  'Esportes': 'travel',
-  'MT no Brasil': 'travel',
+  'Interior de MT': 'travel',
   'Política': 'payments',
+  'Polícia': 'retail',
+  'Justiça': 'retail',
   'Economia': 'payments',
+  'Agro': 'travel',
+  'Meio Ambiente': 'travel',
+  'Saúde e Serviços': 'retail',
+  'Esportes': 'travel',
+  'Cultura e Lazer': 'retail',
+  'MT no Brasil': 'travel',
 };
 
 export function contextKeyFor(editoria: string): 'travel' | 'retail' | 'payments' {

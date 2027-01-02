@@ -34,7 +34,7 @@ test('criativo: status do brandkit (aprovado) acompanha o ativo; mock exibe MOCK
 });
 
 test('criativo: contexto por editoria; logo e ilustração embutidos', () => {
-  assert.equal(contextKeyFor('Mato Grosso'), 'travel');
+  assert.equal(contextKeyFor('Interior de MT'), 'travel');
   assert.equal(contextKeyFor('Cuiabá e Região'), 'retail');
   assert.equal(contextKeyFor('Economia'), 'payments');
   assert.equal(contextKeyFor('Editoria Inexistente'), 'payments');

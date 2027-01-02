@@ -137,7 +137,7 @@ try { goLive = resolverGoLive({ web, profile, appKey, semGoLive, indexavelArg })
 const { dominio, indexavel, gaId } = goLive;
 if (indexavel && vitrine) fail('indexável não combina com --vitrine', 2);
 if (indexavel && !sub) fail('indexável exige o web com subdomínio (o build confere a URL do release.json)', 2);
-const siteUrl = dominio ? `https://${dominio}` : sub ? `https://${sub}.vertraweb.app` : null;
+const siteUrl = dominio ? `https://${dominio}` : sub ? `https://${sub}${web.regiao ? `.${web.regiao}` : ''}.vertraweb.app` : null; // o host público da Vertra leva a região (ex.: citynews.sp1.vertraweb.app)
 // O portal também decide noindex NO BUILD (meta robots das páginas estáticas): o build precisa ver APP_ENV, não só o runtime.
 const appEnvBuild = web.env?.APP_ENV ?? (profile === 'production' ? 'production' : 'staging');
 // O build_command NÃO usa atribuição inline (na Vertra a URL não chegou ao next build): build-web.mjs lê siteUrl/appEnv do release.json,

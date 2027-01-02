@@ -20,7 +20,7 @@ async function producaoFalsa() {
     if (u === '/api/health') return json({ status: 'ok', version: estado.sha, env: 'production', ...(estado.flags === null ? {} : { flags: estado.flags }) });
     if (u === '/api/ready') return json({ status: 'ok', mode: 'completo', db: 'ok', redis: 'ok', migracoes: 'ok' });
     if (u === '/api/publico/site') return json({ nome: 'CityNews' });
-    if (u === '/api/publico/editorias') return json({ data: Array.from({ length: 10 }, (_, i) => ({ slug: 'e' + i })) });
+    if (u === '/api/publico/editorias') return json({ data: Array.from({ length: 12 }, (_, i) => ({ slug: 'e' + i })) });
     if (u === '/api/publico/materias' || u === '/api/publico/agenda') return json({ data: [] });
     if (['/', '/noticias', '/midia-kit', '/intelligence'].includes(u)) return texto('text/html', '<meta name="robots" content="noindex"/>ok');
     if (u === '/robots.txt') return texto('text/plain', 'User-agent: *\nDisallow: /\n');

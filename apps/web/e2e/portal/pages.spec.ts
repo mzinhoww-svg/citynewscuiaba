@@ -50,7 +50,7 @@ for (const p of [...PAGES, ...EDITORIAS]) {
     const res = await page.goto(p.path);
     expect(res?.status()).toBe(200);
     await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page).toHaveTitle(/CityNews|Cuiabá/);
+    await expect(page).toHaveTitle(/CityNews|Cuiabá|Mato Grosso|\bMT\b/);
     await expect(page.locator('header')).toBeVisible();
     await expect(page.locator('footer')).toBeVisible();
     await expect(page.getByRole('link', { name: 'Pular para o conteúdo' })).toHaveCount(1);

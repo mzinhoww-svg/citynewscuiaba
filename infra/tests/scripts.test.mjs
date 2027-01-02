@@ -728,7 +728,7 @@ test('smoke-staging: staging completo com seed passa; nodb e seed ausente reprov
     if (u === '/api/health') return json(200, { status: 'ok', version: 'abc' });
     if (u === '/api/ready') return json(200, estado.mode === 'nodb' ? { status: 'ok', mode: 'nodb', db: 'n/a', redis: 'n/a' } : { status: 'ok', mode: 'completo', db: 'ok', redis: 'ok' });
     if (u === '/api/publico/site') return json(200, { nome: 'CityNews' });
-    if (u === '/api/publico/editorias') return json(200, { data: Array.from({ length: 10 }, (_, i) => ({ slug: 'e' + i })) });
+    if (u === '/api/publico/editorias') return json(200, { data: Array.from({ length: 12 }, (_, i) => ({ slug: 'e' + i })) });
     if (u === '/api/publico/materias') return json(200, { data: itensSeed, total: itensSeed.length });
     if (u === '/api/publico/agenda') return json(200, { data: [{ titulo: '[' + R + '] Evento' }] });
     if (u === '/') return html(200, '<meta name="robots" content="noindex, nofollow"/>' + (estado.semSeed ? '' : '[' + R + '] Matéria 1'));
@@ -1391,7 +1391,7 @@ test('smoke-producao: produção limpa e não indexável passa; demonstração, 
     if (u === '/api/health') return json(200, { status: 'ok', version: SHA, env: estado.env, flags: estado.flags });
     if (u === '/api/ready') return json(200, { status: 'ok', mode: 'completo', db: 'ok', redis: 'ok', migracoes: 'ok' });
     if (u === '/api/publico/site') return json(200, { nome: 'CityNews' });
-    if (u === '/api/publico/editorias') return json(200, { data: Array.from({ length: 10 }, (_, i) => ({ slug: 'e' + i })) });
+    if (u === '/api/publico/editorias') return json(200, { data: Array.from({ length: 12 }, (_, i) => ({ slug: 'e' + i })) });
     if (u === '/api/publico/materias') return json(200, { data: estado.demo ? [{ slug: 'a', titulo: rot + 'x' }] : [], total: 0 });
     if (u === '/api/publico/agenda') return json(200, { data: [] });
     if (['/', '/noticias', '/midia-kit'].includes(u)) return html(200, meta + rot + 'ok');
@@ -1494,7 +1494,7 @@ test('smoke-producao --expect-cache: reprova sem a política de cache e passa co
     if (u === '/api/health') return json(200, { status: 'ok', version: SHA, env: 'production', flags: [] });
     if (u === '/api/ready') return json(200, { status: 'ok', mode: 'completo', db: 'ok', redis: 'ok' });
     if (u === '/api/publico/site') return json(200, { nome: 'LN' });
-    if (u === '/api/publico/editorias') return json(200, { data: Array.from({ length: 10 }, (_, i) => ({ slug: 'e' + i })) });
+    if (u === '/api/publico/editorias') return json(200, { data: Array.from({ length: 12 }, (_, i) => ({ slug: 'e' + i })) });
     if (u === '/api/publico/materias' || u === '/api/publico/agenda') return json(200, { data: [] });
     if (u.startsWith('/api/publico/intelligence/')) return json(200, { data: [], total: 0, disponivel: false });
     if (['/', '/noticias', '/midia-kit'].includes(u)) return html(200, '<meta name="robots" content="noindex"/>ok');

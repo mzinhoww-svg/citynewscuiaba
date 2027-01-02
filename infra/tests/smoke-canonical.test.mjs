@@ -44,9 +44,9 @@ test('A-01 reproduzido: canonical e og:image no host da Vertra (como a produçã
   const can = so(r, 'home: canonical aponta para')[0];
   const og = so(r, 'home: og:image aponta para')[0];
   assert.equal(can.ok, false);
-  assert.match(can.detalhe, /canonical=https:\/\/citynews\.vertraweb\.app/);
+  assert.match(can.detalhe, /canonical=https:\/\/citynews\.sp1\.vertraweb\.app/);
   assert.equal(og.ok, false);
-  assert.match(og.detalhe, /og:image=https:\/\/citynews\.vertraweb\.app\/og-padrao\.png/);
+  assert.match(og.detalhe, /og:image=https:\/\/citynews\.sp1\.vertraweb\.app\/og-padrao\.png/);
   assert.equal(so(r, 'robots.txt: Sitemap em')[0].ok, false);
 });
 

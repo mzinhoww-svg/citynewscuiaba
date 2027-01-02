@@ -73,7 +73,7 @@ test.describe(`SEO técnico (${mode}, APP_ENV=${appEnv}${semInterruptor ? ', sem
   });
 
   test('toda editoria tem Open Graph e Twitter Card com a og:image PRÓPRIA do pacote de marca (1200×630, absoluta no domínio do release) e alt próprio', async ({ page }) => {
-    test.slow(); // 10 páginas em sequência
+    test.slow(); // 12 páginas em sequência
     const alts = new Set<string>();
     for (const e of ['economia', 'politica', 'cuiaba', 'agro', 'cultura', 'esportes', 'servicos', 'policia', 'justica', 'meio-ambiente', 'brasil', 'interior']) {
       await page.goto(`/editoria/${e}`);
@@ -85,7 +85,7 @@ test.describe(`SEO técnico (${mode}, APP_ENV=${appEnv}${semInterruptor ? ', sem
       expect(await meta(page, 'meta[property="og:url"]'), e).toBe(`${SITE}/editoria/${e}`);
       alts.add((await meta(page, 'meta[property="og:image:alt"]')) ?? '');
     }
-    expect(alts.size, 'um alt de imagem por editoria').toBe(10);
+    expect(alts.size, 'um alt de imagem por editoria').toBe(12);
   });
 
   test('editoria: JSON-LD CollectionPage e BreadcrumbList (Início > editoria), JSON-LD válido', async ({ page }) => {

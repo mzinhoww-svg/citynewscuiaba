@@ -29,11 +29,13 @@ export interface InstagramPackage {
 
 const TAGS: Record<string, string[]> = {
   'Cuiabá e Região': ['#Cuiabá', '#MatoGrosso'],
-  'Mato Grosso': ['#MatoGrosso', '#MT'],
+  'Interior de MT': ['#InteriorDeMT', '#MatoGrosso'],
   'Política': ['#Política', '#MatoGrosso'],
+  'Polícia': ['#Segurança', '#MatoGrosso'],
+  'Justiça': ['#Justiça', '#MatoGrosso'],
   'Economia': ['#Economia', '#MatoGrosso'],
   'Agro': ['#Agro', '#MatoGrosso'],
-  'Segurança e Justiça': ['#Segurança', '#MatoGrosso'],
+  'Meio Ambiente': ['#MeioAmbiente', '#Pantanal'],
   'Saúde e Serviços': ['#Serviço', '#Cuiabá'],
   'Esportes': ['#Esporte', '#MatoGrosso'],
   'Cultura e Lazer': ['#Cultura', '#Cuiabá'],

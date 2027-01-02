@@ -18,9 +18,9 @@ test.describe('navegação e menu', () => {
     test.skip(info.project.name !== 'desktop');
     await page.goto('/');
     const bar = page.getByRole('navigation', { name: 'Seções do portal' });
-    // Barra: o botão do menu + 6 links fixos (a opção de navegação pode variar; o contrato é "poucas entradas")
+    // Barra: o botão do menu + 7 links fixos (Últimas e 6 editorias) (a opção de navegação pode variar; o contrato é "poucas entradas")
     const fixos = await bar.getByRole('link').count();
-    expect(fixos, 'barra deve ter poucas entradas fixas').toBeLessThanOrEqual(6);
+    expect(fixos, 'barra deve ter poucas entradas fixas').toBeLessThanOrEqual(7);
     // As outras editorias NÃO aparecem na barra com o menu fechado
     await expect(bar.getByRole('link', { name: 'Economia' })).toHaveCount(0);
     const menu = bar.locator('.ln-header__menu-btn');
@@ -28,7 +28,7 @@ test.describe('navegação e menu', () => {
     await menu.click();
     await expect(menu).toHaveAttribute('aria-expanded', 'true');
     const mega = page.locator('.ln-header__mega');
-    for (const nome of ['Cuiabá e Região', 'Mato Grosso', 'Política', 'Economia', 'Agro', 'Segurança e Justiça', 'Saúde e Serviços', 'Esportes', 'Cultura e Lazer', 'MT no Brasil']) {
+    for (const nome of ['Cuiabá e Região', 'Interior de MT', 'Política', 'Polícia', 'Justiça', 'Economia', 'Agro', 'Meio Ambiente', 'Saúde e Serviços', 'Esportes', 'Cultura e Lazer', 'MT no Brasil']) {
       await expect(mega.getByRole('link', { name: nome, exact: true })).toBeVisible();
     }
     await page.screenshot({ path: path.join(SHOTS, 'desktop-menu.png') });
@@ -68,7 +68,7 @@ test.describe('navegação e menu', () => {
     await expand(toggle);
     await expect(nav).toBeVisible();
     // O painel móvel traz as 12 editorias, os conteúdos e o Anuncie; a barra fechada é uma só (≤64 px).
-    for (const nome of ['Cuiabá e Região', 'Mato Grosso', 'Política', 'Economia', 'Agro', 'Segurança e Justiça', 'Saúde e Serviços', 'Esportes', 'Cultura e Lazer', 'MT no Brasil']) {
+    for (const nome of ['Cuiabá e Região', 'Interior de MT', 'Política', 'Polícia', 'Justiça', 'Economia', 'Agro', 'Meio Ambiente', 'Saúde e Serviços', 'Esportes', 'Cultura e Lazer', 'MT no Brasil']) {
       await expect(nav.getByRole('link', { name: nome, exact: true })).toBeVisible();
     }
     await expect(nav.getByRole('link', { name: 'Anuncie' })).toBeVisible();
@@ -143,12 +143,12 @@ test.describe('SEO básico', () => {
 });
 
 test.describe('mídia kit: alvos de toque (UI/UX: mínimo de 44 px no mobile)', () => {
-  test('os 10 links de editoria, os botões e os atalhos do mídia kit têm pelo menos 44 × 44 px', async ({ page }, info) => {
+  test('os 12 links de editoria, os botões e os atalhos do mídia kit têm pelo menos 44 × 44 px', async ({ page }, info) => {
     test.skip(info.project.name !== 'mobile');
     await page.goto('/midia-kit');
     await expect(page.locator('#cobertura .pt-table a').first()).toBeVisible(); // int/017: /midia-kit dinâmico com esqueleto; conta só depois de o conteúdo chegar
     const alvos = page.locator('#cobertura .pt-table a, main .ln-btn, nav[aria-label="Seções do mídia kit"] a');
-    expect(await alvos.count()).toBeGreaterThanOrEqual(13); // 12 editorias + 2 botões + 4 atalhos (a contagem exata muda com o conteúdo)
+    expect(await alvos.count()).toBeGreaterThanOrEqual(15); // 12 editorias + 2 botões + 4 atalhos (a contagem exata muda com o conteúdo)
     const ruins: string[] = [];
     for (const el of await alvos.all()) {
       const box = await el.boundingBox();
@@ -156,7 +156,7 @@ test.describe('mídia kit: alvos de toque (UI/UX: mínimo de 44 px no mobile)', 
       if (!box || box.height < 44 - 0.5 || box.width < 44 - 0.5) ruins.push(`${nome}: ${Math.round(box?.width ?? 0)}×${Math.round(box?.height ?? 0)}`);
     }
     expect(ruins, 'alvos de toque menores que 44 px').toEqual([]);
-    expect(await page.locator('#cobertura .pt-table a').count()).toBe(10);
+    expect(await page.locator('#cobertura .pt-table a').count()).toBe(12);
   });
 });
 
